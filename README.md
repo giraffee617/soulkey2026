@@ -30,6 +30,20 @@ npm run db:migrate:remote
 npm run db:seed:remote
 ```
 
+## Concert hall echo (Rust to WebAssembly)
+
+Every note gets a concert hall around it. A Module Worker (`js/workers/echo-worker.js`) builds the echo once, away from the main thread, and `js/audio/hall-echo.js` puts it between the sound output and the speakers. The echo's settings live in `js/audio/echo-recipe.js`.
+
+The echo is built in Rust (`echo-rs/`) compiled to WebAssembly. Until that is compiled, the worker uses the same recipe in JavaScript, so the site always has its echo. To compile it (needs [Rust](https://rustup.rs)):
+
+```
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack
+npm run build:echo
+```
+
+This writes `echo_rs.js` and `echo_rs_bg.wasm` into `frontend-pages/public/js/workers/echo-wasm/`; commit them so the live site uses WebAssembly too. `npm run test:echo-rs` checks that the Rust builder gives the same samples as the JavaScript one (both are compared with `tests/fixtures/hall-echo-reference.txt`). After changing the settings, run `node scripts/echo-fixture.mjs` to update that file.
+
 ## Check before every commit
 
 ```
@@ -53,6 +67,8 @@ npm test
 | `api-worker/` | The Worker API: D1 part texts now; R2, KV and Durable Object bindings arrive in later weeks |
 | `scripts/` | Dev launcher, Three.js vendoring, local database setup and seeding, model converter, structure checks |
 | `tests/` | Unit tests (`node --test`) |
+| `frontend-pages/public/js/workers/` | The echo Module Worker and the compiled WebAssembly echo builder (the echo recipe and its hookup are `js/audio/echo-recipe.js` and `js/audio/hall-echo.js`) |
+| `echo-rs/` | Rust source of the echo builder (wasm-pack) |
 
 ## 3D model
 
