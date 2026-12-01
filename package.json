@@ -19,6 +19,8 @@
     "db:local": "node scripts/db-local.mjs",
     "db:migrate:remote": "npm run db:migrate:remote --workspace @soulkey/api",
     "db:seed:remote": "node scripts/seed-sql.mjs --remote",
+    "sounds:local": "node scripts/sounds-r2.mjs",
+    "sounds:upload:remote": "node scripts/sounds-r2.mjs --remote",
     "check": "node scripts/check.mjs",
     "test": "node --test \"tests/**/*.test.js\"",
     "deploy:pages": "npm run deploy --workspace @soulkey/pages",

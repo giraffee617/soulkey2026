@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "sounds": [
+    { "id": "string-g-pluck", "partId": "string-g", "technique": "pluck", "key": "sounds/string-g-pluck.mp3", "credit": null },
+    { "id": "string-d-pluck", "partId": "string-d", "technique": "pluck", "key": "sounds/string-d-pluck.mp3", "credit": null },
+    { "id": "string-a-pluck", "partId": "string-a", "technique": "pluck", "key": "sounds/string-a-pluck.mp3", "credit": null },
+    { "id": "string-e-pluck", "partId": "string-e", "technique": "pluck", "key": "sounds/string-e-pluck.mp3", "credit": null },
+    { "id": "string-g-bow", "partId": "string-g", "technique": "bow", "key": "sounds/string-g-bow.mp3", "credit": null },
+    { "id": "string-d-bow", "partId": "string-d", "technique": "bow", "key": "sounds/string-d-bow.mp3", "credit": null },
+    { "id": "string-a-bow", "partId": "string-a", "technique": "bow", "key": "sounds/string-a-bow.mp3", "credit": null },
+    { "id": "string-e-bow", "partId": "string-e", "technique": "bow", "key": "sounds/string-e-bow.mp3", "credit": null }
+  ]
+}

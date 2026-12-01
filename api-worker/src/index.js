@@ -1,10 +1,13 @@
 // Soul Key API Worker. Owns every server decision and every Cloudflare binding
-// (D1 now; R2, KV and the Durable Object later). The Pages site only ever calls this Worker,
+// (D1 and R2 now; KV and the Durable Object later). The Pages site only ever calls this Worker,
 // and everything the site shows about the violin comes from here as JSON.
 //   GET /api/parts      the catalog: groups and parts with their names (content/parts.json)
 //   GET /api/parts/:id  one part's info texts and sources (D1)
+//   GET /api/sounds     the recorded string sounds and which ones are uploaded (content/sounds.json, R2)
+//   GET /api/sounds/:id one recording (R2)
 import { allowedOrigin, preflight, withCors } from "./cors.js";
 import { getCatalog, getPart } from "./parts.js";
+import { getSound, getSoundList } from "./sounds.js";
 
 const json = (data, status = 200) => Response.json(data, { status });
 
@@ -13,6 +16,8 @@ const routes = [
   { method: "GET", pattern: /^\/api\/health$/, handler: () => json({ ok: true, service: "soulkey-api" }) },
   { method: "GET", pattern: /^\/api\/parts$/, handler: () => getCatalog() },
   { method: "GET", pattern: /^\/api\/parts\/(?<id>[a-z-]+)$/, handler: (request, env, params) => getPart(params.id, env) },
+  { method: "GET", pattern: /^\/api\/sounds$/, handler: (request, env) => getSoundList(env) },
+  { method: "GET", pattern: /^\/api\/sounds\/(?<id>[a-z-]+)$/, handler: (request, env, params) => getSound(params.id, env, request) },
 ];
 
 function match(method, pathname) {

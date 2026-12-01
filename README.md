@@ -30,6 +30,19 @@ npm run db:migrate:remote
 npm run db:seed:remote
 ```
 
+## Sounds (R2)
+
+Play mode's recorded string sounds live in the R2 media bucket `soulkey-media`, under `sounds/`. The list of sounds (one pluck and one bow for each open string, with credits) is `api-worker/content/sounds.json`. The API serves it at `/api/sounds`, with a `url` only for sounds already uploaded, and each recording at `/api/sounds/:id`. Strings without a recording keep their synthesized sound.
+
+Put recordings in `api-worker/sounds/` (file names in its README). `npm run dev` uploads them to a local bucket every time it starts, or run `npm run sounds:local`.
+
+For the real Cloudflare bucket, create it once, then upload:
+
+```
+cd api-worker && npx wrangler r2 bucket create soulkey-media && cd ..
+npm run sounds:upload:remote
+```
+
 ## Check before every commit
 
 ```
@@ -47,11 +60,14 @@ npm test
 | `frontend-pages/public/js/components/` | `sk-*` Web Components |
 | `frontend-pages/public/js/framework/` | Signals, store, hash router |
 | `frontend-pages/public/js/scene/` | Three.js scene and the stand-in violin |
-| `frontend-pages/public/js/data/` | Interface text (EN and MN), the catalog loader and the part texts loader |
+| `frontend-pages/public/js/data/` | Interface text (EN and MN), the catalog loader, the part texts loader and the sound list |
+| `frontend-pages/public/js/audio/` | The sound bank (recorded sounds from R2) |
 | `api-worker/content/parts.json` | The parts catalog: ids, groups and names (EN and MN). Served as JSON at `/api/parts` |
 | `api-worker/seed/` | Part texts (EN and MN, with sources), loaded into D1 and served at `/api/parts/:id` |
-| `api-worker/` | The Worker API: D1 part texts now; R2, KV and Durable Object bindings arrive in later weeks |
-| `scripts/` | Dev launcher, Three.js vendoring, local database setup and seeding, model converter, structure checks |
+| `api-worker/content/sounds.json` | The recorded string sounds and their credits. Served as JSON at `/api/sounds`, recordings from R2 |
+| `api-worker/sounds/` | Recordings to upload into R2 (see its README) |
+| `api-worker/` | The Worker API: D1 part texts and R2 sounds now; KV and Durable Object bindings arrive in later weeks |
+| `scripts/` | Dev launcher, Three.js vendoring, local database setup and seeding, sound upload, model converter, structure checks |
 | `tests/` | Unit tests (`node --test`) |
 
 ## 3D model
