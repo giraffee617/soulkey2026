@@ -44,6 +44,19 @@ npm run build:echo
 
 This writes `echo_rs.js` and `echo_rs_bg.wasm` into `frontend-pages/public/js/workers/echo-wasm/`; commit them so the live site uses WebAssembly too. `npm run test:echo-rs` checks that the Rust builder gives the same samples as the JavaScript one (both are compared with `tests/fixtures/hall-echo-reference.txt`). After changing the settings, run `node scripts/echo-fixture.mjs` to update that file.
 
+## Sounds (R2)
+
+Play mode's recorded string sounds live in the R2 media bucket `soulkey-media`, under `sounds/`. The list of sounds (one pluck and one bow for each open string, with credits) is `api-worker/content/sounds.json`. The API serves it at `/api/sounds`, with a `url` only for sounds already uploaded, and each recording at `/api/sounds/:id`. Strings without a recording keep their synthesized sound.
+
+Put recordings in `api-worker/sounds/` (file names in its README). `npm run dev` uploads them to a local bucket every time it starts, or run `npm run sounds:local`.
+
+For the real Cloudflare bucket, create it once, then upload:
+
+```
+cd api-worker && npx wrangler r2 bucket create soulkey-media && cd ..
+npm run sounds:upload:remote
+```
+
 ## Check before every commit
 
 ```
@@ -61,13 +74,15 @@ npm test
 | `frontend-pages/public/js/components/` | `sk-*` Web Components |
 | `frontend-pages/public/js/framework/` | Signals, store, hash router |
 | `frontend-pages/public/js/scene/` | Three.js scene and the stand-in violin |
-| `frontend-pages/public/js/data/` | Interface text (EN and MN), the catalog, part texts and open strings loaders |
-| `frontend-pages/public/js/audio/` | Play mode sound: pluck and bow voices (synthesized until recorded sounds arrive from R2) |
+| `frontend-pages/public/js/data/` | Interface text (EN and MN), the catalog, part texts and open strings loaders, and the sound list |
+| `frontend-pages/public/js/audio/` | Play mode sound: pluck and bow voices, the hall echo, and the sound bank (recorded sounds from R2; synthesized until they arrive) |
 | `api-worker/content/parts.json` | The parts catalog: ids, groups and names (EN and MN). Served as JSON at `/api/parts` |
 | `api-worker/content/open-strings.json` | The four open strings for Play mode: note, pitch in Hz and sources. Served at `/api/strings` |
 | `api-worker/seed/` | Part texts (EN and MN, with sources), loaded into D1 and served at `/api/parts/:id` |
-| `api-worker/` | The Worker API: D1 part texts now; R2, KV and Durable Object bindings arrive in later weeks |
-| `scripts/` | Dev launcher, Three.js vendoring, local database setup and seeding, model converter, structure checks |
+| `api-worker/content/sounds.json` | The recorded string sounds and their credits. Served as JSON at `/api/sounds`, recordings from R2 |
+| `api-worker/sounds/` | Recordings to upload into R2 (see its README) |
+| `api-worker/` | The Worker API: D1 part texts and R2 sounds now; KV and Durable Object bindings arrive in later weeks |
+| `scripts/` | Dev launcher, Three.js vendoring, local database setup and seeding, sound upload, model converter, structure checks |
 | `tests/` | Unit tests (`node --test`) |
 | `frontend-pages/public/js/workers/` | The echo Module Worker and the compiled WebAssembly echo builder (the echo recipe and its hookup are `js/audio/echo-recipe.js` and `js/audio/hall-echo.js`) |
 | `echo-rs/` | Rust source of the echo builder (wasm-pack) |

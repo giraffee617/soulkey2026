@@ -15,7 +15,15 @@
       "database_id": "2f8d95c2-6ff8-4931-b91e-ef600b6a2972",
       "migrations_dir": "migrations"
     }
+  ],
+  // Week 2: R2 holds media files (sounds now; the model and scans can join later).
+  // `npm run dev` uses a local copy and uploads what is in api-worker/sounds/.
+  // Before the first deploy with this binding: npx wrangler r2 bucket create soulkey-media
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "soulkey-media"
+    }
   ]
-  // Week 2: R2 (model, sounds, scans) binding.
   // Week 3: KV (site settings) and the audience Durable Object.
 }
