@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createSignal, effect } from "../frontend-pages/public/js/framework/signal.js";
-import { parseHash, hashFor } from "../frontend-pages/public/js/framework/router.js";
+import { createSignal, effect } from "../public/js/framework/signal.js";
+import { parseHash, hashFor } from "../public/js/framework/router.js";
 
 test("an effect re-runs only when a signal it reads changes", () => {
   const [count, setCount] = createSignal(0);

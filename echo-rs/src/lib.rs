@@ -1,6 +1,6 @@
 //! Concert hall echo builder in Rust, compiled to WebAssembly with wasm-pack (Week 8).
 //!
-//! It follows exactly the same steps as `frontend-pages/public/js/audio/echo-recipe.js`,
+//! It follows exactly the same steps as `public/js/audio/echo-recipe.js`,
 //! so the JavaScript and WebAssembly builders give the same echo. The settings stay in that
 //! JavaScript file and arrive here as arguments, so there is one place to tune the hall.
 

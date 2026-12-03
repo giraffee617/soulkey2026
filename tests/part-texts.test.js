@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createPartTexts, pickText } from "../frontend-pages/public/js/data/part-texts.js";
-import { apiBase, LOCAL_API_BASE } from "../frontend-pages/public/js/data/api.js";
+import { createPartTexts, pickText } from "../public/js/data/part-texts.js";
+import { API } from "../public/js/data/api.js";
 
 // A fake fetch that records every URL and answers with the part id.
 function fakeFetch({ status = 200 } = {}) {
@@ -17,15 +17,15 @@ function fakeFetch({ status = 200 } = {}) {
 
 test("a cached part is served without a second request", async () => {
   const { fetchFn, calls } = fakeFetch();
-  const texts = createPartTexts({ fetchFn, base: "http://api" });
+  const texts = createPartTexts({ fetchFn, api: API });
   await texts.load("bridge");
   assert.deepEqual(await texts.load("bridge"), { id: "bridge" });
-  assert.deepEqual(calls, ["http://api/api/parts/bridge"]);
+  assert.deepEqual(calls, ["/api/instruments/violin/parts/bridge"]);
 });
 
 test("the cache keeps only the most recently used parts", async () => {
   const { fetchFn, calls } = fakeFetch();
-  const texts = createPartTexts({ fetchFn, base: "", limit: 2 });
+  const texts = createPartTexts({ fetchFn, api: "", limit: 2 });
   await texts.load("top");
   await texts.load("back");
   await texts.load("top"); // top is now the most recent
@@ -33,7 +33,7 @@ test("the cache keeps only the most recently used parts", async () => {
   assert.equal(texts.size(), 2);
   await texts.load("top");
   await texts.load("back");
-  assert.deepEqual(calls, ["/api/parts/top", "/api/parts/back", "/api/parts/ribs", "/api/parts/back"]);
+  assert.deepEqual(calls, ["/parts/top", "/parts/back", "/parts/ribs", "/parts/back"]);
 });
 
 test("a failed request is not cached", async () => {
@@ -43,7 +43,7 @@ test("a failed request is not cached", async () => {
     calls.push(url);
     return { ok: status < 400, status, json: async () => ({ ok: true }) };
   };
-  const texts = createPartTexts({ fetchFn, base: "" });
+  const texts = createPartTexts({ fetchFn, api: "" });
   await assert.rejects(texts.load("nut"), /HTTP 500/);
   status = 200;
   assert.deepEqual(await texts.load("nut"), { ok: true });
@@ -52,7 +52,7 @@ test("a failed request is not cached", async () => {
 
 test("an aborted request rejects with the AbortError and caches nothing", async () => {
   const { fetchFn } = fakeFetch();
-  const texts = createPartTexts({ fetchFn, base: "" });
+  const texts = createPartTexts({ fetchFn, api: "" });
   const controller = new AbortController();
   controller.abort();
   await assert.rejects(texts.load("pegs", { signal: controller.signal }), { name: "AbortError" });
@@ -67,7 +67,6 @@ test("a missing Mongolian text falls back to English and says so", () => {
   assert.equal(pickText(null, "en", "madeOf"), null);
 });
 
-test("the site calls the local Worker when it runs on this computer", () => {
-  assert.equal(apiBase("127.0.0.1"), LOCAL_API_BASE);
-  assert.equal(apiBase("localhost"), LOCAL_API_BASE);
+test("the site asks its own address, and only for the violin", () => {
+  assert.equal(API, "/api/instruments/violin");
 });

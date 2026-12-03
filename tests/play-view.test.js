@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildStandinViolin } from "../frontend-pages/public/js/scene/violin-standin.js";
-import { stringLines, playerView } from "../frontend-pages/public/js/scene/play-view.js";
+import { buildStandinViolin } from "../public/js/scene/violin-standin.js";
+import { stringLines, playerView } from "../public/js/scene/play-view.js";
 
 const palette = { wood: "#7a3e1b", maple: "#a8662e", ebony: "#15100c", metal: "#b9b2a3", string: "#d8c9a3", hair: "#efe6d2", ivory: "#e9dfc8", highlight: "#c9a54c" };
 const STRING_IDS = ["string-g", "string-d", "string-a", "string-e"];

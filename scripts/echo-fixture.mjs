@@ -5,7 +5,7 @@
 import { writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { HALL_ECHO, buildHallEcho, echoSize } from "../frontend-pages/public/js/audio/echo-recipe.js";
+import { HALL_ECHO, buildHallEcho, echoSize } from "../public/js/audio/echo-recipe.js";
 
 export const FIXTURE_RATE = 48000;
 

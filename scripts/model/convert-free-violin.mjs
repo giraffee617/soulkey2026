@@ -1,5 +1,5 @@
 // Converts the free violin model (VIOLIN_L.3DS, a 3D Studio file with JPG textures)
-// into frontend-pages/public/models/violin.glb, with one node per part id from PLAN.md.
+// into public/models/violin.glb, with one node per part id from PLAN.md.
 //
 // Usage: node scripts/model/convert-free-violin.mjs <folder with VIOLIN_L.3DS and the JPGs>
 //
@@ -19,16 +19,16 @@ import { mkdir, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import jpeg from "jpeg-js";
-import catalog from "../../api-worker/content/parts.json" with { type: "json" };
+import violin from "../../db/seed/violin.json" with { type: "json" };
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const PART_IDS = catalog.parts.map((part) => part.id);
+const PART_IDS = violin.groups.flatMap((group) => group.parts.map((part) => part.id));
 const sourceDir = process.argv[2];
 if (!sourceDir) {
   console.error("Usage: node scripts/model/convert-free-violin.mjs <folder with VIOLIN_L.3DS>");
   process.exit(1);
 }
-const output = join(root, "frontend-pages", "public", "models", "violin.glb");
+const output = join(root, "public", "models", "violin.glb");
 
 // The model is in arbitrary units; this makes the violin 59 cm long, like a real 4/4 violin.
 const VIOLIN_LENGTH_CM = 59;

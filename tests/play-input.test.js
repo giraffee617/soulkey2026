@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { distanceToSegment, nearestString } from "../frontend-pages/public/js/scene/string-hits.js";
-import { BowGesture } from "../frontend-pages/public/js/scene/bow-gesture.js";
-import { StringVibration } from "../frontend-pages/public/js/scene/string-vibration.js";
-import { playKeyAction, isTypingTarget } from "../frontend-pages/public/js/components/play-keys.js";
+import { distanceToSegment, nearestString } from "../public/js/scene/string-hits.js";
+import { BowGesture } from "../public/js/scene/bow-gesture.js";
+import { StringVibration } from "../public/js/scene/string-vibration.js";
+import { playKeyAction, isTypingTarget } from "../public/js/components/play-keys.js";
 
 const line = (id, x) => ({ id, a: { x, y: 400 }, b: { x, y: 0 } });
 const lines = [line("string-g", 100), line("string-d", 150), line("string-a", 200), line("string-e", 250)];

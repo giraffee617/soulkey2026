@@ -1,5 +1,5 @@
 // Copies the Three.js files the site needs from node_modules into
-// frontend-pages/public/vendor/three, so the browser can load them through
+// public/vendor/three, so the browser can load them through
 // the import map without a bundler. The vendor folder is not committed.
 import { copyFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const from = join(root, "node_modules", "three");
-const to = join(root, "frontend-pages", "public", "vendor", "three");
+const to = join(root, "public", "vendor", "three");
 
 const files = [
   ["build/three.module.js", "three.module.js"],

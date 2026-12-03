@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pluckSamples } from "../frontend-pages/public/js/audio/pluck.js";
-import { bowGain, BOW_MAX_GAIN } from "../frontend-pages/public/js/audio/bow.js";
-import { createStringPlayer } from "../frontend-pages/public/js/audio/string-player.js";
+import { pluckSamples } from "../public/js/audio/pluck.js";
+import { bowGain, BOW_MAX_GAIN } from "../public/js/audio/bow.js";
+import { createStringPlayer } from "../public/js/audio/string-player.js";
 
 // A repeatable "random" so the tests never change.
 function seeded(seed = 1) {

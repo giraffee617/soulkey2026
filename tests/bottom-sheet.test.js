@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createBottomSheet, contentIsInert } from "../frontend-pages/public/js/bottom-sheet.js";
+import { createBottomSheet, contentIsInert } from "../public/js/bottom-sheet.js";
 
 // Tiny stand-ins for the DOM pieces the sheet touches (node has EventTarget, not elements).
 class FakeElement extends EventTarget {

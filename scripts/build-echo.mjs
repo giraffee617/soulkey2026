@@ -1,5 +1,5 @@
 // Compiles the Rust echo builder (echo-rs/) to WebAssembly with wasm-pack (Week 8).
-// Output: frontend-pages/public/js/workers/echo-wasm/ (echo_rs.js and echo_rs_bg.wasm),
+// Output: public/js/workers/echo-wasm/ (echo_rs.js and echo_rs_bg.wasm),
 // which the echo Worker loads. Commit that folder so the live site uses WebAssembly too.
 //
 // Needs Rust (https://rustup.rs), the WebAssembly target and wasm-pack, once:
@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = join(root, "frontend-pages", "public", "js", "workers", "echo-wasm");
+const outDir = join(root, "public", "js", "workers", "echo-wasm");
 
 const version = spawnSync("wasm-pack", ["--version"], { encoding: "utf8" });
 if (version.status !== 0) {

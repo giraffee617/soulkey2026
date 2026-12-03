@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { nextTabIndex } from "../frontend-pages/public/js/components/tab-keys.js";
+import { nextTabIndex } from "../public/js/components/tab-keys.js";
 
 test("left and right arrows move to the next tab and wrap around the ends", () => {
   assert.equal(nextTabIndex("ArrowRight", 0, 3), 1);

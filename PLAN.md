@@ -88,7 +88,7 @@ Elegant info table: no boxes or grid lines; small gold labels in spaced capitals
 
 One id per part, shared by the 3D model, the server data and the URL (`#/part/bridge`).
 
-All part data (names, groups, info table text, sources) lives on the server in `api-worker/content/parts.json` and reaches the site as JSON from `GET /api/parts`. Nothing about the parts is hard-coded in the frontend. Later the same file seeds D1.
+All part data (names, groups, info table text, sources, open strings, sounds) lives in the D1 database. Its source file is `db/seed/violin.json` (instrument > groups > parts), loaded by `npm run db:local` or `npm run db:remote`. The site gets it as JSON from `GET /api/instruments/violin` and `GET /api/instruments/violin/parts/:part`. Nothing about the parts is hard-coded in the frontend.
 
 | Group | Parts (id) |
 | --- | --- |
@@ -114,39 +114,67 @@ Source rules: official sources only, every fact double checked against a second 
 | W6 Runtime and state | One status value, ignore stale results, AbortController cleanup, size limited cache |
 | W7 Web Workers | Module Worker builds the concert hall echo at load time |
 | W8 WebAssembly | Echo builder in Rust, compiled with wasm-pack, runs in that Worker |
-| W9 Cloudflare | Pages site, Worker API, D1 part texts, R2 model and sounds, KV settings, Durable Object live audience counter |
+| W9 Cloudflare | One Worker (modular monolith) serving the site and the API, D1 database, R2 sounds, KV settings, Durable Object live audience counter |
 
 Three.js is loaded through an import map from `public/vendor/three/` (copied from npm by `npm run vendor`), so there is no bundler.
 
 ## Architecture
 
+A modular monolith: one Cloudflare Worker serves the site (`public/`) and the API (`/api/...`) from the same address, so there is one deploy and no CORS.
+
 ```
 soulkey2026/
-├─ frontend-pages/
-│  ├─ public/
-│  │  ├─ index.html          import map for Three.js
-│  │  ├─ css/                tokens, base, components (@layer)
-│  │  ├─ js/
-│  │  │  ├─ framework/       signals, store, router
-│  │  │  ├─ data/            part ids, groups, names
-│  │  │  ├─ components/      sk-stage, sk-panel, sk-parts-list, sk-mode-tabs, sk-lang-switch
-│  │  │  ├─ scene/           violin, camera, lights
-│  │  │  ├─ audio/           pluck, bow, echo (week 2)
-│  │  │  └─ workers/         echo-worker.js (week 2)
-│  │  └─ vendor/three/       generated, not committed
-│  └─ package.json
-├─ api-worker/
-│  ├─ src/                   routes, CORS, audience Durable Object
-│  ├─ migrations/            D1 tables (week 2)
-│  └─ wrangler.jsonc
-├─ echo-rs/                  Rust source for the hall echo (week 2)
-├─ scripts/                  dev-all, vendor, check
+├─ public/                         the site (static files)
+│  ├─ index.html                   import map for Three.js
+│  ├─ css/                         tokens, base, components (@layer)
+│  ├─ js/
+│  │  ├─ framework/                signals, store, router
+│  │  ├─ data/                     loaders for the API's JSON, interface text
+│  │  ├─ components/               sk-stage, sk-panel, sk-parts-list, sk-mode-tabs, sk-lang-switch
+│  │  ├─ scene/                    violin, camera, lights
+│  │  ├─ audio/                    pluck, bow, echo, sound bank
+│  │  └─ workers/                  echo-worker.js
+│  └─ vendor/three/                generated, not committed
+├─ server/                         the API
+│  ├─ index.js                     routes: /api/* to the modules, everything else to public/
+│  ├─ http.js                      JSON answers, 404s, the router
+│  ├─ rules.js                     the checks every record must pass
+│  └─ modules/
+│     ├─ instruments/              instrument > groups > parts, texts, sources
+│     ├─ play/                     open strings, recorded sounds (R2)
+│     └─ assemble/                 build and take-apart order
+├─ db/
+│  ├─ migrations/                  D1 tables, foreign keys and CHECK rules
+│  ├─ seed/                        violin.json (the content), evidence for each fact
+│  └─ sounds/                      recordings to upload into R2
+├─ echo-rs/                        Rust source for the hall echo
+├─ scripts/                        dev, db, vendor, check, sounds, model converter
 ├─ tests/
-├─ CHANGELOG-AI.md           log of every Claude run
-└─ package.json              npm workspaces
+├─ wrangler.jsonc                  the one Worker: assets, D1, R2
+├─ CHANGELOG-AI.md                 log of every Claude run
+└─ package.json
 ```
 
-The browser only talks to the API Worker; the Worker alone reads D1, R2, KV and the Durable Object.
+Each module has three layers, named by file:
+
+| File | Job |
+| --- | --- |
+| `*.controller.js` | Request in, JSON out. No SQL, no rules |
+| `*.service.js` | The rules. A record that fails them is not shown; a part asked for under the wrong instrument is a 404 |
+| `*.repository.js` | The only file that talks to D1 (or R2). Every query names the instrument |
+
+API routes:
+
+| Route | Module |
+| --- | --- |
+| `GET /api/instruments` | instruments |
+| `GET /api/instruments/:instrument` (groups with their parts) | instruments |
+| `GET /api/instruments/:instrument/parts/:part` | instruments |
+| `GET /api/instruments/:instrument/strings` | play |
+| `GET /api/instruments/:instrument/sounds` and `/sounds/:sound` | play |
+| `GET /api/instruments/:instrument/assembly` | assemble |
+
+Database rules: every table carries `instrument_id`, and the foreign keys use it, so a part can only belong to a group of the same instrument. CHECKs refuse other languages than `en` and `mn`, non-https sources, empty English names, pitches of 0 Hz and unknown techniques. `npm run check` makes sure only repository files run SQL.
 
 ## Performance, memory and accessibility
 
@@ -182,7 +210,7 @@ Evidence for the report: frame gaps during the intro, memory after opening and c
 
 ## Current 3D model
 
-The site uses a free model Maralgua provided (`VIOLIN_L.3DS`), converted to `frontend-pages/public/models/violin.glb` by `scripts/model/convert-free-violin.mjs`. It has every part except the f-holes and purfling (painted on the top, so they highlight the top). Nut, fine tuners, soundpost and bass bar were added as simple shapes. The stand-in violin is the fallback if the model fails to load.
+The site uses a free model Maralgua provided (`VIOLIN_L.3DS`), converted to `public/models/violin.glb` by `scripts/model/convert-free-violin.mjs`. It has every part except the f-holes and purfling (painted on the top, so they highlight the top). Nut, fine tuners, soundpost and bass bar were added as simple shapes. The stand-in violin is the fallback if the model fails to load.
 
 ## Open decisions
 

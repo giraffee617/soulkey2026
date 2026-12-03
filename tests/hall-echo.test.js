@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { HALL_ECHO, buildHallEcho, echoSize, rightSeed } from "../frontend-pages/public/js/audio/echo-recipe.js";
-import { pickEchoBuilder, timedBuild } from "../frontend-pages/public/js/audio/echo-engines.js";
-import { createHallEcho, WET_LEVEL, USUAL_SAMPLE_RATE } from "../frontend-pages/public/js/audio/hall-echo.js";
+import { HALL_ECHO, buildHallEcho, echoSize, rightSeed } from "../public/js/audio/echo-recipe.js";
+import { pickEchoBuilder, timedBuild } from "../public/js/audio/echo-engines.js";
+import { createHallEcho, WET_LEVEL, USUAL_SAMPLE_RATE } from "../public/js/audio/hall-echo.js";
 import { fixtureText, FIXTURE_FILE } from "../scripts/echo-fixture.mjs";
 
 const settle = () => new Promise((resolve) => setImmediate(resolve));

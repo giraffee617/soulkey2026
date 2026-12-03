@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createSignal } from "../frontend-pages/public/js/framework/signal.js";
-import { keepPanelTopInView } from "../frontend-pages/public/js/panel-scroll.js";
+import { createSignal } from "../public/js/framework/signal.js";
+import { keepPanelTopInView } from "../public/js/panel-scroll.js";
 
 test("picking a part while the panel is scrolled down brings its top back into view", () => {
   const [selected, setSelected] = createSignal(null);

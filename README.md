@@ -13,21 +13,40 @@ npm install
 npm run dev
 ```
 
-Then open http://127.0.0.1:8788. The API runs at http://127.0.0.1:8787 (try `/api/health`, `/api/parts` and `/api/strings`).
+Then open http://127.0.0.1:8787. One Worker serves both the site and the API at that address (try `/api/health`, `/api/instruments/violin` and `/api/instruments/violin/parts/bridge`).
 
-`npm install` also copies Three.js into `frontend-pages/public/vendor/three/` (the import map loads it from there, so there is no bundler).
+`npm install` also copies Three.js into `public/vendor/three/` (the import map loads it from there, so there is no bundler).
+
+## How the server is organised
+
+One Cloudflare Worker (a modular monolith) serves the site from `public/` and the API from `server/`. The API has three modules, and each one is split into the same three files:
+
+| Module | What it serves |
+| --- | --- |
+| `server/modules/instruments/` | The instrument, its groups and the parts inside each group, with texts and sources |
+| `server/modules/play/` | The open strings and the recorded sounds |
+| `server/modules/assemble/` | The build order (taking apart is the same list backwards) |
+
+| File | Job |
+| --- | --- |
+| `*.controller.js` | Request in, JSON out |
+| `*.service.js` | The rules (in `server/rules.js`). If a record fails them, nothing is shown |
+| `*.repository.js` | The only file that talks to the database (D1) or the media bucket (R2) |
+
+Everything is asked for under one instrument, for example `/api/instruments/violin/parts/bridge`. A part of another instrument asked for under the violin is a 404, so the violin page can never show piano parts.
 
 ## Database (D1)
 
-The panel's part texts live in a D1 database. Their source of truth is `api-worker/seed/part-texts.json` (English and Mongolian, with sources); the tables are in `api-worker/migrations/`.
+The tables are in `db/migrations/`: instruments, part groups, parts, part texts, part sources, open strings and sounds. Every table carries `instrument_id`, and the foreign keys use it. CHECK rules refuse other languages than English and Mongolian, links that are not https, empty English names, a pitch of 0 Hz and unknown techniques.
 
-`npm run dev` creates and fills a local copy every time it starts. After editing the JSON, run `npm run db:local` (or restart `npm run dev`) to load the change.
+The content is `db/seed/violin.json`: the violin, its groups, the parts inside each group (names, texts in EN and MN, sources), the open strings and the sounds. `db/seed/violin-evidence.json` keeps the quotes that back each English fact. Another instrument would be one more file next to it.
 
-For the real Cloudflare database, after it is created (`npx wrangler d1 create soulkey-db`, then put its `database_id` in `api-worker/wrangler.jsonc`):
+`npm run dev` builds and fills a local copy every time it starts. After editing the JSON, restart `npm run dev` (or run `npm run db:local`).
+
+For the real Cloudflare database (this creates the tables and loads the content; only on purpose):
 
 ```
-npm run db:migrate:remote
-npm run db:seed:remote
+npm run db:remote
 ```
 
 ## Concert hall echo (Rust to WebAssembly)
@@ -42,18 +61,18 @@ cargo install wasm-pack
 npm run build:echo
 ```
 
-This writes `echo_rs.js` and `echo_rs_bg.wasm` into `frontend-pages/public/js/workers/echo-wasm/`; commit them so the live site uses WebAssembly too. `npm run test:echo-rs` checks that the Rust builder gives the same samples as the JavaScript one (both are compared with `tests/fixtures/hall-echo-reference.txt`). After changing the settings, run `node scripts/echo-fixture.mjs` to update that file.
+This writes `echo_rs.js` and `echo_rs_bg.wasm` into `public/js/workers/echo-wasm/`; commit them so the live site uses WebAssembly too. `npm run test:echo-rs` checks that the Rust builder gives the same samples as the JavaScript one (both are compared with `tests/fixtures/hall-echo-reference.txt`). After changing the settings, run `node scripts/echo-fixture.mjs` to update that file.
 
 ## Sounds (R2)
 
-Play mode's recorded string sounds live in the R2 media bucket `soulkey-media`, under `sounds/`. The list of sounds (one pluck and one bow for each open string, with credits) is `api-worker/content/sounds.json`. The API serves it at `/api/sounds`, with a `url` only for sounds already uploaded, and each recording at `/api/sounds/:id`. Strings without a recording keep their synthesized sound.
+Play mode's recorded string sounds live in the R2 media bucket `soulkey-media`, under `sounds/`. The list of sounds (one pluck and one bow for each open string, with credits) is the `sounds` list in `db/seed/violin.json`. The API serves it at `/api/instruments/violin/sounds`, with a `url` only for sounds already uploaded, and each recording at `/api/instruments/violin/sounds/:sound`. Strings without a recording keep their synthesized sound.
 
-Put recordings in `api-worker/sounds/` (file names in its README). `npm run dev` uploads them to a local bucket every time it starts, or run `npm run sounds:local`.
+Put recordings in `db/sounds/` (file names in its README). `npm run dev` uploads them to a local bucket every time it starts, or run `npm run sounds:local`.
 
 For the real Cloudflare bucket, create it once, then upload:
 
 ```
-cd api-worker && npx wrangler r2 bucket create soulkey-media && cd ..
+npx wrangler r2 bucket create soulkey-media
 npm run sounds:upload:remote
 ```
 
@@ -64,32 +83,31 @@ npm run check
 npm test
 ```
 
-`check` guards the plan's rules: part ids, both languages, no raw colors outside `tokens.css`, no id selectors, motion only on transform and opacity, and cleanup in every component.
+`check` guards the plan's rules: part ids, only repository files talking to the database, both languages, no raw colors outside `tokens.css`, no id selectors, motion only on transform and opacity, and cleanup in every component.
 
 ## Folders
 
 | Folder | What lives there |
 | --- | --- |
-| `frontend-pages/public/` | The site Cloudflare Pages serves: HTML, CSS layers, JS modules |
-| `frontend-pages/public/js/components/` | `sk-*` Web Components |
-| `frontend-pages/public/js/framework/` | Signals, store, hash router |
-| `frontend-pages/public/js/scene/` | Three.js scene and the stand-in violin |
-| `frontend-pages/public/js/data/` | Interface text (EN and MN), the catalog, part texts and open strings loaders, and the sound list |
-| `frontend-pages/public/js/audio/` | Play mode sound: pluck and bow voices, the hall echo, and the sound bank (recorded sounds from R2; synthesized until they arrive) |
-| `api-worker/content/parts.json` | The parts catalog: ids, groups and names (EN and MN). Served as JSON at `/api/parts` |
-| `api-worker/content/open-strings.json` | The four open strings for Play mode: note, pitch in Hz and sources. Served at `/api/strings` |
-| `api-worker/seed/` | Part texts (EN and MN, with sources), loaded into D1 and served at `/api/parts/:id` |
-| `api-worker/content/sounds.json` | The recorded string sounds and their credits. Served as JSON at `/api/sounds`, recordings from R2 |
-| `api-worker/sounds/` | Recordings to upload into R2 (see its README) |
-| `api-worker/` | The Worker API: D1 part texts and R2 sounds now; KV and Durable Object bindings arrive in later weeks |
-| `scripts/` | Dev launcher, Three.js vendoring, local database setup and seeding, sound upload, model converter, structure checks |
-| `tests/` | Unit tests (`node --test`) |
-| `frontend-pages/public/js/workers/` | The echo Module Worker and the compiled WebAssembly echo builder (the echo recipe and its hookup are `js/audio/echo-recipe.js` and `js/audio/hall-echo.js`) |
+| `public/` | The site: HTML, CSS layers, JS modules, the 3D model |
+| `public/js/components/` | `sk-*` Web Components |
+| `public/js/framework/` | Signals, store, hash router |
+| `public/js/scene/` | Three.js scene and the stand-in violin |
+| `public/js/data/` | Interface text (EN and MN) and the loaders for the API's JSON (catalog, part texts, open strings, sounds) |
+| `public/js/audio/` | Play mode sound: pluck and bow voices, the hall echo, and the sound bank |
+| `public/js/workers/` | The echo Module Worker and the compiled WebAssembly echo builder |
+| `server/` | The API: `index.js` (routes), `http.js`, `rules.js` and the three modules |
+| `db/migrations/` | D1 tables with their foreign keys and rules |
+| `db/seed/` | The content: `violin.json`, and the evidence for each fact |
+| `db/sounds/` | Recordings to upload into R2 (see its README) |
+| `scripts/` | Dev server, database build, Three.js vendoring, sound upload, model converter, structure checks |
+| `tests/` | Unit tests (`node --test`); `tests/helpers/test-db.js` runs the real migration and seed in an in-memory database |
 | `echo-rs/` | Rust source of the echo builder (wasm-pack) |
+| `wrangler.jsonc` | The one Worker: site files, D1 and R2 |
 
 ## 3D model
 
-The site loads `frontend-pages/public/models/violin.glb`. The rule for any model: every top-level node is named with a part id from `frontend-pages/public/js/data/parts.js`. Parts drawn on another part's texture point at that part (`PART_HOSTS` in `js/scene/violin-model.js`). If the model fails to load, the stand-in violin appears instead.
+The site loads `public/models/violin.glb`. The rule for any model: every top-level node is named with a part id from `db/seed/violin.json`. Parts drawn on another part's texture point at that part (`PART_HOSTS` in `js/scene/violin-model.js`). If the model fails to load, the stand-in violin appears instead.
 
 The current model is a free 3DS model, converted with:
 
@@ -101,13 +119,11 @@ The source files are not committed. A bought model can replace `violin.glb` as l
 
 ## Deploy (needs a Cloudflare account)
 
+The whole site is one Worker called `soulkey`:
+
 ```
 npx wrangler login
-npm run deploy:api
-npm run deploy:pages
+npm run deploy
 ```
 
-After the first deploy:
-
-1. Put the Worker's URL in `PRODUCTION_API` in `frontend-pages/public/js/config.js`.
-2. Add the Pages URL to `ALLOWED_ORIGINS` in `api-worker/wrangler.jsonc`.
+On Cloudflare's dashboard (Workers Builds, connected to GitHub), the Root directory is empty (the project root) and dependencies are installed, because `npm install` also copies Three.js into `public/vendor/`.

@@ -4,12 +4,12 @@ import { stat } from "node:fs/promises";
 import * as THREE from "three";
 import { NodeIO } from "@gltf-transform/core";
 import { KHRMaterialsClearcoat } from "@gltf-transform/extensions";
-import catalog from "../api-worker/content/parts.json" with { type: "json" };
+import violin from "../db/seed/violin.json" with { type: "json" };
 
-const PART_IDS = catalog.parts.map((part) => part.id);
-import { PART_HOSTS, prepareModel } from "../frontend-pages/public/js/scene/violin-model.js";
+const PART_IDS = violin.groups.flatMap((group) => group.parts.map((part) => part.id));
+import { PART_HOSTS, prepareModel } from "../public/js/scene/violin-model.js";
 
-const MODEL = new URL("../frontend-pages/public/models/violin.glb", import.meta.url);
+const MODEL = new URL("../public/models/violin.glb", import.meta.url);
 
 test("the model has a node for every part, or a host part that shows it", async () => {
   const doc = await new NodeIO().registerExtensions([KHRMaterialsClearcoat]).read(MODEL.pathname);

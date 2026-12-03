@@ -3,12 +3,12 @@
 import { readFile, readdir } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import catalog from "../api-worker/content/parts.json" with { type: "json" };
-import { STRINGS } from "../frontend-pages/public/js/data/strings.js";
+import violin from "../db/seed/violin.json" with { type: "json" };
+import { STRINGS } from "../public/js/data/strings.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const cssDir = join(root, "frontend-pages", "public", "css");
-const jsDir = join(root, "frontend-pages", "public", "js");
+const cssDir = join(root, "public", "css");
+const jsDir = join(root, "public", "js");
 const problems = [];
 const fail = (file, rule) => problems.push(`${relative(root, file)}: ${rule}`);
 
@@ -19,9 +19,8 @@ async function filesIn(dir, extension) {
     .map((entry) => join(entry.parentPath ?? entry.path, entry.name));
 }
 
-// Rule 1: the server's catalog has exactly the part ids in the plan, with names in both languages.
-// (The info texts live in api-worker/seed/part-texts.json; tests/part-content.test.js checks them.)
-const { parts: PARTS, groups: GROUPS } = catalog;
+// Rule 1: the violin seed has exactly the part ids in the plan, each in a group, with names in both languages.
+// (tests/database.test.js checks the texts, sources and the SQL.)
 const PLAN_IDS = [
   "top", "back", "ribs", "f-holes", "purfling", "end-button",
   "neck", "scroll", "pegbox", "pegs", "nut", "fingerboard",
@@ -29,20 +28,25 @@ const PLAN_IDS = [
   "soundpost", "bass-bar",
   "stick", "hair", "frog", "screw", "tip",
 ];
-const partsFile = join(root, "api-worker", "content", "parts.json");
+const seedFile = join(root, "db", "seed", "violin.json");
+const PARTS = violin.groups.flatMap((group) => group.parts);
 const ids = PARTS.map((part) => part.id);
-if (JSON.stringify(ids) !== JSON.stringify(PLAN_IDS)) fail(partsFile, "part ids differ from PLAN.md");
-if (new Set(ids).size !== ids.length) fail(partsFile, "duplicate part id");
-const groupIds = GROUPS.map((group) => group.id);
-PARTS.filter((part) => !groupIds.includes(part.group)).forEach((part) => fail(partsFile, `unknown group for ${part.id}`));
-for (const item of [...GROUPS, ...PARTS]) {
-  if (!item.name?.en || typeof item.name.mn !== "string") fail(partsFile, `${item.id}.name needs "en" and "mn"`);
+if (JSON.stringify(ids) !== JSON.stringify(PLAN_IDS)) fail(seedFile, "part ids differ from PLAN.md");
+if (new Set(ids).size !== ids.length) fail(seedFile, "duplicate part id");
+for (const item of [violin, ...violin.groups, ...PARTS]) {
+  if (!item.name?.en || typeof item.name.mn !== "string") fail(seedFile, `${item.id}.name needs "en" and "mn"`);
+}
+
+// Rule 1a: the server keeps its layers (controller, service, repository): only repositories run SQL.
+for (const file of await filesIn(join(root, "server"), ".js")) {
+  const code = await readFile(file, "utf8");
+  if (/\.prepare\(|\.batch\(|\.list\(\{|\.get\(key/.test(code) && !file.endsWith(".repository.js")) fail(file, "only *.repository.js files may talk to D1 or R2");
 }
 
 // Rule 1b: part data lives on the server only, never hard-coded in the frontend.
 for (const file of await filesIn(jsDir, ".js")) {
   const code = await readFile(file, "utf8");
-  if (/"soundpost"|'soundpost'|"bass-bar"/.test(code) && !file.includes("violin-standin.js")) fail(file, "part data belongs in api-worker/content/parts.json");
+  if (/"soundpost"|'soundpost'|"bass-bar"/.test(code) && !file.includes("violin-standin.js")) fail(file, "part data belongs in db/seed/violin.json");
 }
 
 // Rule 2: every interface string exists in both languages.
@@ -79,4 +83,4 @@ if (problems.length) {
   console.error(`Check failed (${problems.length}):\n${problems.map((problem) => `  ${problem}`).join("\n")}`);
   process.exit(1);
 }
-console.log("Check passed: part ids, strings, CSS architecture, motion and cleanup rules.");
+console.log("Check passed: part ids, server layers, strings, CSS architecture, motion and cleanup rules.");
