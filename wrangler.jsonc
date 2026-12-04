@@ -18,12 +18,9 @@
       "database_id": "2f8d95c2-6ff8-4931-b91e-ef600b6a2972",
       "migrations_dir": "db/migrations"
     }
-  ],
-  // R2: the recorded sounds (db/sounds). Before the first deploy: npx wrangler r2 bucket create soulkey-media
-  "r2_buckets": [
-    {
-      "binding": "MEDIA",
-      "bucket_name": "soulkey-media"
-    }
   ]
+  // R2 (the recorded sounds in db/sounds) is off until there are recordings; every string is synthesized.
+  // To turn it on: enable R2 in the Cloudflare dashboard, run npx wrangler r2 bucket create soulkey-media,
+  // then add after the "d1_databases" list above:
+  //   , "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "soulkey-media" }]
 }

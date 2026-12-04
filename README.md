@@ -69,7 +69,7 @@ Play mode's recorded string sounds live in the R2 media bucket `soulkey-media`, 
 
 Put recordings in `db/sounds/` (file names in its README). `npm run dev` uploads them to a local bucket every time it starts, or run `npm run sounds:local`.
 
-For the real Cloudflare bucket, create it once, then upload:
+R2 is off for now (no recordings yet), so the server lists every sound without a `url` and the site synthesizes them. To turn it on, enable R2 in the Cloudflare dashboard and add the bucket to `wrangler.jsonc` (the steps are in a comment there). Then create the bucket once and upload:
 
 ```
 npx wrangler r2 bucket create soulkey-media
