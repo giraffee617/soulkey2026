@@ -23,6 +23,8 @@ const [lang, setLangSignal] = createSignal(savedLang());
 const [catalog, setCatalogSignal] = createSignal(null);
 const [catalogStatus, setCatalogStatusSignal] = createSignal("loading");
 const [openStrings, setOpenStringsSignal] = createSignal(null);
+const [assembly, setAssemblySignal] = createSignal(null);
+const [built, setBuiltSignal] = createSignal(0);
 
 export const store = {
   mode,
@@ -31,9 +33,14 @@ export const store = {
   catalog,
   catalogStatus,
   openStrings,
+  assembly,
+  built,
 
+  // Choosing Assemble always starts with the violin taken apart.
   setMode(next) {
-    if (MODES.includes(next)) setModeSignal(next);
+    if (!MODES.includes(next)) return;
+    if (next === "assemble" && mode() !== "assemble") setBuiltSignal(0);
+    setModeSignal(next);
   },
 
   // Until the catalog arrives any well-formed id is kept (a #/part/... link on first load);
@@ -71,8 +78,22 @@ export const store = {
     if (!openStrings() && mode() === "play") setModeSignal("explore");
   },
 
-  // Modes that work right now: Play needs the open strings. Assemble arrives in week 3.
+  // The build steps Assemble mode follows (from the API). Until they arrive, Assemble waits.
+  setAssembly(next) {
+    setAssemblySignal(Array.isArray(next) && next.length ? next : null);
+    store.setBuilt(built());
+    if (!assembly() && mode() === "assemble") setModeSignal("explore");
+  },
+
+  // How many build steps are in place: 0 (taken apart) up to the number of steps (together).
+  setBuilt(next) {
+    const total = assembly()?.length ?? 0;
+    setBuiltSignal(Number.isInteger(next) ? Math.min(Math.max(next, 0), total) : 0);
+  },
+
+  // Modes that work right now: Assemble needs the build steps, Play needs the open strings.
   availableModes() {
-    return openStrings() ? ["explore", "play"] : ["explore"];
+    const ready = { explore: true, assemble: Boolean(assembly()), play: Boolean(openStrings()) };
+    return MODES.filter((name) => ready[name]);
   },
 };

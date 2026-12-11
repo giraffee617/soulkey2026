@@ -137,6 +137,64 @@
   transform: translateY(0);
 }
 
+/* sk-assemble-bar: the build steps, at the top of the stage in Assemble mode. */
+.assemble-bar {
+  position: absolute;
+  inset: var(--space-4) 0 auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--space-4));
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--stage-hint-backdrop);
+  text-align: center;
+}
+
+.assemble-bar[hidden] {
+  display: none;
+}
+
+.assemble-bar__status {
+  color: var(--text);
+  font-size: var(--size-small);
+  letter-spacing: 0.04em;
+}
+
+.assemble-bar__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.assemble-bar__button {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font-size: var(--size-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.assemble-bar__button[data-action="next"] {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+.assemble-bar__button[aria-disabled="true"] {
+  border-color: var(--hairline);
+  background: none;
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
 /* Bottom sheet handle, only shown when the panel is a sheet */
 .sheet-handle {
   display: none;

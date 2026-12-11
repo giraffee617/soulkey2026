@@ -1,6 +1,8 @@
-// <sk-stage selected="bridge" selected-group="fittings" mode="explore" lang="en">
+// <sk-stage selected="bridge" selected-group="fittings" mode="explore" built="0" lang="en">
 // In:  selected (part id or empty), selected-group (that part's group), mode (explore, assemble or play),
-//      lang (en or mn), and the `openStrings` property: [{ partId, note }] from the API, in keyboard order
+//      built (in Assemble, how many build steps are in place), lang (en or mn),
+//      the `openStrings` property: [{ partId, note }] from the API, in keyboard order,
+//      and the `assembly` property: [{ group, parts }] build steps from the API, in build order
 // Out: "sk-part-pick" event with detail.id (a part id, or null for empty space)
 //      "sk-pluck" event with detail.id (a string's part id), in Play
 //      "sk-bow" event with detail.id and detail.level (0 to 1; 0 means the bow has left the string), in Play
@@ -12,11 +14,27 @@ import { playKeyAction, isTypingTarget } from "./play-keys.js";
 
 const KEY_BOW_LEVEL = 0.7;
 const NOTE_SHOWN_MS = 1400;
+const MODE_TEXT = {
+  explore: { label: "stageLabel", hint: "hint" },
+  assemble: { label: "assembleLabel", hint: "assembleHint" },
+  play: { label: "playLabel", hint: "playHint" },
+};
 
 class SkStage extends HTMLElement {
-  static observedAttributes = ["selected", "selected-group", "mode", "lang"];
+  static observedAttributes = ["selected", "selected-group", "mode", "built", "lang"];
 
   #openStrings = [];
+  #assembly = [];
+
+  // The build steps from the API. Set by the page, like `openStrings`.
+  set assembly(steps) {
+    this.#assembly = Array.isArray(steps) ? steps : [];
+    this.scene?.setAssemblySteps(this.#assembly);
+  }
+
+  get assembly() {
+    return this.#assembly;
+  }
 
   // The open strings from the API. Set by the page, like `catalog` on the panel.
   set openStrings(list) {
@@ -64,6 +82,7 @@ class SkStage extends HTMLElement {
       },
     });
     this.scene.setStrings(this.#openStrings.map((string) => string.partId));
+    this.scene.setAssemblySteps(this.#assembly);
 
     this.keys = new AbortController();
     const { signal } = this.keys;
@@ -78,6 +97,7 @@ class SkStage extends HTMLElement {
 
     this.syncLang();
     this.syncSelected();
+    this.syncBuilt();
     this.syncMode();
   }
 
@@ -94,6 +114,7 @@ class SkStage extends HTMLElement {
     if (!this.scene) return;
     if (name === "selected" || name === "selected-group") this.syncSelected();
     if (name === "mode") this.syncMode();
+    if (name === "built") this.syncBuilt();
     if (name === "lang") this.syncLang();
   }
 
@@ -104,6 +125,10 @@ class SkStage extends HTMLElement {
   syncSelected() {
     const id = this.getAttribute("selected") || null;
     this.scene.select(id, { isInside: this.getAttribute("selected-group") === "inside" });
+  }
+
+  syncBuilt() {
+    this.scene.setBuilt(Math.max(0, Number.parseInt(this.getAttribute("built"), 10) || 0));
   }
 
   syncMode() {
@@ -117,9 +142,10 @@ class SkStage extends HTMLElement {
 
   syncLang() {
     const lang = this.getAttribute("lang") || "en";
-    this.setAttribute("aria-label", t(lang, this.playing ? "playLabel" : "stageLabel"));
-    const hintKey = this.dataset.status === "loading" ? "modelLoading" : this.playing ? "playHint" : "hint";
-    this.hint.textContent = t(lang, hintKey);
+    const mode = this.getAttribute("mode") || "explore";
+    const keys = MODE_TEXT[mode] ?? MODE_TEXT.explore;
+    this.setAttribute("aria-label", t(lang, keys.label));
+    this.hint.textContent = t(lang, this.dataset.status === "loading" ? "modelLoading" : keys.hint);
   }
 
   // ---- Play keys: 1 to 4 pluck, Shift + 1 to 4 held down bows ----

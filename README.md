@@ -49,6 +49,10 @@ For the real Cloudflare database (this creates the tables and loads the content;
 npm run db:remote
 ```
 
+## Assemble mode
+
+The Assemble tab takes the violin apart: every part floats away from its place, and "Next step" puts one group back at a time, in the build order the API gives (`/api/instruments/violin/assembly`). Drag to rotate the floating parts, click one to read about it. How far each part floats is measured from the model itself (`js/scene/assembly-motion.js`), so a bought model works too as long as its parts keep their ids.
+
 ## Concert hall echo (Rust to WebAssembly)
 
 Every note gets a concert hall around it. A Module Worker (`js/workers/echo-worker.js`) builds the echo once, away from the main thread, and `js/audio/hall-echo.js` puts it between the sound output and the speakers. The echo's settings live in `js/audio/echo-recipe.js`.
