@@ -49,6 +49,40 @@
   border-left: 1px solid var(--hairline);
 }
 
+/* While the curtain intro plays (sk-intro), the header and panel wait off stage and, on wide
+   screens, the violin waits in the middle of the screen. --intro-settle (0 to 1, set by main.js
+   from the scroll) brings them to their places. Only translate and opacity move (Week 3). */
+body[data-intro] {
+  --intro-stage-shift: 20vw; /* the stage is 60% wide, so its middle is 20vw left of the screen's */
+}
+
+body[data-intro] .layout {
+  overflow: clip; /* the panel waits off screen without widening the page */
+}
+
+body[data-intro] .site-header {
+  opacity: var(--intro-settle, 0);
+}
+
+body[data-intro] .layout__stage {
+  translate: calc((1 - var(--intro-settle, 0)) * var(--intro-stage-shift)) 0;
+}
+
+body[data-intro] .layout__panel {
+  opacity: var(--intro-settle, 0);
+  translate: calc((1 - var(--intro-settle, 0)) * 100%) 0;
+}
+
+@media (max-width: 760px) {
+  body[data-intro] {
+    --intro-stage-shift: 0px;
+  }
+
+  body[data-intro] .layout__panel {
+    translate: 0 calc((1 - var(--intro-settle, 0)) * 100%);
+  }
+}
+
 @media (max-width: 760px) {
   .site-header {
     padding-inline: var(--space-4);

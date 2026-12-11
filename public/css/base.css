@@ -40,6 +40,12 @@ button {
   outline-offset: 3px;
 }
 
+/* Until main.js has decided whether the curtain intro plays, the page waits in the dark,
+   so a first visit never shows the page for a moment before the curtain closes over it. */
+html:not([data-started]) body > * {
+  visibility: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
