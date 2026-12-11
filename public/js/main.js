@@ -5,14 +5,16 @@ import "./components/sk-panel.js";
 import "./components/sk-parts-list.js";
 import "./components/sk-mode-tabs.js";
 import "./components/sk-lang-switch.js";
+import "./components/sk-assemble-bar.js";
 import { effect } from "./framework/signal.js";
 import { store } from "./framework/store.js";
 import { startRouter } from "./framework/router.js";
 import { keepPanelTopInView } from "./panel-scroll.js";
 import { t } from "./data/strings.js";
-import { fetchCatalog } from "./data/catalog.js";
+import { fetchCatalog, localName } from "./data/catalog.js";
 import { API } from "./data/api.js";
 import { fetchOpenStrings } from "./data/open-strings.js";
+import { fetchAssembly } from "./data/assembly.js";
 import { createStringPlayer } from "./audio/string-player.js";
 import { createBottomSheet, SHEET_QUERY } from "./bottom-sheet.js";
 
@@ -21,6 +23,7 @@ const panel = document.querySelector("sk-panel");
 const partsList = document.querySelector("sk-parts-list");
 const modeTabs = document.querySelector("sk-mode-tabs");
 const langSwitch = document.querySelector("sk-lang-switch");
+const assembleBar = document.querySelector("sk-assemble-bar");
 
 const sheetLabels = (lang) => ({ open: t(lang, "sheetOpen"), close: t(lang, "sheetClose") });
 const sheet = createBottomSheet({
@@ -35,9 +38,11 @@ const sheet = createBottomSheet({
 document.addEventListener("sk-part-pick", (event) => store.selectPart(event.detail.id));
 document.addEventListener("sk-mode-change", (event) => store.setMode(event.detail.mode));
 document.addEventListener("sk-lang-change", (event) => store.setLang(event.detail.lang));
+document.addEventListener("sk-assemble-change", (event) => store.setBuilt(event.detail.built));
 document.addEventListener("sk-catalog-retry", () => {
   loadCatalog();
   if (!store.openStrings()) loadOpenStrings();
+  if (!store.assembly()) loadAssembly();
 });
 
 // Play: the stage says which string sounds; the player makes the sound at that string's pitch.
@@ -85,6 +90,22 @@ async function loadOpenStrings() {
   }
 }
 
+// The build order Assemble mode follows comes from the server as well. Assemble waits for it.
+let assemblyRequest = null;
+async function loadAssembly() {
+  assemblyRequest?.abort();
+  const request = new AbortController();
+  assemblyRequest = request;
+  try {
+    const steps = await fetchAssembly(API, { signal: request.signal });
+    if (assemblyRequest === request) store.setAssembly(steps);
+  } catch (error) {
+    if (request.signal.aborted) return;
+    console.warn("Assembly steps failed to load; Assemble stays off.", error);
+    store.setAssembly(null);
+  }
+}
+
 // Store into component attributes. Each effect re-runs only when its own signal changes.
 const setAttr = (element, name, value) => {
   if (value) element.setAttribute(name, value);
@@ -116,16 +137,32 @@ effect(() => {
 });
 
 effect(() => {
+  const steps = store.assembly() ?? [];
+  stage.assembly = steps;
+  assembleBar.setAttribute("total", String(steps.length));
+});
+
+// The step just put back is named by its group, in the page language (names come from the catalog).
+effect(() => {
+  const built = store.built();
+  const group = store.catalog()?.findGroup(store.assembly()?.[built - 1]?.group);
+  stage.setAttribute("built", String(built));
+  assembleBar.setAttribute("built", String(built));
+  assembleBar.setAttribute("step-name", group ? localName(group, store.lang()) : "");
+});
+
+effect(() => {
   const mode = store.mode();
   modeTabs.setAttribute("mode", mode);
   stage.setAttribute("mode", mode);
+  assembleBar.hidden = mode !== "assemble";
   if (mode !== "play") player.stopAll();
 });
 
 effect(() => {
   const lang = store.lang();
   document.documentElement.lang = lang;
-  [stage, panel, partsList, modeTabs, langSwitch].forEach((element) => element.setAttribute("lang", lang));
+  [stage, panel, partsList, modeTabs, langSwitch, assembleBar].forEach((element) => element.setAttribute("lang", lang));
   sheet.setLabels(sheetLabels(lang));
 });
 
@@ -135,3 +172,4 @@ keepPanelTopInView({ box: document.querySelector(".layout__panel"), selected: st
 startRouter(store);
 loadCatalog();
 loadOpenStrings();
+loadAssembly();
