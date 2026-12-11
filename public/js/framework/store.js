@@ -23,6 +23,7 @@ const [lang, setLangSignal] = createSignal(savedLang());
 const [catalog, setCatalogSignal] = createSignal(null);
 const [catalogStatus, setCatalogStatusSignal] = createSignal("loading");
 const [openStrings, setOpenStringsSignal] = createSignal(null);
+const [intro, setIntroSignal] = createSignal(null);
 
 export const store = {
   mode,
@@ -31,6 +32,7 @@ export const store = {
   catalog,
   catalogStatus,
   openStrings,
+  intro,
 
   setMode(next) {
     if (MODES.includes(next)) setModeSignal(next);
@@ -69,6 +71,11 @@ export const store = {
   setOpenStrings(next) {
     setOpenStringsSignal(Array.isArray(next) && next.length ? next : null);
     if (!openStrings() && mode() === "play") setModeSignal("explore");
+  },
+
+  // How far the curtain intro has been scrolled (0 to 1), or null when it is not showing.
+  setIntro(progress) {
+    setIntroSignal(progress === null ? null : Math.min(1, Math.max(0, Number(progress) || 0)));
   },
 
   // Modes that work right now: Play needs the open strings. Assemble arrives in week 3.

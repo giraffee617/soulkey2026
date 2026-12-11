@@ -20,6 +20,15 @@
   --scene-ivory: #e9dfc8;
   --scene-highlight: var(--color-gold);
 
+  /* Intro curtain, read by js/scene/curtain.js (plain hex or a palette token, so the shader can read it) */
+  --curtain-velvet: var(--color-velvet);
+  --curtain-shadow: #1c0509;
+  --curtain-sheen: #b0475a;
+  --curtain-trim: var(--color-gold);
+  /* Intro sheet music and title */
+  --intro-staff: #a27d4f;
+  --intro-glow: color-mix(in srgb, var(--color-gold) 30%, transparent);
+
   /* Semantic roles */
   --page: var(--color-stage);
   --surface: var(--color-panel);
