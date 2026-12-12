@@ -10,7 +10,7 @@
   --color-wood: #7a3e1b;
   --color-velvet: #5c1420;
 
-  /* Scene materials for the stand-in violin, read by js/scene/palette.js */
+  /* Scene colors, read by js/scene/palette.js: the stand-in violin's materials and the spotlight */
   --scene-wood: var(--color-wood);
   --scene-maple: #a8662e;
   --scene-ebony: #15100c;
@@ -19,6 +19,8 @@
   --scene-hair: #efe6d2;
   --scene-ivory: #e9dfc8;
   --scene-highlight: var(--color-gold);
+  --scene-beam: #fff0d0;
+  --scene-dust: var(--color-gold);
 
   /* Semantic roles */
   --page: var(--color-stage);

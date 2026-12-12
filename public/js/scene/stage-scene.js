@@ -1,7 +1,8 @@
 // The Three.js side of the stage: renderer, camera, lights, model loading, picking,
 // selection glow, camera flights and Play mode (locked player's view, pluck, bow, string shiver).
 // It knows nothing about the DOM around it except its canvas host.
-// Rendering happens only when something changes (Week 3: stop work you don't need).
+// Rendering happens only when something changes (Week 3: stop work you don't need); the gold dust
+// in the spotlight is the one thing that keeps changing, so it draws at most DUST_FPS frames a second.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { buildStandinViolin, partIdOf } from "./violin-standin.js";
@@ -10,6 +11,9 @@ import { stringLines, playerView } from "./play-view.js";
 import { nearestString } from "./string-hits.js";
 import { BowGesture } from "./bow-gesture.js";
 import { StringVibration } from "./string-vibration.js";
+import { createBeam } from "./beam.js";
+import { LightBeam } from "./light-beam.js";
+import { GoldDust } from "./gold-dust.js";
 
 const OVERVIEW = { target: new THREE.Vector3(0, 0, 0), distance: 125 };
 const FLIGHT_MS = 700;
@@ -18,6 +22,10 @@ const ROTATE_STEP = THREE.MathUtils.degToRad(10);
 const XRAY_PARTS = ["top", "f-holes", "purfling"];
 const FRONT = new THREE.Vector3(0, 0, 1);
 const STRING_REACH_PX = { mouse: 16, pen: 16, touch: 26 };
+// One spotlight from above and in front, aimed at the violin (PLAN.md, Light and sparkle).
+const SPOTLIGHT = createBeam({ apex: [0, 90, 70], target: [0, 0, 0], radius: 24 });
+const DUST_MOTES = { phone: 110, desktop: 200 };
+const DUST_FPS = 30;
 
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
@@ -37,6 +45,7 @@ export class StageScene {
     this.selected = null;
     this.selectedInside = false;
     this.disposed = false;
+    this.lastDraw = 0;
 
     // Play mode state: which strings can sound, where they run, and what is sounding now.
     this.playing = false;
@@ -107,13 +116,24 @@ export class StageScene {
   addLights() {
     const hemisphere = new THREE.HemisphereLight(0xfff1d6, 0x120c08, 0.6);
     const spot = new THREE.SpotLight(0xfff0d0, 3.2, 0, Math.PI / 7, 0.65, 0);
-    spot.position.set(0, 90, 70);
-    spot.target.position.set(0, 0, 0);
+    spot.position.copy(SPOTLIGHT.apex);
+    spot.target.position.copy(SPOTLIGHT.target);
     const rim = new THREE.DirectionalLight(0xc9a54c, 0.8);
     rim.position.set(-40, 20, -60);
     const fill = new THREE.DirectionalLight(0xffffff, 0.35);
     fill.position.set(40, -10, 60);
     this.scene.add(hemisphere, spot, spot.target, rim, fill);
+
+    // What makes the spotlight visible: its soft cone, and gold dust drifting in it.
+    const phone = Math.min(window.innerWidth, window.innerHeight) < 600;
+    this.beam = new LightBeam(SPOTLIGHT, { color: this.palette.beam });
+    this.dust = new GoldDust(SPOTLIGHT, {
+      color: this.palette.dust,
+      count: phone ? DUST_MOTES.phone : DUST_MOTES.desktop,
+      enabled: !this.reducedMotion,
+    });
+    this.scene.add(this.beam.object);
+    if (this.dust.object) this.scene.add(this.dust.object);
   }
 
   listen() {
@@ -170,6 +190,7 @@ export class StageScene {
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
+    this.dust.resize(this.renderer.domElement.height, this.camera.fov, this.renderer.getPixelRatio());
     if (this.playing) this.jumpToPlayerView();
     this.requestRender();
   }
@@ -298,8 +319,14 @@ export class StageScene {
     const bowing = Boolean(this.playPointer?.bowing);
     if (bowing) this.bow(this.playPointer.id, this.bowGesture.levelAt(now));
     const shivering = this.vibration.step(now);
-    this.renderer.render(this.scene, this.camera);
-    if (flying || damping || bowing || shivering) this.requestRender();
+    const busy = flying || damping || bowing || shivering;
+    const drifting = this.dust.step(now);
+    // When only the dust is moving, skip frames to stay near DUST_FPS (saves phone batteries).
+    if (busy || !drifting || now - this.lastDraw >= 1000 / DUST_FPS - 2) {
+      this.renderer.render(this.scene, this.camera);
+      this.lastDraw = now;
+    }
+    if (busy || drifting) this.requestRender();
   }
 
   // ---- Play mode ----
@@ -421,6 +448,8 @@ export class StageScene {
     this.life.abort();
     this.resizeObserver.disconnect();
     this.controls.dispose();
+    this.beam.dispose();
+    this.dust.dispose();
     disposeTree(this.scene);
     this.renderer.dispose();
     this.renderer.domElement.remove();
