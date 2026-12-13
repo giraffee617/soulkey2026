@@ -1,7 +1,7 @@
 // <sk-mode-tabs mode="explore" lang="en" available="explore">
 // In:  mode (current mode), lang, available (space separated modes that work yet)
 // Out: "sk-mode-change" event with detail.mode
-// Assemble and Play arrive in later weeks; until then they show "soon".
+// A mode whose data has not arrived from the server yet shows "soon" and can't be chosen.
 // Keyboard follows the ARIA tabs pattern: Tab lands on the current mode only,
 // Left and Right arrows, Home and End move between tabs, Enter or Space switches.
 import { MODES } from "../framework/store.js";

@@ -17,6 +17,18 @@ Then open http://127.0.0.1:8787. One Worker serves both the site and the API at 
 
 `npm install` also copies Three.js into `public/vendor/three/` (the import map loads it from there, so there is no bundler).
 
+## Curtain intro
+
+On the first visit a velvet curtain with the Soul Key title covers the page. Scrolling (about two screens) opens it, the camera turns from the violin's head to face it, and the panel slides in. "Skip intro" is always there. The intro never plays with reduced motion, or when the page is opened on a part link such as `#/part/bridge`.
+
+To see it again (for a demo, say), open the site in a private window, or run this in the browser's DevTools console and reload:
+
+```
+localStorage.removeItem("soulkey.introSeen")
+```
+
+The pieces: `js/components/sk-intro.js` (the scroll and the "Skip intro" button), `js/scene/curtain.js` (the curtain, one WebGL shader), `js/scene/intro-camera.js` (the camera path) and `js/intro.js` (when it plays and what each stretch of the scroll does).
+
 ## How the server is organised
 
 One Cloudflare Worker (a modular monolith) serves the site from `public/` and the API from `server/`. The API has three modules, and each one is split into the same three files:
@@ -48,6 +60,10 @@ For the real Cloudflare database (this creates the tables and loads the content;
 ```
 npm run db:remote
 ```
+
+## Assemble mode
+
+The Assemble tab takes the violin apart: every part floats away from its place, and "Next step" puts one group back at a time, in the build order the API gives (`/api/instruments/violin/assembly`). Drag to rotate the floating parts, click one to read about it. How far each part floats is measured from the model itself (`js/scene/assembly-motion.js`), so a bought model works too as long as its parts keep their ids.
 
 ## Concert hall echo (Rust to WebAssembly)
 

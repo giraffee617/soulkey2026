@@ -1,5 +1,6 @@
 // The Three.js side of the stage: renderer, camera, lights, model loading, picking,
-// selection glow, camera flights and Play mode (locked player's view, pluck, bow, string shiver).
+// selection glow, camera flights, the intro's camera path, Assemble mode (parts float apart and
+// come back step by step) and Play mode (locked player's view, pluck, bow, string shiver).
 // It knows nothing about the DOM around it except its canvas host.
 // Rendering happens only when something changes (Week 3: stop work you don't need); the gold dust
 // in the spotlight is the one thing that keeps changing, so it draws at most DUST_FPS frames a second.
@@ -11,6 +12,8 @@ import { stringLines, playerView } from "./play-view.js";
 import { nearestString } from "./string-hits.js";
 import { BowGesture } from "./bow-gesture.js";
 import { StringVibration } from "./string-vibration.js";
+import { headPoint, introPose } from "./intro-camera.js";
+import { AssemblyMotion, ASSEMBLE_DIRECTION, assemblyView } from "./assembly-motion.js";
 import { createBeam } from "./beam.js";
 import { LightBeam } from "./light-beam.js";
 import { GoldDust } from "./gold-dust.js";
@@ -18,6 +21,7 @@ import { GoldDust } from "./gold-dust.js";
 const OVERVIEW = { target: new THREE.Vector3(0, 0, 0), distance: 125 };
 const FLIGHT_MS = 700;
 const DRAG_THRESHOLD_PX = 5;
+const MAX_DISTANCE = 180;
 const ROTATE_STEP = THREE.MathUtils.degToRad(10);
 const XRAY_PARTS = ["top", "f-holes", "purfling"];
 const FRONT = new THREE.Vector3(0, 0, 1);
@@ -45,7 +49,14 @@ export class StageScene {
     this.selected = null;
     this.selectedInside = false;
     this.disposed = false;
+    this.changed = false; // something asked for a frame (requestRender) since the last one was drawn
     this.lastDraw = 0;
+    this.intro = null; // camera progress through the scroll intro (0 to 1), or null when it is not playing
+    this.mode = "explore";
+
+    // Assemble mode state: how many build steps are in place, and the parts' motion.
+    this.built = 0;
+    this.assembly = new AssemblyMotion({ animate: !reducedMotion });
 
     // Play mode state: which strings can sound, where they run, and what is sounding now.
     this.playing = false;
@@ -75,7 +86,7 @@ export class StageScene {
     this.controls.enableDamping = !reducedMotion;
     this.controls.enablePan = false;
     this.controls.minDistance = 20;
-    this.controls.maxDistance = 180;
+    this.controls.maxDistance = MAX_DISTANCE;
     this.controls.addEventListener("change", () => this.requestRender(), { signal: this.life.signal });
     this.controls.addEventListener("start", () => { this.flight = null; }, { signal: this.life.signal });
 
@@ -110,7 +121,10 @@ export class StageScene {
     this.violin = model;
     this.scene.add(model);
     this.parts = new Map(model.children.map((child) => [child.userData.partId, child]));
+    this.assembly.setParts(this.parts);
+    this.assembly.setBuilt(this.mode === "assemble" ? this.built : null, performance.now(), { instant: true });
     this.applySelection();
+    if (this.intro !== null) this.applyIntroPose();
   }
 
   addLights() {
@@ -192,6 +206,7 @@ export class StageScene {
     this.camera.updateProjectionMatrix();
     this.dust.resize(this.renderer.domElement.height, this.camera.fov, this.renderer.getPixelRatio());
     if (this.playing) this.jumpToPlayerView();
+    else if (this.mode === "assemble" && !this.selected) this.flyHome();
     this.requestRender();
   }
 
@@ -228,22 +243,37 @@ export class StageScene {
     this.requestRender();
   }
 
-  // Where the camera belongs now: the player's view in Play, otherwise the selected part or the whole violin.
+  // Where the camera belongs now: the player's view in Play, otherwise the selected part or the whole
+  // violin (in Assemble: where the selected part comes to rest, or where all the parts come to rest).
   flyHome({ front = false } = {}) {
+    if (this.intro !== null) return; // the intro's scroll holds the camera
     if (this.playing) {
       const view = this.playerView();
       if (view) this.flyToView(view.target, view.position);
       return;
     }
     const partId = this.shownPart(this.selected);
-    this.flyTo(partId ? this.parts.get(partId) : null, front ? FRONT : null);
+    if (this.mode === "assemble") {
+      const view = !partId && this.assemblyView();
+      if (view) this.flyToView(view.target, view.position);
+      else this.flyTo(this.assembly.restingBox(partId), front ? ASSEMBLE_DIRECTION : null);
+      return;
+    }
+    const object = partId && this.parts.get(partId);
+    this.flyTo(object ? new THREE.Box3().setFromObject(object) : null, front ? FRONT : null);
   }
 
-  flyTo(object, fromDirection = null) {
+  // The view that fits every part where it comes to rest. Zooming out is allowed that far, but no further.
+  assemblyView() {
+    const view = assemblyView(this.assembly.restingBounds(), this.camera.aspect, this.camera.fov);
+    if (view) this.controls.maxDistance = Math.max(MAX_DISTANCE, view.position.distanceTo(view.target) * 1.2);
+    return view;
+  }
+
+  flyTo(box, fromDirection = null) {
     const target = new THREE.Vector3();
     let distance = OVERVIEW.distance;
-    if (object) {
-      const box = new THREE.Box3().setFromObject(object);
+    if (box && !box.isEmpty()) {
       box.getCenter(target);
       const size = box.getSize(new THREE.Vector3()).length();
       distance = THREE.MathUtils.clamp(size * 2.4, 22, 90);
@@ -282,9 +312,36 @@ export class StageScene {
     return true;
   }
 
+  // ---- Intro ----
+
+  // k 0 to 1 moves the camera from the violin's head (side view) to the overview while the
+  // intro plays; null ends the intro and hands the camera back (a short flight if it was skipped).
+  setIntro(k) {
+    if (k === null || Number.isNaN(k)) {
+      if (this.intro === null) return;
+      this.intro = null;
+      this.controls.enabled = !this.playing;
+      this.lines = null;
+      this.flyHome({ front: true });
+      this.requestRender();
+      return;
+    }
+    this.intro = Math.min(1, Math.max(0, k));
+    this.controls.enabled = false;
+    this.flight = null;
+    this.applyIntroPose();
+    this.requestRender();
+  }
+
+  applyIntroPose() {
+    const { target, position } = introPose(this.intro, headPoint(this.parts) ?? OVERVIEW.target, OVERVIEW);
+    this.controls.target.copy(target);
+    this.camera.position.copy(position);
+  }
+
   // Keyboard: arrows rotate around the target, plus and minus zoom.
   nudge(key) {
-    if (this.playing) return false; // the camera is locked in Play
+    if (this.playing || this.intro !== null) return false; // the camera is locked in Play and in the intro
     const offset = this.camera.position.clone().sub(this.controls.target);
     const spherical = new THREE.Spherical().setFromVector3(offset);
     if (key === "ArrowLeft") spherical.theta -= ROTATE_STEP;
@@ -302,7 +359,13 @@ export class StageScene {
     return true;
   }
 
+  // Something changed (a part picked, an intro scroll step...): the next frame is drawn, never skipped.
   requestRender() {
+    this.changed = true;
+    this.scheduleFrame();
+  }
+
+  scheduleFrame() {
     if (this.frame || document.hidden) return;
     this.frame = requestAnimationFrame((now) => this.render(now));
   }
@@ -319,22 +382,25 @@ export class StageScene {
     const bowing = Boolean(this.playPointer?.bowing);
     if (bowing) this.bow(this.playPointer.id, this.bowGesture.levelAt(now));
     const shivering = this.vibration.step(now);
-    const busy = flying || damping || bowing || shivering;
+    const assembling = this.assembly.step(now);
+    const busy = flying || damping || bowing || shivering || assembling;
+    const changed = this.changed;
+    this.changed = false;
     const drifting = this.dust.step(now);
     // When only the dust is moving, skip frames to stay near DUST_FPS (saves phone batteries).
-    if (busy || !drifting || now - this.lastDraw >= 1000 / DUST_FPS - 2) {
+    if (busy || changed || !drifting || now - this.lastDraw >= 1000 / DUST_FPS - 2) {
       this.renderer.render(this.scene, this.camera);
       this.lastDraw = now;
     }
-    if (busy || drifting) this.requestRender();
+    if (busy || drifting) this.scheduleFrame();
   }
 
-  // ---- Play mode ----
-
-  // mode: "explore", "assemble" or "play". Play locks the camera to the player's view.
+  // mode: "explore", "assemble" or "play". Play locks the camera to the player's view;
+  // Assemble takes the violin apart, and leaving it puts every part back.
   setMode(mode) {
+    if (mode === this.mode) return;
     const playing = mode === "play";
-    if (playing === this.playing) return;
+    this.mode = mode;
     this.playing = playing;
     this.controls.enabled = !playing;
     this.onHover(false);
@@ -343,9 +409,32 @@ export class StageScene {
       this.stopBows();
       this.vibration.reset();
     }
+    if (mode !== "assemble") this.controls.maxDistance = MAX_DISTANCE;
+    // Play measures the strings where they sit on the violin, so they jump home first.
+    this.assembly.setBuilt(mode === "assemble" ? this.built : null, performance.now(), { instant: playing });
     this.flyHome({ front: !playing });
     this.requestRender();
   }
+
+  // ---- Assemble mode ----
+
+  // The build steps from the API, in build order: [{ group, parts: [part ids] }].
+  setAssemblySteps(steps) {
+    this.assembly.setSteps(steps);
+    this.requestRender();
+  }
+
+  // How many build steps are in place (0 means fully apart). Only shown in Assemble.
+  setBuilt(built) {
+    if (built === this.built) return;
+    this.built = built;
+    if (this.mode !== "assemble") return;
+    this.assembly.setBuilt(built, performance.now());
+    this.flyHome(); // fit the parts where they come to rest, or follow the chosen part there
+    this.requestRender();
+  }
+
+  // ---- Play mode ----
 
   // The part ids of the strings Play can sound, in keyboard order (from the API).
   setStrings(ids) {
