@@ -23,6 +23,7 @@ const [lang, setLangSignal] = createSignal(savedLang());
 const [catalog, setCatalogSignal] = createSignal(null);
 const [catalogStatus, setCatalogStatusSignal] = createSignal("loading");
 const [openStrings, setOpenStringsSignal] = createSignal(null);
+const [intro, setIntroSignal] = createSignal(null);
 const [assembly, setAssemblySignal] = createSignal(null);
 const [built, setBuiltSignal] = createSignal(0);
 
@@ -33,6 +34,7 @@ export const store = {
   catalog,
   catalogStatus,
   openStrings,
+  intro,
   assembly,
   built,
 
@@ -76,6 +78,11 @@ export const store = {
   setOpenStrings(next) {
     setOpenStringsSignal(Array.isArray(next) && next.length ? next : null);
     if (!openStrings() && mode() === "play") setModeSignal("explore");
+  },
+
+  // How far the curtain intro has been scrolled (0 to 1), or null when it is not showing.
+  setIntro(progress) {
+    setIntroSignal(progress === null ? null : Math.min(1, Math.max(0, Number(progress) || 0)));
   },
 
   // The build steps Assemble mode follows (from the API). Until they arrive, Assemble waits.

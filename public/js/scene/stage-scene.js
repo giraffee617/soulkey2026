@@ -1,6 +1,6 @@
 // The Three.js side of the stage: renderer, camera, lights, model loading, picking,
-// selection glow, camera flights, Assemble mode (parts float apart and come back step by step)
-// and Play mode (locked player's view, pluck, bow, string shiver).
+// selection glow, camera flights, the intro's camera path, Assemble mode (parts float apart and
+// come back step by step) and Play mode (locked player's view, pluck, bow, string shiver).
 // It knows nothing about the DOM around it except its canvas host.
 // Rendering happens only when something changes (Week 3: stop work you don't need).
 import * as THREE from "three";
@@ -11,6 +11,7 @@ import { stringLines, playerView } from "./play-view.js";
 import { nearestString } from "./string-hits.js";
 import { BowGesture } from "./bow-gesture.js";
 import { StringVibration } from "./string-vibration.js";
+import { headPoint, introPose } from "./intro-camera.js";
 import { AssemblyMotion, ASSEMBLE_DIRECTION, assemblyView } from "./assembly-motion.js";
 
 const OVERVIEW = { target: new THREE.Vector3(0, 0, 0), distance: 125 };
@@ -40,6 +41,7 @@ export class StageScene {
     this.selected = null;
     this.selectedInside = false;
     this.disposed = false;
+    this.intro = null; // camera progress through the scroll intro (0 to 1), or null when it is not playing
     this.mode = "explore";
 
     // Assemble mode state: how many build steps are in place, and the parts' motion.
@@ -112,6 +114,7 @@ export class StageScene {
     this.assembly.setParts(this.parts);
     this.assembly.setBuilt(this.mode === "assemble" ? this.built : null, performance.now(), { instant: true });
     this.applySelection();
+    if (this.intro !== null) this.applyIntroPose();
   }
 
   addLights() {
@@ -221,6 +224,7 @@ export class StageScene {
   // Where the camera belongs now: the player's view in Play, otherwise the selected part or the whole
   // violin (in Assemble: where the selected part comes to rest, or where all the parts come to rest).
   flyHome({ front = false } = {}) {
+    if (this.intro !== null) return; // the intro's scroll holds the camera
     if (this.playing) {
       const view = this.playerView();
       if (view) this.flyToView(view.target, view.position);
@@ -286,9 +290,36 @@ export class StageScene {
     return true;
   }
 
+  // ---- Intro ----
+
+  // k 0 to 1 moves the camera from the violin's head (side view) to the overview while the
+  // intro plays; null ends the intro and hands the camera back (a short flight if it was skipped).
+  setIntro(k) {
+    if (k === null || Number.isNaN(k)) {
+      if (this.intro === null) return;
+      this.intro = null;
+      this.controls.enabled = !this.playing;
+      this.lines = null;
+      this.flyHome({ front: true });
+      this.requestRender();
+      return;
+    }
+    this.intro = Math.min(1, Math.max(0, k));
+    this.controls.enabled = false;
+    this.flight = null;
+    this.applyIntroPose();
+    this.requestRender();
+  }
+
+  applyIntroPose() {
+    const { target, position } = introPose(this.intro, headPoint(this.parts) ?? OVERVIEW.target, OVERVIEW);
+    this.controls.target.copy(target);
+    this.camera.position.copy(position);
+  }
+
   // Keyboard: arrows rotate around the target, plus and minus zoom.
   nudge(key) {
-    if (this.playing) return false; // the camera is locked in Play
+    if (this.playing || this.intro !== null) return false; // the camera is locked in Play and in the intro
     const offset = this.camera.position.clone().sub(this.controls.target);
     const spherical = new THREE.Spherical().setFromVector3(offset);
     if (key === "ArrowLeft") spherical.theta -= ROTATE_STEP;
