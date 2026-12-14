@@ -268,6 +268,48 @@ EBONY = material("ebony", (0.004, 0.004, 0.004), 0.4)
 MAPLE = material("maple", (0.4, 0.18, 0.06), 0.7)
 
 
+# ---- A dark inside, so the f-holes read as openings ----
+# The model's back and ribs are single sheets: seen through the f-holes they show the same
+# wood as the outside. A copy of each sheet, a little inside it and seen only from inside,
+# gets a dark material. It is joined into the back or the ribs (one node per part), so picking,
+# the glow and Assemble mode treat it as that part.
+INSIDE = material("inside", (0.018, 0.01, 0.006), 0.9)
+INSIDE.use_backface_culling = True  # exported single sided: invisible from outside
+LINING_GAP = 0.08  # cm inside the sheet
+FRONT = Vector((0, -1, 0))  # Blender -Y is glTF +Z, towards the viewer
+
+
+def add_lining(part, inward, faces=None):
+    """Joins into the part a dark copy of its faces, facing inward(point)."""
+    lining = bpy.data.objects.new(f"{part}-lining", violin[part].data.copy())
+    collection.objects.link(lining)
+    if faces:
+        simplify(lining, faces)
+    bm = bmesh.new()
+    bm.from_mesh(lining.data)
+    for face in bm.faces:
+        face.material_index = 0
+        if face.normal.dot(inward(face.calc_center_median())) < 0:
+            face.normal_flip()
+    bm.normal_update()
+    for vert in bm.verts:
+        vert.co += vert.normal * LINING_GAP
+    bm.to_mesh(lining.data)
+    bm.free()
+    lining.data.materials.clear()
+    lining.data.materials.append(INSIDE)
+    target = violin[part]
+    with bpy.context.temp_override(active_object=target, object=target, selected_objects=[target, lining], selected_editable_objects=[target, lining]):
+        bpy.ops.object.join()
+
+
+rib_low, rib_high = box_of([violin["ribs"]])
+middle = (rib_low + rib_high) / 2
+
+add_lining("back", lambda point: FRONT, faces=3000)
+add_lining("ribs", lambda point: Vector((middle.x - point.x, 0, middle.z - point.z)).normalized())
+
+
 def shape(part, kind, size, location, mat, axis="Z"):
     bm = bmesh.new()
     if kind == "box":

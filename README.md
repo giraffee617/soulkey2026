@@ -131,7 +131,7 @@ The violin is the "Realistic violin" Blender model, converted with [Blender](htt
 blender -b -P scripts/model/convert-blend-violin.py -- <uploads_files_2252524_realistic-violin.blend>
 ```
 
-It maps the model's pieces to the part ids, simplifies the heaviest ones, adds the nut, saddle, soundpost and bass bar as simple shapes, turns and scales the violin to 59 cm with the scroll up, and keeps the bow from the current `violin.glb` (a second path after the `.blend` file takes the bow from another GLB).
+It maps the model's pieces to the part ids, simplifies the heaviest ones, adds the nut, saddle, soundpost and bass bar as simple shapes, lines the inside of the back and ribs with a dark material (so the f-holes look like openings), turns and scales the violin to 59 cm with the scroll up, and keeps the bow from the current `violin.glb` (a second path after the `.blend` file takes the bow from another GLB).
 
 The bow comes from the earlier free 3DS model, converted with:
 
