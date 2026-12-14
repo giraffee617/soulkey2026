@@ -126,7 +126,15 @@ npm test
 
 The site loads `public/models/violin.glb`. The rule for any model: every top-level node is named with a part id from `db/seed/violin.json`. Parts drawn on another part's texture point at that part (`PART_HOSTS` in `js/scene/violin-model.js`). If the model fails to load, the stand-in violin appears instead.
 
-The current model is a free 3DS model, converted with:
+The violin is the "Realistic violin" Blender model, converted with [Blender](https://www.blender.org) 4.2 or newer:
+
+```
+blender -b -P scripts/model/convert-blend-violin.py -- <uploads_files_2252524_realistic-violin.blend>
+```
+
+It maps the model's pieces to the part ids, simplifies the heaviest ones, adds the nut, saddle, soundpost and bass bar as simple shapes, lines the inside of the back and ribs with a dark material (so the f-holes look like openings), turns and scales the violin to 59 cm with the scroll up, and keeps the bow from the current `violin.glb` (a second path after the `.blend` file takes the bow from another GLB).
+
+The bow comes from the earlier free 3DS model, converted with:
 
 ```
 node scripts/model/convert-free-violin.mjs <folder with VIOLIN_L.3DS and its JPGs>
