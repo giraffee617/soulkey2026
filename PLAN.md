@@ -210,7 +210,7 @@ Evidence for the report: frame gaps during the intro, memory after opening and c
 
 ## Current 3D model
 
-The site uses a free model Maralgua provided (`VIOLIN_L.3DS`), converted to `public/models/violin.glb` by `scripts/model/convert-free-violin.mjs`. It has every part except the f-holes and purfling (painted on the top, so they highlight the top). Nut, fine tuners, soundpost and bass bar were added as simple shapes. The stand-in violin is the fallback if the model fails to load.
+The site uses the "Realistic violin" Blender model Maralgua provided (`uploads_files_2252524_realistic-violin.blend`, by Anxhelo24j), converted to `public/models/violin.glb` by `scripts/model/convert-blend-violin.py`. The f-holes are cut into its top, and the purfling is part of the top too, so both highlight the top. Nut, saddle, soundpost and bass bar were added as simple shapes. The bow is still the one from the earlier free model (`VIOLIN_L.3DS`, converted by `scripts/model/convert-free-violin.mjs`). The stand-in violin is the fallback if the model fails to load.
 
 ## Open decisions
 
