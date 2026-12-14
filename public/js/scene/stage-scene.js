@@ -12,6 +12,7 @@ import { stringLines, playerView } from "./play-view.js";
 import { nearestString } from "./string-hits.js";
 import { BowGesture } from "./bow-gesture.js";
 import { StringVibration } from "./string-vibration.js";
+import { insetView } from "./view-inset.js";
 import { headPoint, introPose } from "./intro-camera.js";
 import { AssemblyMotion, ASSEMBLE_DIRECTION, assemblyView } from "./assembly-motion.js";
 import { createBeam } from "./beam.js";
@@ -20,6 +21,7 @@ import { GoldDust } from "./gold-dust.js";
 
 const OVERVIEW = { target: new THREE.Vector3(0, 0, 0), distance: 125 };
 const FLIGHT_MS = 700;
+const INSET_MS = 320; // as long as the bottom sheet's slide (--duration in tokens.css)
 const DRAG_THRESHOLD_PX = 5;
 const MAX_DISTANCE = 180;
 const ROTATE_STEP = THREE.MathUtils.degToRad(10);
@@ -32,6 +34,7 @@ const DUST_MOTES = { phone: 110, desktop: 200 };
 const DUST_FPS = 30;
 
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const easeOut = (t) => 1 - (1 - t) ** 3;
 
 export class StageScene {
   constructor(host, { palette, reducedMotion, onPick, onHover, onStatus = () => {}, onPluck = () => {}, onBow = () => {} }) {
@@ -53,6 +56,8 @@ export class StageScene {
     this.lastDraw = 0;
     this.intro = null; // camera progress through the scroll intro (0 to 1), or null when it is not playing
     this.mode = "explore";
+    // How many pixels at the bottom of the stage are covered (the phone's bottom sheet), easing to `to`.
+    this.inset = { from: 0, to: 0, start: 0, value: 0 };
 
     // Assemble mode state: how many build steps are in place, and the parts' motion.
     this.built = 0;
@@ -202,12 +207,49 @@ export class StageScene {
     const { clientWidth: width, clientHeight: height } = this.host;
     if (!width || !height) return;
     this.renderer.setSize(width, height, false);
-    this.camera.aspect = width / height;
-    this.camera.updateProjectionMatrix();
-    this.dust.resize(this.renderer.domElement.height, this.camera.fov, this.renderer.getPixelRatio());
+    this.applyProjection();
     if (this.playing) this.jumpToPlayerView();
     else if (this.mode === "assemble" && !this.selected) this.flyHome();
     this.requestRender();
+  }
+
+  // The camera's projection frames the part of the stage the sheet leaves visible (view-inset.js).
+  applyProjection() {
+    const { clientWidth: width, clientHeight: height } = this.host;
+    if (!width || !height) return;
+    const view = insetView(width, height, this.inset.value);
+    this.camera.aspect = view.aspect;
+    if (view.offset) this.camera.setViewOffset(...view.offset);
+    else this.camera.clearViewOffset();
+    this.camera.updateProjectionMatrix();
+    const pixelRatio = this.renderer.getPixelRatio();
+    this.dust.resize(view.visibleHeight * pixelRatio, this.camera.fov, pixelRatio);
+  }
+
+  // The aspect of the visible part once the sheet has finished moving. Views fitted to the
+  // screen (Play, the whole of Assemble) use it, so a flight ends where it fits.
+  fitAspect() {
+    const { clientWidth: width, clientHeight: height } = this.host;
+    return width && height ? insetView(width, height, this.inset.to).aspect : this.camera.aspect;
+  }
+
+  // px: how many pixels at the bottom of the stage are covered. The framing eases there with the sheet.
+  setInsetBottom(px) {
+    const to = Math.max(0, Number(px) || 0);
+    if (to === this.inset.to) return;
+    this.inset = { from: this.inset.value, to, start: performance.now(), value: this.inset.value };
+    // Explore keeps its view: the new projection alone re-centres it. Fitted views fit again.
+    if (this.playing || (this.mode === "assemble" && !this.selected)) this.flyHome();
+    this.requestRender();
+  }
+
+  stepInset(now) {
+    const { from, to, start, value } = this.inset;
+    if (value === to) return false;
+    const t = this.reducedMotion ? 1 : Math.min(1, (now - start) / INSET_MS);
+    this.inset.value = t === 1 ? to : from + (to - from) * easeOut(t);
+    this.applyProjection();
+    return t < 1;
   }
 
   // Selection: gold glow on the chosen part, see-through top for inside parts, camera flight.
@@ -265,7 +307,7 @@ export class StageScene {
 
   // The view that fits every part where it comes to rest. Zooming out is allowed that far, but no further.
   assemblyView() {
-    const view = assemblyView(this.assembly.restingBounds(), this.camera.aspect, this.camera.fov);
+    const view = assemblyView(this.assembly.restingBounds(), this.fitAspect(), this.camera.fov);
     if (view) this.controls.maxDistance = Math.max(MAX_DISTANCE, view.position.distanceTo(view.target) * 1.2);
     return view;
   }
@@ -377,13 +419,14 @@ export class StageScene {
 
   render(now) {
     this.frame = 0;
+    const insetting = this.stepInset(now);
     const flying = this.stepFlight(now);
     const damping = this.controls.update();
     const bowing = Boolean(this.playPointer?.bowing);
     if (bowing) this.bow(this.playPointer.id, this.bowGesture.levelAt(now));
     const shivering = this.vibration.step(now);
     const assembling = this.assembly.step(now);
-    const busy = flying || damping || bowing || shivering || assembling;
+    const busy = insetting || flying || damping || bowing || shivering || assembling;
     const changed = this.changed;
     this.changed = false;
     const drifting = this.dust.step(now);
@@ -445,7 +488,7 @@ export class StageScene {
 
   playerView() {
     this.lines ??= stringLines(this.parts, this.stringIds);
-    return playerView(this.lines, this.camera.aspect, this.camera.fov);
+    return playerView(this.lines, this.fitAspect(), this.camera.fov);
   }
 
   jumpToPlayerView() {

@@ -68,6 +68,19 @@ test("on a wide screen the side panel is never inert, and Escape leaves it alone
   assert.ok(content.every((element) => !element.inert));
 });
 
+test("the stage hears how much the sheet covers (the handle when closed, all of it when open, nothing as a side panel), and only when it changes", () => {
+  const sheetElement = Object.assign(new FakeElement(), { offsetHeight: 480 });
+  const handle = Object.assign(new FakeElement(), { offsetHeight: 56 });
+  sheetElement.dataset.open = "false";
+  const media = new FakeMedia(true);
+  const heard = [];
+  const sheet = createBottomSheet({ sheet: sheetElement, handle, content: [], media, labels: { open: "Show", close: "Hide" }, onCover: (px) => heard.push(px) });
+  sheet.setOpen(true);
+  sheet.setLabels({ open: "Харах", close: "Хаах" }); // same cover: not reported again
+  media.flip(false);
+  assert.deepEqual(heard, [56, 480, 0]);
+});
+
 test("changing language relabels the handle, and dispose stops listening", () => {
   const { handle, controller: sheet } = setup();
   sheet.setLabels({ open: "Хэсгүүдийг харах", close: "Хэсгүүдийг хаах" });

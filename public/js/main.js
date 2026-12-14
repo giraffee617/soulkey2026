@@ -36,7 +36,14 @@ const sheet = createBottomSheet({
   content: [panel, partsList],
   media: matchMedia(SHEET_QUERY),
   labels: sheetLabels(store.lang()),
+  onCover: (covered) => coverStage(covered),
 });
+
+// The sheet is fixed to the bottom of the screen; the stage learns how much of itself that hides.
+function coverStage(covered) {
+  const hidden = stage.getBoundingClientRect().bottom - (window.innerHeight - covered);
+  stage.setAttribute("inset-bottom", String(Math.max(0, Math.round(hidden))));
+}
 
 // Events out of components, into the store.
 document.addEventListener("sk-part-pick", (event) => store.selectPart(event.detail.id));
