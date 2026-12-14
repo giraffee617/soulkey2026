@@ -7,21 +7,25 @@
 }
 
 .mode-tabs__tab {
-  padding: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-4);
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: none;
   color: var(--text-muted);
-  font-size: var(--size-small);
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
 }
 
+.mode-tabs__tab:hover {
+  color: var(--text);
+}
+
 .mode-tabs__tab[aria-selected="true"] {
   color: var(--text);
-  border-color: var(--accent-strong);
-  background: var(--accent-strong);
+  border-color: var(--hairline-strong);
+  background: var(--wine-velvet);
 }
 
 .mode-tabs__tab[aria-disabled="true"] {
@@ -38,8 +42,13 @@
 
 @media (max-width: 760px) {
   .mode-tabs__tab {
+    padding-inline: var(--space-3);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .lang-switch__option {
     padding-inline: var(--space-2);
-    letter-spacing: 0.04em;
   }
 
   /* Keep "soon" for screen readers, hide it visually to save width. */
@@ -56,23 +65,29 @@
 /* sk-lang-switch */
 .lang-switch {
   display: flex;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-  overflow: hidden;
+  padding: 2px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
 }
 
 .lang-switch__option {
   padding: var(--space-1) var(--space-3);
   border: 0;
+  border-radius: 999px;
   background: none;
   color: var(--text-muted);
-  font-size: var(--size-small);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
   cursor: pointer;
 }
 
+.lang-switch__option:hover {
+  color: var(--text);
+}
+
 .lang-switch__option[aria-pressed="true"] {
-  color: var(--page);
-  background: var(--accent);
+  color: var(--on-accent);
+  background: var(--gold-foil);
 }
 
 /* sk-stage */
@@ -80,8 +95,17 @@
   display: block;
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 20%, var(--color-panel) 0%, var(--page) 70%);
+  background: radial-gradient(ellipse at 50% 25%, var(--surface) 0%, var(--page) 72%);
   touch-action: none;
+}
+
+/* A soft vignette, like the edge of a theatre spotlight. It never catches the pointer. */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 75% at 50% 45%, transparent 55%, var(--vignette) 100%);
+  pointer-events: none;
 }
 
 .stage canvas {
@@ -100,12 +124,16 @@
   width: fit-content;
   max-width: calc(100% - 2 * var(--space-4));
   margin-inline: auto;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius);
+  z-index: 1;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
   background: var(--stage-hint-backdrop);
+  backdrop-filter: blur(6px);
   text-align: center;
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-size: var(--size-small);
+  letter-spacing: 0.04em;
   pointer-events: none;
 }
 
@@ -118,12 +146,14 @@
 /* Play: the note name of the string that sounds, fading in near the top of the stage. */
 .stage__note {
   position: absolute;
+  z-index: 1;
   inset: var(--space-6) 0 auto 0;
   text-align: center;
   font-family: var(--font-title);
   font-size: var(--size-note);
   line-height: 1;
-  color: var(--accent);
+  color: var(--text);
+  text-shadow: 0 0 1.5rem var(--intro-glow);
   pointer-events: none;
   opacity: 0;
   transform: translateY(calc(-1 * var(--space-2)));
@@ -148,9 +178,11 @@
   width: fit-content;
   max-width: calc(100% - 2 * var(--space-4));
   margin-inline: auto;
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid var(--hairline);
+  border-radius: calc(var(--radius) * 3);
   background: var(--stage-hint-backdrop);
+  backdrop-filter: blur(6px);
   text-align: center;
 }
 
@@ -161,7 +193,7 @@
 .assemble-bar__status {
   color: var(--text);
   font-size: var(--size-small);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 .assemble-bar__buttons {
@@ -172,20 +204,23 @@
 }
 
 .assemble-bar__button {
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
   background: none;
   color: var(--text);
-  font-size: var(--size-small);
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
 }
 
+.assemble-bar__button:hover {
+  border-color: var(--accent-text);
+}
+
 .assemble-bar__button[data-action="next"] {
-  border-color: var(--accent-strong);
-  background: var(--accent-strong);
+  background: var(--wine-velvet);
 }
 
 .assemble-bar__button[aria-disabled="true"] {
@@ -206,44 +241,93 @@
     align-items: center;
     justify-content: center;
     width: 100%;
+    flex-direction: column;
+    gap: var(--space-2);
     height: var(--sheet-peek);
     border: 0;
     background: none;
     color: var(--text-muted);
-    font-size: var(--size-small);
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     cursor: pointer;
+  }
+
+  /* The grab bar that says "this slides" */
+  .sheet-handle::before {
+    content: "";
+    width: 2.5rem;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--hairline-strong);
   }
 }
 
 /* sk-panel */
 .part-info {
+  position: relative;
   display: block;
-  padding: var(--space-6);
+  margin: var(--space-4);
+  padding: var(--space-6) var(--space-6) var(--space-4);
+}
+
+/* Small gold flourishes at the panel's top corners (PLAN.md, Elegant info table) */
+.part-info::before,
+.part-info::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-top: 1px solid var(--accent);
+  pointer-events: none;
+}
+
+.part-info::before {
+  left: 0;
+  border-left: 1px solid var(--accent);
+}
+
+.part-info::after {
+  right: 0;
+  border-right: 1px solid var(--accent);
 }
 
 .part-info__title {
   font-family: var(--font-title);
   font-size: var(--size-title);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--text);
+  text-shadow: 0 0 1.25rem var(--intro-glow);
 }
 
 .part-info__title[lang="mn"] {
   font-family: var(--font-body);
   font-size: var(--size-title-plain);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: none;
 }
 
 .part-info__group {
-  margin-top: var(--space-1);
-  color: var(--accent);
-  font-size: var(--size-small);
-  letter-spacing: 0.12em;
+  margin-top: var(--space-2);
+  color: var(--accent-text);
+  font-size: 0.6875rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
+}
+
+/* A short gold rule under the group name */
+.part-info__group::after {
+  content: "";
+  display: block;
+  width: 5rem;
+  height: 1px;
+  margin-top: var(--space-3);
+  background: var(--gold-rule);
 }
 
 .part-info__empty {
@@ -252,17 +336,20 @@
 
 .part-info__retry {
   margin-top: var(--space-4);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-6);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
   background: none;
-  color: var(--accent);
+  color: var(--text);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
 .part-info__retry:hover {
-  background: var(--accent);
-  color: var(--page);
+  background: var(--gold-foil);
+  color: var(--on-accent);
 }
 
 
@@ -275,20 +362,22 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
-  padding-block: var(--space-3);
-  background: linear-gradient(90deg, transparent, var(--accent), transparent) bottom / 100% 1px no-repeat;
+  padding-block: var(--space-4);
+  background: linear-gradient(90deg, transparent, var(--hairline-strong), transparent) bottom / 100% 1px no-repeat;
 }
 
 .info-table__label {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.6875rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
 .info-table__value {
   margin: 0;
+  max-width: 62ch;
   color: var(--text-muted);
+  line-height: 1.65;
 }
 
 .info-table__value[data-pending="true"] {
@@ -330,7 +419,7 @@
 }
 
 .info-table__link {
-  color: var(--accent);
+  color: var(--accent-text);
   text-underline-offset: 0.2em;
   overflow-wrap: anywhere;
 }
@@ -351,16 +440,27 @@
 /* sk-parts-list */
 .parts-list {
   display: block;
-  padding: 0 var(--space-6) var(--space-8);
+  padding: 0 calc(var(--space-4) + var(--space-6)) var(--space-8); /* lines up with the panel text above */
 }
 
 .parts-list__heading {
-  margin: var(--space-6) 0 var(--space-2);
-  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-8) 0 var(--space-3);
+  color: var(--accent-text);
   font-size: 0.6875rem;
   font-weight: 400;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
+}
+
+/* A hairline runs from the heading to the edge, fading out */
+.parts-list__heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--hairline-strong), transparent);
 }
 
 .parts-list__items {
@@ -373,24 +473,26 @@
 }
 
 .parts-list__item {
-  padding: var(--space-1) var(--space-3);
+  padding: var(--space-1) var(--space-4);
   border: 1px solid var(--hairline);
   border-radius: 999px;
   background: none;
   color: var(--text-muted);
   font-size: var(--size-small);
+  letter-spacing: 0.02em;
   cursor: pointer;
 }
 
 .parts-list__item:hover {
-  border-color: var(--accent);
+  border-color: var(--hairline-strong);
+  background: var(--surface-raised);
   color: var(--text);
 }
 
 .parts-list__item[aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--page);
-  background: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+  background: var(--gold-foil);
 }
 
 /* sk-intro: the curtain and scroll intro, over the whole page. Scrolling inside it drives
@@ -491,13 +593,16 @@
 .intro__title {
   font-family: var(--font-title);
   font-size: clamp(4rem, 14vw, 8rem);
-  line-height: 1.1;
+  line-height: 1.25;
   color: var(--text);
-  text-shadow: 0 0 2rem var(--intro-glow);
+  background: var(--gold-foil);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 1.5rem var(--intro-glow));
 }
 
 .intro__subtitle {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--size-small);
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -538,24 +643,77 @@
   z-index: 1;
   top: var(--space-4);
   right: var(--space-4);
-  padding: var(--space-1) var(--space-4);
-  border: 1px solid var(--accent);
+  padding: var(--space-2) var(--space-6);
+  border: 1px solid var(--hairline-strong);
   border-radius: 999px;
   background: var(--stage-hint-backdrop);
+  backdrop-filter: blur(6px);
   color: var(--text);
-  font-size: var(--size-small);
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
   opacity: calc(1 - var(--intro-settle, 0));
 }
 
 .intro__skip:hover {
-  background: var(--accent);
-  color: var(--page);
+  background: var(--gold-foil);
+  color: var(--on-accent);
 }
 
 /* The stage hint waits until the violin has settled. */
 body[data-intro] .stage__hint {
   opacity: 0;
+}
+
+/* Gold sheen: a soft band of light sweeps across gold and velvet controls, on hover and
+   once when a control becomes the chosen one. Only transform moves (Week 3), and with
+   reduced motion there is no sheen at all. */
+.mode-tabs__tab,
+.lang-switch__option,
+.parts-list__item,
+.assemble-bar__button,
+.part-info__retry {
+  position: relative; /* "Skip intro" is already positioned, so it keeps its own place */
+}
+
+:is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__button, .part-info__retry, .intro__skip) {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+:is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__button, .part-info__retry, .intro__skip)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--sheen);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__button, .part-info__retry, .intro__skip):hover::after {
+    transform: translateX(110%);
+    transition: transform var(--duration-sheen) var(--ease-sheen);
+  }
+
+  :is(.mode-tabs__tab[aria-selected="true"], .lang-switch__option[aria-pressed="true"], .parts-list__item[aria-pressed="true"])::after {
+    animation: sheen-sweep var(--duration-sheen) var(--ease-sheen) 120ms both;
+  }
+}
+
+@keyframes sheen-sweep {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__button, .part-info__retry, .intro__skip)::after {
+    display: none;
+  }
 }

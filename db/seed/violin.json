@@ -9,14 +9,14 @@
       "id": "body",
       "name": {
         "en": "Body",
-        "mn": ""
+        "mn": "Их бие"
       },
       "parts": [
         {
           "id": "top",
           "name": {
             "en": "Top",
-            "mn": ""
+            "mn": "Дээд тавцан"
           },
           "texts": {
             "en": {
@@ -26,10 +26,10 @@
               "funFact": "The top is usually made from two matching halves of spruce glued together down the middle."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Чавхдасны чичирхийллийг гүүрээр дамжуулан хүлээн авч, өөрөө чичирхийлснээр хийлийн дууг гаргахад тусална.",
+              "madeOf": "Гацуур мод",
+              "whereItSits": "Хийлийн их биеийн урд талын нүүр. Гүүр яг түүн дээр зогсоно.",
+              "funFact": "Дээд тавцанг ихэвчлэн ижил хээтэй хоёр хагас гацуур модыг голоор нь нийлүүлэн нааж хийдэг."
             }
           },
           "sources": [
@@ -60,6 +60,10 @@
             {
               "title": "German Violin with Berliner Patent Tailpiece",
               "url": "https://dashboard.si.edu/object/german-violin-berliner-patent-tailpiece%3Anmah_606803"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -67,7 +71,7 @@
           "id": "back",
           "name": {
             "en": "Back",
-            "mn": ""
+            "mn": "Доод тавцан"
           },
           "texts": {
             "en": {
@@ -77,10 +81,10 @@
               "funFact": "The maple back is much stiffer than the softer spruce top it faces."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Гурвалсан дууны холбогчоор дамжин дээд тавцангаас чичирхийлэл авч, өөрөө ч чичирхийлж, чавхдасны чичирхийллийг дуу болгоход тусална.",
+              "madeOf": "Агч мод",
+              "whereItSits": "Их биеийн ар тал. Дээд тавцангийн эсрэг талд байх ба хоёулаа хажуугийн муруй хэсгүүдээр холбогдоно.",
+              "funFact": "Агч модон доод тавцан нь өөдөөс нь харсан зөөлөн гацуур дээд тавцангаас хамаагүй хатуу."
             }
           },
           "sources": [
@@ -115,6 +119,10 @@
             {
               "title": "Five More Things You May Not Know About String Instruments",
               "url": "https://hub.yamaha.com/strings/s-acoustic/five-more-things-you-may-not-know-about-string-instruments"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -132,9 +140,9 @@
               "funFact": null
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
+              "whatItDoes": "Дээд болон доод тавцанг холбож, хооронд нь зай гаргаж, их биеийг бүрдүүлдэг муруй хажуу хэсгүүд.",
+              "madeOf": "Агч мод",
+              "whereItSits": "Их биеийн хүрээг бүтэн тойрч, дээд болон доод тавцангийн хооронд байрлана.",
               "funFact": null
             }
           },
@@ -165,7 +173,7 @@
           "id": "f-holes",
           "name": {
             "en": "F-holes",
-            "mn": ""
+            "mn": "Эф дууны нүх"
           },
           "texts": {
             "en": {
@@ -175,10 +183,10 @@
               "funFact": "Makers put in and adjust the soundpost by reaching inside the violin through an f-hole."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Их бие доторх чичирхийлж буй агаарыг гадагш гаргаж, гүүрийн орчимд дээд тавцанг илүү чөлөөтэй чичирхийлэхэд тусална.",
+              "madeOf": "Дээд тавцанд зүсэж гаргасан нүх; өөр материал ороогүй",
+              "whereItSits": "Дээд тавцан дээр, гүүрийн хоёр талд нэг нэгээр байх f үсэг хэлбэртэй хоёр нүх.",
+              "funFact": "Хийл урчууд гурвалсан дууны холбогчийг эф дууны нүхээр дамжуулан дотор нь байрлуулж, тохируулдаг."
             }
           },
           "sources": [
@@ -201,6 +209,10 @@
             {
               "title": "How a Violin is Made:Varnishing, assembly, and then some - Musical Instrument Guide - Yamaha Corporation",
               "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/manufacturing/manufacturing003.html"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -218,9 +230,9 @@
               "funFact": null
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
+              "whatItDoes": "Ирмэгээс эхэлсэн хагарлыг цааш тархахаас сэргийлж, хийлд нарийн гоёмсог хүрээ өгнө.",
+              "madeOf": "Давхарласан модны нимгэн туузууд",
+              "whereItSits": "Дээд болон доод тавцангийн ирмэгийн яг дотор талаар үргэлжлэх ховилд шигтгэсэн.",
               "funFact": null
             }
           },
@@ -251,7 +263,7 @@
           "id": "end-button",
           "name": {
             "en": "End button",
-            "mn": ""
+            "mn": "Товч"
           },
           "texts": {
             "en": {
@@ -267,7 +279,12 @@
               "funFact": null
             }
           },
-          "sources": []
+          "sources": [
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
+            }
+          ]
         }
       ]
     },
@@ -275,14 +292,14 @@
       "id": "neck",
       "name": {
         "en": "Neck and scroll",
-        "mn": ""
+        "mn": "Хүзүү ба толгой"
       },
       "parts": [
         {
           "id": "neck",
           "name": {
             "en": "Neck",
-            "mn": ""
+            "mn": "Хүзүү"
           },
           "texts": {
             "en": {
@@ -292,10 +309,10 @@
               "funFact": "Almost every old violin had its original neck swapped for a longer, more tilted one to make it sound louder."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Их биеийг чихнүүд суудаг хэсэгтэй холбоно. Тоглохдоо зүүн гараараа хүзүүг барьж, дээш доош гулсуулна.",
+              "madeOf": "Агч мод, толгойтой нь нэг хэсэг болгон сийлсэн",
+              "whereItSits": "Их биеийн дээд талаас сунаж гарч, чихнүүд суудаг хэсэг рүү үргэлжилнэ.",
+              "funFact": "Бараг бүх эртний хийлийн анхны хүзүүг илүү чанга дуугаргахын тулд илүү урт, илүү хазайсан хүзүүгээр сольсон байдаг."
             }
           },
           "sources": [
@@ -326,6 +343,10 @@
             {
               "title": "Pegbox",
               "url": "https://oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/pegbox.html"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -333,7 +354,7 @@
           "id": "scroll",
           "name": {
             "en": "Scroll",
-            "mn": ""
+            "mn": "Толгой"
           },
           "texts": {
             "en": {
@@ -343,10 +364,10 @@
               "funFact": "Experts see the scroll as a maker's signature: a neat, even curl shows off their carving skill."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Хийлийн оройг чимэглэн төгсгөх мушгиа хээ. Дуунд нөлөөлдөггүй.",
+              "madeOf": "Агч мод, хүзүү болон чихнүүд суудаг хэсэгтэй хамт сийлсэн",
+              "whereItSits": "Хийлийн хамгийн дээд үзүүрт, чихнүүд суудаг хэсгийн яг дээр.",
+              "funFact": "Мэргэжилтнүүд толгойг урчийн гарын үсэг гэж үздэг: жигд, цэвэрхэн мушгиа нь сийлбэрийн ур чадварыг харуулна."
             }
           },
           "sources": [
@@ -385,6 +406,10 @@
             {
               "title": "The Violin, Guide Sheet No. 8 (Musikinstrumenten-Museum SIM PK Berlin)",
               "url": "https://www.simpk.de/fileadmin/user_upload_sim/Dokumente/Museum/Sammlung/Fuehrungsblaetter_EN/FB_08_Geige_GB_pre.pdf"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -402,9 +427,9 @@
               "funFact": null
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
+              "whatItDoes": "Хөг тааруулах дөрвөн чихийг барина. Чавхдаснууд эдгээр чихэнд ороогдож, чангарч хөг нь тохирно.",
+              "madeOf": "Агч мод, хүзүү болон толгойтой нэг хэсэг болгон сийлсэн",
+              "whereItSits": "Хүзүүний дээд үзүүрт, толгойн яг доор.",
               "funFact": null
             }
           },
@@ -439,7 +464,7 @@
           "id": "pegs",
           "name": {
             "en": "Pegs",
-            "mn": ""
+            "mn": "Чих"
           },
           "texts": {
             "en": {
@@ -449,9 +474,9 @@
               "funFact": null
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
+              "whatItDoes": "Чавхдас бүр нэг чихэнд ороогдоно. Чихийг эргүүлж чавхдасыг чангалах эсвэл суллан хөг тааруулна.",
+              "madeOf": "Хатуу мод, ихэвчлэн хар мод (эбони), розвуд эсвэл самшит",
+              "whereItSits": "Дөрвөн чих нь чихнүүд суудаг хэсгийн хажуугийн нүхнүүдэд хоёр талд хоёр хоёроороо суусан.",
               "funFact": null
             }
           },
@@ -479,6 +504,10 @@
             {
               "title": "Stringed instrument - The violin family | Britannica",
               "url": "https://www.britannica.com/art/stringed-instrument/The-violin-family"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -496,9 +525,9 @@
               "funFact": null
             },
             "mn": {
-              "whatItDoes": null,
+              "whatItDoes": "Чавхдаснууд чих рүү явахдаа дээгүүр нь гарна. Энэ хэсэг болон гүүр нь чавхдас бүрийн чичирхийлэх хэсгийн хоёр төгсгөлийг тогтооно.",
               "madeOf": null,
-              "whereItSits": null,
+              "whereItSits": "Том грифийн дээд үзүүрт, хүзүүний дээд талд байх жижиг товгор.",
               "funFact": null
             }
           },
@@ -521,7 +550,7 @@
           "id": "fingerboard",
           "name": {
             "en": "Fingerboard",
-            "mn": ""
+            "mn": "Том гриф"
           },
           "texts": {
             "en": {
@@ -531,10 +560,10 @@
               "funFact": "Older violins had shorter fingerboards; they were later made longer so players could reach higher notes."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Зүүн гарын хуруугаар чавхдасыг үүн дээр дарж нотыг өөрчилнө. Хөндлөн ладгүй.",
+              "madeOf": "Хар мод (эбони)",
+              "whereItSits": "Хүзүүн дээр наасан бөгөөд их биеийн дээгүүр гүүр рүү сунаж гарна.",
+              "funFact": "Эртний хийлийн гриф богино байсан; хожим нь тоглогчид өндөр нот хүрэхийн тулд уртасгажээ."
             }
           },
           "sources": [
@@ -569,6 +598,10 @@
             {
               "title": "Violin by Antonio Stradivari, Cremona, 1704, \"Betts\" | Library of Congress",
               "url": "https://www.loc.gov/collections/musical-instruments-at-the-library-of-congress/articles-and-essays/stringed-instrument-collection/violins/betts/"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         }
@@ -585,7 +618,7 @@
           "id": "bridge",
           "name": {
             "en": "Bridge",
-            "mn": ""
+            "mn": "Гүүр"
           },
           "texts": {
             "en": {
@@ -595,10 +628,10 @@
               "funFact": "The bridge isn't glued down. Only the pressure of the strings pressing on it holds it in place."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Чавхдасны чичирхийллийг дээд тавцан руу дамжуулж, хамаагүй чанга дуу болгоно. Чавхдас дангаараа маш бага дуу гаргадаг.",
+              "madeOf": "Агч мод",
+              "whereItSits": "Дээд тавцан дээр хоёр эф дууны нүхний хооронд босоо зогсох ба чавхдаснууд дээд ирмэгийн ховилууд дээр тулна.",
+              "funFact": "Гүүрийг наадаггүй. Түүнийг зөвхөн дээрээс нь дарах чавхдасны хүч л байранд нь барьдаг."
             }
           },
           "sources": [
@@ -633,6 +666,10 @@
             {
               "title": "Instrument Care-Violin, Viola & Cello | School of Music, University of Northern Iowa",
               "url": "https://music.uni.edu/suzuki-school/instrument-care-violin-viola-cello"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -640,7 +677,7 @@
           "id": "tailpiece",
           "name": {
             "en": "Tailpiece",
-            "mn": ""
+            "mn": "Жижиг гриф"
           },
           "texts": {
             "en": {
@@ -650,10 +687,10 @@
               "funFact": "Even small changes to a tailpiece's material or design can change how the whole violin sounds."
             },
             "mn": {
-              "whatItDoes": null,
+              "whatItDoes": "Дөрвөн чавхдасны доод үзүүрийг барьж, хийлийн доод хэсэгт бэхэлнэ.",
               "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whereItSits": "Гүүрийн доор, хийлийн доод хэсэгт байх ба хамгийн төгсгөлийн товчтой гогцоогоор холбогдоно.",
+              "funFact": "Жижиг грифийн материал эсвэл загварын өчүүхэн өөрчлөлт ч хийлийн бүх дуунд нөлөөлж чадна."
             }
           },
           "sources": [
@@ -672,6 +709,10 @@
             {
               "title": "Fittings - Collection of Historical String Instruments glossary, Oesterreichische Nationalbank",
               "url": "https://www.oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/fittings.html"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -679,7 +720,7 @@
           "id": "fine-tuners",
           "name": {
             "en": "Fine tuners",
-            "mn": ""
+            "mn": "Хөглөгч машинк"
           },
           "texts": {
             "en": {
@@ -689,10 +730,10 @@
               "funFact": "Some violins have a fine tuner only on the E string, while others have one for every string."
             },
             "mn": {
-              "whatItDoes": null,
+              "whatItDoes": "Чавхдасны хөгийг бага зэрэг, нарийн тааруулна. Энэ нь чих эргүүлэхээс хамаагүй амар.",
               "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whereItSits": "Жижиг гриф дээр, чавхдасны үзүүр дэгээдэх цэгт.",
+              "funFact": "Зарим хийлд хөглөгч машинк зөвхөн Ми чавхдас дээр, заримд нь бүх чавхдас дээр байдаг."
             }
           },
           "sources": [
@@ -711,6 +752,10 @@
             {
               "title": "Fittings - Collection of Historical String Instruments glossary, Oesterreichische Nationalbank",
               "url": "https://www.oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/fittings.html"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -718,7 +763,7 @@
           "id": "chinrest",
           "name": {
             "en": "Chinrest",
-            "mn": ""
+            "mn": "Эрүүвч"
           },
           "texts": {
             "en": {
@@ -728,10 +773,10 @@
               "funFact": "The chinrest wasn't invented until the 1820s. Composer and violinist Louis Spohr came up with it."
             },
             "mn": {
-              "whatItDoes": null,
+              "whatItDoes": "Эрүү, эрүүний ясаа тавих газар болж, хийлийг тогтвортой барихад тусална.",
               "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whereItSits": "Тоглогчийн эрүүн доор, хийлийг хүзүү болон эгэмний ясанд наан барих хэсэгт.",
+              "funFact": "Эрүүвч 1820-иод он хүртэл байгаагүй. Хийлч, хөгжмийн зохиолч Луи Шпор үүнийг зохион бүтээжээ."
             }
           },
           "sources": [
@@ -754,6 +799,10 @@
             {
               "title": "The Violin in the Sixteenth Century | Heilbrunn Timeline of Art History - The Metropolitan Museum of Art",
               "url": "https://artistproject.metmuseum.org/toah/hd/strd/hd_strd.htm"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -771,9 +820,9 @@
               "funFact": null
             },
             "mn": {
-              "whatItDoes": null,
+              "whatItDoes": "Жижиг грифийг барьдаг гогцоо дээд тавцангийн ирмэг дээгүүр нугалагдах цэгт түүний таталтыг даана.",
               "madeOf": null,
-              "whereItSits": null,
+              "whereItSits": "Дээд тавцангийн доод ирмэг дээр, жижиг грифийн гогцоо товч руу явахдаа нугалагдах газарт.",
               "funFact": null
             }
           },
@@ -792,7 +841,7 @@
           "id": "string-g",
           "name": {
             "en": "G string",
-            "mn": ""
+            "mn": "Соль чавхдас"
           },
           "texts": {
             "en": {
@@ -802,9 +851,9 @@
               "funFact": null
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
+              "whatItDoes": "Чичирхийлж дуу гаргана. Хуруу дарахгүйгээр тоглоход Соль (G) нот гарах ба дөрвөн чавхдасны хамгийн нам нь.",
+              "madeOf": "Гэдэс, нейлон эсвэл ган голтой, металл утсаар ороосон",
+              "whereItSits": "Чихнээсээ эхлэн том грифийн дагуу, гүүр дээгүүр гарч, жижиг гриф хүртэл татагдсан.",
               "funFact": null
             }
           },
@@ -836,6 +885,10 @@
             {
               "title": "Choosing a Violin: Choosing strings - Musical Instrument Guide - Yamaha Corporation",
               "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/selection/selection005.html"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -843,7 +896,7 @@
           "id": "string-d",
           "name": {
             "en": "D string",
-            "mn": ""
+            "mn": "Ре чавхдас"
           },
           "texts": {
             "en": {
@@ -853,10 +906,10 @@
               "funFact": "Next-door strings are tuned a 'fifth' apart: count up five note names from G (G-A-B-C-D) and you reach D."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Чичирхийлж дуу гаргана. Хуруу дарахгүйгээр тоглоход Ре (D) нот гарна. Соль, Ля хоёрын хооронд байх хоёр дахь нам чавхдас.",
+              "madeOf": "Гэдэс, нейлон эсвэл ган голтой, металл утсаар ороосон",
+              "whereItSits": "Чихнээсээ эхлэн том грифийн дагуу, гүүр дээгүүр гарч, жижиг гриф хүртэл татагдсан.",
+              "funFact": "Хөрш чавхдаснууд квинт зайтай тааруулагдана: Сольоос дээш таван нот тоолбол (Соль, Ля, Си, До, Ре) Ре гарна."
             }
           },
           "sources": [
@@ -887,6 +940,10 @@
             {
               "title": "Choosing a Violin: Choosing strings - Musical Instrument Guide - Yamaha Corporation",
               "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/selection/selection005.html"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -894,7 +951,7 @@
           "id": "string-a",
           "name": {
             "en": "A string",
-            "mn": ""
+            "mn": "Ля чавхдас"
           },
           "texts": {
             "en": {
@@ -904,10 +961,10 @@
               "funFact": "The open A string is normally tuned to vibrate 440 times per second (440 Hz)."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Чичирхийлж дуу гаргана. Хуруу дарахгүйгээр тоглоход Ля (A) нот гарна. Ре, Ми хоёрын хооронд байх хоёр дахь өндөр чавхдас.",
+              "madeOf": "Гэдэс, нейлон эсвэл ган голтой, металл утсаар ороосон",
+              "whereItSits": "Чихнээсээ эхлэн том грифийн дагуу, гүүр дээгүүр гарч, жижиг гриф хүртэл татагдсан.",
+              "funFact": "Ля чавхдасыг ихэвчлэн секундэд 440 удаа (440 Гц) чичирхийлэхээр тааруулдаг."
             }
           },
           "sources": [
@@ -942,6 +999,10 @@
             {
               "title": "Resonant Effects of the Violin Tailpiece (Jason Leung, McGill University thesis, 2015)",
               "url": "https://escholarship.mcgill.ca/downloads/5138jh40g"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -949,7 +1010,7 @@
           "id": "string-e",
           "name": {
             "en": "E string",
-            "mn": ""
+            "mn": "Ми чавхдас"
           },
           "texts": {
             "en": {
@@ -959,10 +1020,10 @@
               "funFact": "Even the E string was once made of gut. Steel strings only became popular during the 1900s."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Чичирхийлж дуу гаргана. Хуруу дарахгүйгээр тоглоход Ми (E) нот гарах ба дөрвөн чавхдасны хамгийн өндөр нь.",
+              "madeOf": "Ихэвчлэн ган",
+              "whereItSits": "Чихнээсээ эхлэн том грифийн дагуу, гүүр дээгүүр гарч, жижиг гриф хүртэл татагдсан.",
+              "funFact": "Ми чавхдас хүртэл нэгэн цагт гэдсээр хийгддэг байв. Ган чавхдас зөвхөн 1900-аад онд түгэн дэлгэрсэн."
             }
           },
           "sources": [
@@ -997,6 +1058,10 @@
             {
               "title": "Trivia: Steel strings or gut strings? That is the question - Musical Instrument Guide - Yamaha Corporation",
               "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/trivia/trivia004.html"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         }
@@ -1006,14 +1071,14 @@
       "id": "inside",
       "name": {
         "en": "Inside",
-        "mn": ""
+        "mn": "Дотор хэсэг"
       },
       "parts": [
         {
           "id": "soundpost",
           "name": {
             "en": "Soundpost",
-            "mn": ""
+            "mn": "Гурвалсан дууны холбогч"
           },
           "texts": {
             "en": {
@@ -1023,10 +1088,10 @@
               "funFact": "Because it matters so much to the sound, it is often nicknamed the violin's \"soul\"."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Дээд тавцангаас доод тавцан руу чичирхийлэл дамжуулж, чавхдасны доош дарах хүчний эсрэг дээд тавцанг тулж өгнө.",
+              "madeOf": "Гацуур мод",
+              "whereItSits": "Их биеийн дотор, дээд ба доод тавцангийн хооронд, Ми чавхдасны талын гүүрийн хөлний ойролцоо зогсоно.",
+              "funFact": "Дуунд маш их нөлөөлдөг тул түүнийг хийлийн «сүнс» гэж нэрлэх нь элбэг."
             }
           },
           "sources": [
@@ -1049,6 +1114,10 @@
             {
               "title": "Violin",
               "url": "https://hyperphysics.gsu.edu/hbase/Music/violin.html"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -1066,10 +1135,10 @@
               "funFact": "Many old violins had their bass bars replaced with longer, stronger ones when string tension rose in the 1800s."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Дээд тавцанг бэхжүүлж, гүүрийн нам талын хөлөөс ирэх чичирхийллийг тавцангийн дагуу тарааж, нам дууг дэмжинэ.",
+              "madeOf": "Урт, нимгэн модон тууз",
+              "whereItSits": "Дээд тавцангийн дотор талд, нам чавхдасны талын гүүрийн хөлний доор уртаашаа наасан.",
+              "funFact": "1800-аад онд чавхдасны таталт нэмэгдэхэд олон эртний хийлийн энэ хэсгийг илүү урт, бат бөхөөр сольжээ."
             }
           },
           "sources": [
@@ -1105,14 +1174,14 @@
       "id": "bow",
       "name": {
         "en": "Bow",
-        "mn": ""
+        "mn": "Нум"
       },
       "parts": [
         {
           "id": "stick",
           "name": {
             "en": "Stick",
-            "mn": ""
+            "mn": "Саваа"
           },
           "texts": {
             "en": {
@@ -1122,10 +1191,10 @@
               "funFact": "Pernambuco is also called brazilwood, and this tree helped give the country Brazil its name."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Нумын үндсэн их бие. Хялгас руу зөөлөн муруйсан нь хялгасыг чанга татсан байлгана.",
+              "madeOf": "Мод, уламжлалт ёсоор пернамбуко (Бразил мод)",
+              "whereItSits": "Таны барьдаг бариулаас эхлэн нумын үзүүр хүртэл бүх уртын дагуу үргэлжилнэ.",
+              "funFact": "Пернамбукогийн өөр нэр нь Бразил мод бөгөөд энэ мод Бразил улсад нэрээ өгөхөд нөлөөлсөн."
             }
           },
           "sources": [
@@ -1152,6 +1221,10 @@
             {
               "title": "Brazilwood | Britannica",
               "url": "https://www.britannica.com/topic/brazilwood"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -1159,7 +1232,7 @@
           "id": "hair",
           "name": {
             "en": "Hair",
-            "mn": ""
+            "mn": "Хялгас"
           },
           "texts": {
             "en": {
@@ -1169,10 +1242,10 @@
               "funFact": "Bow hair often comes from horses in cold countries, such as Mongolia."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Хялгас чавхдас дээгүүр үрэгдэж чичирхийлүүлнэ. Хялгасанд түрхсэн канифоль барьцыг сайжруулна.",
+              "madeOf": "Адууны хялгас, ихэвчлэн цагаан",
+              "whereItSits": "Савааны доор, үзүүрээс алх хүртэл татсан хавтгай тууз.",
+              "funFact": "Нумын хялгасыг ихэвчлэн Монгол зэрэг хүйтэн орны адуунаас авдаг."
             }
           },
           "sources": [
@@ -1199,6 +1272,10 @@
             {
               "title": "Terminology and Glossary - String Bows Terminology - Historical Instrument Collection | Birmingham City University",
               "url": "https://bcu.ac.uk/conservatoire/research/hic/how-to-use-the-collection/terminology-glossary/string-bows-terminology"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -1206,7 +1283,7 @@
           "id": "frog",
           "name": {
             "en": "Frog",
-            "mn": ""
+            "mn": "Алх"
           },
           "texts": {
             "en": {
@@ -1216,10 +1293,10 @@
               "funFact": "Many frogs have a small, shiny round 'eye' on each side, often made of mother-of-pearl."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Барих талдаа хялгасыг барьж, гулсан хөдөлж хялгасыг чангалж эсвэл сулруулна.",
+              "madeOf": "Ихэвчлэн хар мод (эбони), ихэнхдээ сувдан хясаагаар чимэглэсэн",
+              "whereItSits": "Нумын таны барьдаг үзүүрт, савааны яг доор.",
+              "funFact": "Олон алхны хоёр талд жижиг, гялалзсан дугуй «нүд» байх ба ихэвчлэн сувдан хясаагаар хийдэг."
             }
           },
           "sources": [
@@ -1250,6 +1327,10 @@
             {
               "title": "Bow for violin. - Musical Instrument Museums Edinburgh",
               "url": "https://collections.ed.ac.uk/mimed/record/16015"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -1257,7 +1338,7 @@
           "id": "screw",
           "name": {
             "en": "Screw",
-            "mn": ""
+            "mn": "Шураг"
           },
           "texts": {
             "en": {
@@ -1267,9 +1348,9 @@
               "funFact": null
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
+              "whatItDoes": "Шургийг эргүүлэхэд алх хөдөлж, тоглохын өмнө хялгас чангарна. Тоглож дуусаад буцааж суллаарай.",
+              "madeOf": "Хар мод (эбони) товчлуур, ихэвчлэн металл бөгжтэй",
+              "whereItSits": "Савааны хамгийн төгсгөлд, алхны яг ард.",
               "funFact": null
             }
           },
@@ -1301,6 +1382,10 @@
             {
               "title": "Bow for violin. - Musical Instrument Museums Edinburgh",
               "url": "https://collections.ed.ac.uk/mimed/record/16015"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         },
@@ -1308,7 +1393,7 @@
           "id": "tip",
           "name": {
             "en": "Tip",
-            "mn": ""
+            "mn": "Үзүүрийн хавтан"
           },
           "texts": {
             "en": {
@@ -1318,10 +1403,10 @@
               "funFact": "Today's tip shape grew out of designs by the Tourte family of bowmakers in the late 1700s."
             },
             "mn": {
-              "whatItDoes": null,
-              "madeOf": null,
-              "whereItSits": null,
-              "funFact": null
+              "whatItDoes": "Хялгасны нөгөө үзүүрийг бат бэх барина.",
+              "madeOf": "Савааны өөрийн мод, хамгаалах нүүр хавтантай",
+              "whereItSits": "Нумын алхны эсрэг талын нарийн үзүүрт.",
+              "funFact": "Өнөөгийн үзүүрийн хэлбэр 1700-аад оны сүүлээр нум хийдэг Турт гэр бүлийн загвараас үүссэн."
             }
           },
           "sources": [
@@ -1344,6 +1429,10 @@
             {
               "title": "violin bow (National Music Museum eMuseum)",
               "url": "https://emuseum.nmmusd.org/objects/details/6536"
+            },
+            {
+              "title": "Хийл хөгжмийн эд ангийн нэршил - violin.mn",
+              "url": "https://violin.mn/blog02/"
             }
           ]
         }

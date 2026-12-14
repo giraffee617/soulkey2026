@@ -20,6 +20,8 @@ body {
   font-family: var(--font-body);
   font-size: var(--size-body);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -36,8 +38,13 @@ button {
 
 /* Visible focus for keyboard users only (Week 2, L7). */
 :where(button, a, summary, [tabindex]):focus-visible {
-  outline: 3px solid var(--focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--text);
 }
 
 /* Until main.js has decided whether the curtain intro plays, the page waits in the dark,

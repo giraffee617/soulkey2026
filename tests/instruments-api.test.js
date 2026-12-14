@@ -52,15 +52,18 @@ test("a part returns its names, both languages and its sources", async () => {
   assert.equal(part.id, "bridge");
   assert.equal(part.group, "fittings");
   assert.deepEqual(Object.keys(part.texts), ["en", "mn"]);
+  assert.deepEqual(part.name, { en: "Bridge", mn: "Гүүр" });
   assert.ok(part.texts.en.whatItDoes);
-  assert.equal(part.texts.mn.whatItDoes, null);
+  assert.ok(part.texts.mn.whatItDoes);
   assert.ok(part.sources.length >= 2 && part.sources.every((source) => source.url.startsWith("https://")));
 });
 
-test("a part with nothing written yet answers with empty texts", async () => {
+test("a part with no facts yet answers with empty texts, and keeps the link for its Mongolian name", async () => {
   const part = await (await call("/api/instruments/violin/parts/end-button", env)).json();
   assert.equal(part.texts.en.whatItDoes, null);
-  assert.deepEqual(part.sources, []);
+  assert.equal(part.texts.mn.whatItDoes, null);
+  assert.equal(part.name.mn, "Товч");
+  assert.deepEqual(part.sources.map((source) => source.url), ["https://violin.mn/blog02/"]);
 });
 
 test("rule: the violin never shows a piano part, and the piano never shows a violin part", async () => {

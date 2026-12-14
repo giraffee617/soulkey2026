@@ -27,7 +27,7 @@ To see it again (for a demo, say), open the site in a private window, or run thi
 localStorage.removeItem("soulkey.introSeen")
 ```
 
-The pieces: `js/components/sk-intro.js` (the scroll and the "Skip intro" button), `js/scene/curtain.js` (the curtain, one WebGL shader), `js/scene/intro-camera.js` (the camera path) and `js/intro.js` (when it plays and what each stretch of the scroll does).
+The pieces: `js/components/sk-intro.js` (the scroll and the "Skip intro" button), `js/scene/curtain.js` (the curtain, one WebGL shader), `js/scene/intro-camera.js` (the camera path) and `js/page/intro-timeline.js` (when it plays and what each stretch of the scroll does).
 
 ## How the server is organised
 
@@ -110,6 +110,7 @@ npm test
 | `public/js/framework/` | Signals, store, hash router |
 | `public/js/scene/` | Three.js scene and the stand-in violin |
 | `public/js/data/` | Interface text (EN and MN) and the loaders for the API's JSON (catalog, part texts, open strings, sounds) |
+| `public/js/page/` | Page behaviour that `main.js` wires up: the bottom sheet, the panel scroll and the intro timeline |
 | `public/js/audio/` | Play mode sound: pluck and bow voices, the hall echo, and the sound bank |
 | `public/js/workers/` | The echo Module Worker and the compiled WebAssembly echo builder |
 | `server/` | The API: `index.js` (routes), `http.js`, `rules.js` and the three modules |

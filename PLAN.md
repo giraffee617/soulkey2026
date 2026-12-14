@@ -68,15 +68,20 @@ In Play, the camera locks to a player's view of the strings.
 
 ## Visual style
 
-| Token | Hex | Used for |
-| --- | --- | --- |
-| `--color-stage` | #0B0907 | Page background |
-| `--color-panel` | #17110D | Info panel background |
-| `--color-parchment` | #E8DCC0 | Main text, titles |
-| `--color-parchment-muted` | #CDBF9F | Body text in the panel |
-| `--color-gold` | #C9A54C | Labels, hairlines, selected glow, focus ring |
-| `--color-wood` | #7A3E1B | Stand-in violin wood |
-| `--color-velvet` | #5C1420 | Curtain, active mode tab, thin selection line |
+The page uses Maralgua's **Manor palette** (Dec 14). On her palette card the hex and RGB numbers of three colors disagree; where they agree they are used, where they disagree the color the swatch shows is used, and the card's other number becomes a second shade.
+
+| Palette token | Hex | Role token | Used for |
+| --- | --- | --- | --- |
+| `--manor-wood` | #150C0C | `--color-stage` | Page background (wood brown) |
+| `--manor-espresso-deep` | #34150F | `--color-panel` | Info panel and header (espresso, the card's RGB) |
+| `--manor-espresso` | #5E3417 | | Raised surfaces such as a hovered part (espresso, the card's hex) |
+| `--manor-champagne` | #EACEAA | `--color-parchment` | Main text, titles, the light in the gold foil |
+| `--manor-gold` | #A3713E | `--color-gold` | Hairlines, corner flourishes, selected glow (antique gold, as the swatch shows it) |
+| `--manor-wine` | #3A1014 | `--color-velvet` | Active mode tab, curtain shadow (rich wine, the card's hex) |
+| `--manor-wine-light` | #5E1F1A | | Curtain velvet, text selection (rich wine, the card's RGB) |
+| | #7A3E1B | `--color-wood` | Stand-in violin wood (not part of the page palette) |
+
+Small gold text uses `--accent-text` (gold lightened with champagne) so it reads at 4.5:1 or better. Gold fills use the `--gold-foil` gradient (gold leaf), and gold and velvet controls get a soft sheen of light that sweeps across them on hover and once when chosen (transform only; none with reduced motion).
 
 Fonts: fancy titles in English only use Great Vibes. Everything else, including all Mongolian text and Mongolian titles, uses Arial, Helvetica, sans-serif.
 
@@ -100,7 +105,7 @@ All part data (names, groups, info table text, sources, open strings, sounds) li
 
 Table rows for every part: name (EN and MN), what it does, made of, where it sits, fun fact (hidden if none), sources (folded).
 
-Source rules: official sources only, every fact double checked against a second source, every fact keeps its link. Claude writes Mongolian from English; Maralgua checks violin terms. Never invent Mongolian violin terms: leave them empty until Maralgua fills them.
+Source rules: official sources only, every fact double checked against a second source, every fact keeps its link. Claude writes Mongolian from English; Maralgua checks violin terms. Never invent Mongolian violin terms: Mongolian part names come from violin.mn ("Хийл хөгжмийн эд ангийн нэршил", chosen by Maralgua, kept as a source on each part it names); a part the page does not name stays empty until Maralgua fills it. A Mongolian text exists only where its English fact exists and says the same thing (`npm test` checks this).
 
 ## Tech stack by lecture
 
@@ -133,6 +138,7 @@ soulkey2026/
 │  │  ├─ components/               sk-stage, sk-panel, sk-parts-list, sk-mode-tabs, sk-lang-switch
 │  │  ├─ scene/                    violin, camera, lights
 │  │  ├─ audio/                    pluck, bow, echo, sound bank
+│  │  ├─ page/                     page behaviour main.js wires up: bottom sheet, panel scroll, intro timeline
 │  │  └─ workers/                  echo-worker.js
 │  └─ vendor/three/                generated, not committed
 ├─ server/                         the API

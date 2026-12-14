@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { seedSql } from "../scripts/db.mjs";
 import { createTestDb, migration, violin } from "./helpers/test-db.js";
+import evidence from "../db/seed/violin-evidence.json" with { type: "json" };
 
 const FIELDS = { whatItDoes: 220, madeOf: 80, whereItSits: 160, funFact: 200 };
 const PARTS = violin.groups.flatMap((group) => group.parts);
@@ -42,6 +43,43 @@ test("a part with any text has at least two https sources from two different sit
     if (!filled(part.texts.en) && !filled(part.texts.mn)) continue;
     const hosts = new Set(part.sources.map((source) => new URL(source.url).hostname.replace(/^www\./, "")));
     assert.ok(hosts.size >= 2, `${part.id} needs sources from two different sites`);
+  }
+});
+
+test("Mongolian text exists exactly where the sourced English fact exists, so the two never disagree", () => {
+  for (const part of PARTS) {
+    for (const key of Object.keys(FIELDS)) {
+      assert.equal(Boolean(part.texts.mn[key]), Boolean(part.texts.en[key]), `${part.id} ${key}`);
+    }
+  }
+});
+
+test("Mongolian names are Cyrillic or empty (never invented), and every filled one keeps its link", () => {
+  const evidenceOf = new Map(evidence.parts.map((item) => [item.id, item.evidence]));
+  for (const item of [violin, ...violin.groups, ...PARTS]) {
+    assert.match(item.name.mn, /^[А-Яа-яЁёӨөҮү ]*$/u, `${item.id} name.mn`);
+  }
+  for (const part of PARTS) {
+    if (!part.name.mn) continue;
+    const quotes = evidenceOf.get(part.id).filter((entry) => entry.field === "name.mn");
+    assert.ok(quotes.length && quotes.every((entry) => part.sources.some((source) => source.url === entry.url)), `${part.id}: name.mn needs its source`);
+  }
+});
+
+test("every source is backed by a quote, and every filled English fact by quotes from two organisations", () => {
+  const organisation = (url) => new URL(url).hostname.split(".").slice(-2).join(".");
+  const evidenceOf = new Map(evidence.parts.map((item) => [item.id, item.evidence]));
+  assert.deepEqual([...evidenceOf.keys()], PARTS.map((part) => part.id));
+  for (const part of PARTS) {
+    const quotes = evidenceOf.get(part.id);
+    const sourceUrls = part.sources.map((source) => source.url);
+    assert.equal(new Set(sourceUrls).size, sourceUrls.length, `${part.id}: a source is listed twice`);
+    assert.deepEqual([...new Set(quotes.map((entry) => entry.url))].sort(), [...sourceUrls].sort(), `${part.id}: sources and quotes differ`);
+    for (const key of Object.keys(FIELDS)) {
+      const organisations = new Set(quotes.filter((entry) => entry.field === key).map((entry) => organisation(entry.url)));
+      if (part.texts.en[key]) assert.ok(organisations.size >= 2, `${part.id} ${key} needs two organisations`);
+      else assert.equal(organisations.size, 0, `${part.id} ${key} has quotes but no text`);
+    }
   }
 });
 

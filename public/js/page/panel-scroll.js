@@ -4,7 +4,7 @@
 // of selection puts the panel back at its top. It jumps rather than glides: smooth
 // scrolling is not transform or opacity motion (Week 3), and a jump needs no reduced
 // motion exception.
-import { effect } from "./framework/signal.js";
+import { effect } from "../framework/signal.js";
 
 // box: the scrolling panel element. selected: the store's selectedPart signal.
 // Returns a dispose function that stops following the selection.

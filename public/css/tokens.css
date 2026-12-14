@@ -1,14 +1,27 @@
 /* The only file allowed to hold raw color values (checked by npm run check).
    Everything else uses these tokens by their role. */
 :root {
-  /* Palette (PLAN.md, Visual style) */
-  --color-stage: #0b0907;
-  --color-panel: #17110d;
-  --color-parchment: #e8dcc0;
-  --color-parchment-muted: #cdbf9f;
-  --color-gold: #c9a54c;
-  --color-wood: #7a3e1b;
-  --color-velvet: #5c1420;
+  /* The Manor palette (Maralgua's palette card, PLAN.md, Visual style).
+     Where the card's hex and RGB agree, those numbers are used. Where they disagree,
+     the color the card's swatch actually shows is used, and the card's other value
+     becomes a second shade of the same color. */
+  --manor-champagne: #eaceaa;
+  --manor-gold: #a3713e;          /* antique gold, as the swatch shows it */
+  --manor-gold-deep: #7a5128;     /* the same gold in shadow, for the foil's dark edges */
+  --manor-wine: #3a1014;          /* rich wine (hex) */
+  --manor-wine-light: #5e1f1a;    /* rich wine (the card's RGB 94, 31, 26) */
+  --manor-espresso: #5e3417;      /* espresso (hex) */
+  --manor-espresso-deep: #34150f; /* espresso (the card's RGB 52, 21, 15) */
+  --manor-wood: #150c0c;          /* wood brown */
+
+  /* Palette roles (the names every other file uses) */
+  --color-stage: var(--manor-wood);
+  --color-panel: var(--manor-espresso-deep);
+  --color-parchment: var(--manor-champagne);
+  --color-parchment-muted: color-mix(in srgb, var(--manor-champagne) 80%, var(--manor-wood));
+  --color-gold: var(--manor-gold);
+  --color-wood: #7a3e1b; /* the stand-in violin's wood, not part of the page palette */
+  --color-velvet: var(--manor-wine);
 
   /* Scene colors, read by js/scene/palette.js: the stand-in violin's materials and the spotlight */
   --scene-wood: var(--color-wood);
@@ -20,28 +33,40 @@
   --scene-ivory: #e9dfc8;
   --scene-highlight: var(--color-gold);
   --scene-beam: #fff0d0;
-  --scene-dust: var(--color-gold);
+  --scene-dust: var(--manor-champagne);
 
   /* Intro curtain, read by js/scene/curtain.js (plain hex or a palette token, so the shader can read it) */
-  --curtain-velvet: var(--color-velvet);
-  --curtain-shadow: #1c0509;
-  --curtain-sheen: #b0475a;
-  --curtain-trim: var(--color-gold);
+  --curtain-velvet: var(--manor-wine-light);
+  --curtain-shadow: var(--manor-wine);
+  --curtain-sheen: #a4554c;
+  --curtain-trim: var(--manor-gold);
   /* Intro sheet music and title */
-  --intro-staff: #a27d4f;
+  --intro-staff: var(--manor-gold);
   --intro-glow: color-mix(in srgb, var(--color-gold) 30%, transparent);
 
   /* Semantic roles */
   --page: var(--color-stage);
   --surface: var(--color-panel);
+  --surface-raised: color-mix(in srgb, var(--manor-espresso) 45%, var(--manor-espresso-deep));
   --text: var(--color-parchment);
   --text-muted: var(--color-parchment-muted);
-  --text-faint: #8c7b60;
+  --text-faint: color-mix(in srgb, var(--manor-champagne) 65%, var(--manor-wood));
   --accent: var(--color-gold);
+  --accent-text: color-mix(in srgb, var(--manor-gold) 68%, var(--manor-champagne)); /* gold that small text can be read in (4.5:1) */
   --accent-strong: var(--color-velvet);
-  --hairline: #3a2c1e;
-  --stage-hint-backdrop: color-mix(in srgb, var(--color-stage) 72%, transparent);
-  --focus-ring: var(--color-gold);
+  --on-accent: var(--manor-wood);
+  --hairline: color-mix(in srgb, var(--manor-gold) 26%, var(--manor-wood));
+  --hairline-strong: color-mix(in srgb, var(--manor-gold) 55%, var(--manor-wood));
+  --stage-hint-backdrop: color-mix(in srgb, var(--manor-wood) 70%, transparent);
+  --vignette: color-mix(in srgb, var(--manor-wood) 85%, transparent);
+  --focus-ring: var(--manor-champagne);
+  --selection: var(--manor-wine-light);
+
+  /* Gold leaf: a metal gradient for gold fills and the brand, and the light that sweeps over it */
+  --gold-foil: linear-gradient(115deg, var(--manor-gold-deep) 0%, var(--manor-gold) 28%, var(--manor-champagne) 50%, var(--manor-gold) 72%, var(--manor-gold-deep) 100%);
+  --gold-rule: linear-gradient(90deg, transparent, var(--manor-gold) 20%, var(--manor-champagne) 50%, var(--manor-gold) 80%, transparent);
+  --wine-velvet: linear-gradient(180deg, var(--manor-wine-light), var(--manor-wine));
+  --sheen: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--manor-champagne) 55%, transparent) 50%, transparent 70%);
 
   /* Type */
   --font-title: "Great Vibes", "Times New Roman", serif;
@@ -59,13 +84,15 @@
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
-  --radius: 0.5rem;
+  --radius: 0.375rem;
   --header-height: 3.75rem;
   --sheet-peek: 3.5rem;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sheen: cubic-bezier(0.45, 0, 0.2, 1);
   --duration: 320ms;
+  --duration-sheen: 1100ms;
 
   color-scheme: dark;
 }

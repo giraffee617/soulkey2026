@@ -1,5 +1,5 @@
 {
-  "note": "Why each English fact in part-texts.json is trusted: two short quotes from two different official sources per filled field. Quotes were read through a web tool, so check the page if a word looks off. Not used by the site.",
+  "note": "Why each fact in violin.json is trusted. English texts: two short quotes from two different official sources per filled field. Mongolian names (field name.mn): the name pair as written on violin.mn. Mongolian texts say the same as the English facts, so they rest on the same quotes. Quotes were read through a web tool, so check the page if a word looks off. Not used by the site.",
   "parts": [
     {
       "id": "top",
@@ -63,6 +63,11 @@
           "field": "funFact",
           "url": "https://dashboard.si.edu/object/german-violin-berliner-patent-tailpiece%3Anmah_606803",
           "quote": "The violin is made of a two-piece table of spruce"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Верхняя дека-Дээд тавцан"
         }
       ]
     },
@@ -128,6 +133,11 @@
           "field": "funFact",
           "url": "https://hub.yamaha.com/strings/s-acoustic/five-more-things-you-may-not-know-about-string-instruments",
           "quote": "The back, ribs and neck are carved from maple, which is a rigid wood."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Нижняя дека-Доод тавцан"
         }
       ]
     },
@@ -228,6 +238,11 @@
           "field": "funFact",
           "url": "https://www.britannica.com/art/stringed-instrument/The-violin-family",
           "quote": "This adjustment is made through the sound holes in the belly."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Эфы-Эф дууны нүх"
         }
       ]
     },
@@ -283,125 +298,11 @@
     },
     {
       "id": "end-button",
-      "evidence": []
-    },
-    {
-      "id": "soundpost",
       "evidence": [
         {
-          "field": "whatItDoes",
-          "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/mechanism/mechanism004.html",
-          "quote": "it transmits the vibrations from the top plate to the bottom plate"
-        },
-        {
-          "field": "whatItDoes",
-          "url": "https://www.oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/soundpost.html",
-          "quote": "It provides structural support to the belly and carries the sound from the belly – the soundboard – to the back."
-        },
-        {
-          "field": "whatItDoes",
-          "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
-          "quote": "This post helps prevent the belly from collapsing under the vertical component of the tension in the strings"
-        },
-        {
-          "field": "madeOf",
-          "url": "https://www.vsl.co.at/academy/strings/violin",
-          "quote": "The soundpost, a 6 mm thick rod made of spruce, is placed next to the bridge's right foot"
-        },
-        {
-          "field": "madeOf",
-          "url": "https://hyperphysics.gsu.edu/hbase/Music/violin.html",
-          "quote": "The belly, linings, and the soundpost are usually made of spruce."
-        },
-        {
-          "field": "whereItSits",
-          "url": "https://www.oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/soundpost.html",
-          "quote": "The soundpost is a dowel inside the body close to the E-string several millimeters below the treble foot of the bridge."
-        },
-        {
-          "field": "whereItSits",
-          "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
-          "quote": "The treble foot of the bridge (the one under the E string) is quite near the soundpost"
-        },
-        {
-          "field": "whereItSits",
-          "url": "https://www.vsl.co.at/academy/strings/violin",
-          "quote": "and wedged between the back and the belly."
-        },
-        {
-          "field": "funFact",
-          "url": "https://www.vsl.co.at/academy/strings/violin",
-          "quote": "Because of its vital importance to the instrument's sound it is often called the “soul” of the violin."
-        },
-        {
-          "field": "funFact",
-          "url": "https://www.oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/soundpost.html",
-          "quote": "the soundpost, which is sometimes called the soul (anima in Italian) of the instrument,"
-        }
-      ]
-    },
-    {
-      "id": "bass-bar",
-      "evidence": [
-        {
-          "field": "whatItDoes",
-          "url": "https://oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/bass-bar.html",
-          "quote": "It reinforces the belly and transfers vibrations directly from the bridge down the length of the belly."
-        },
-        {
-          "field": "whatItDoes",
-          "url": "https://www.vsl.co.at/academy/strings/violin",
-          "quote": "and transmits the vibrations of the bridge's left foot, the low notes, to the belly."
-        },
-        {
-          "field": "whatItDoes",
-          "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
-          "quote": "It extends beyond the f-holes and thus transmits the motion of the bass foot of the bridge"
-        },
-        {
-          "field": "whatItDoes",
-          "url": "https://www.britannica.com/art/violin",
-          "quote": "The belly is supported from beneath by the bass bar"
-        },
-        {
-          "field": "madeOf",
-          "url": "https://hyperphysics.gsu.edu/hbase/Music/violin.html",
-          "quote": "a long, thin wooden strip called the bass bar is attached, almost parallel to the strings."
-        },
-        {
-          "field": "madeOf",
-          "url": "https://www.britannica.com/art/violin",
-          "quote": "the bass bar, a narrow wood bar running lengthwise and tapering into the belly."
-        },
-        {
-          "field": "madeOf",
-          "url": "https://artistproject.metmuseum.org/toah/hd/strd/hd_strd.htm",
-          "quote": "a piece of wood glued inside under the bass foot of the bridge"
-        },
-        {
-          "field": "whereItSits",
-          "url": "https://oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/bass-bar.html",
-          "quote": "The bass bar, which is glued to the inside of the belly off-center and lengthwise,"
-        },
-        {
-          "field": "whereItSits",
-          "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
-          "quote": "Under the belly on the bass foot side of the bridge is the bass bar."
-        },
-        {
-          "field": "whereItSits",
-          "url": "https://artistproject.metmuseum.org/toah/hd/strd/hd_strd.htm",
-          "quote": "a piece of wood glued inside under the bass foot of the bridge"
-        },
-        {
-          "field": "funFact",
-          "url": "https://oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/bass-bar.html",
-          "quote": "To accommodate the higher pressure, the original bass bars were generally replaced by longer, more massive bass bars"
-        },
-        {
-          "field": "funFact",
-          "url": "https://www.vsl.co.at/academy/strings/violin",
-          "quote": "To cope with the increased pressure of the strings on the table the bass bar and sound post were also reinforced."
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Пуговка-Товч"
         }
       ]
     },
@@ -457,6 +358,11 @@
           "field": "funFact",
           "url": "https://www.britannica.com/art/stringed-instrument/The-violin-family",
           "quote": "lengthening and slimming the neck slightly and setting it back at a greater angle"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Шейка-Хүзүү"
         }
       ]
     },
@@ -522,6 +428,11 @@
           "field": "funFact",
           "url": "https://www.oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/scroll.html",
           "quote": "in crafting scrolls, allowing them to showcase their skill with individual designs."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Завиток-Толгой"
         }
       ]
     },
@@ -612,6 +523,11 @@
           "field": "whereItSits",
           "url": "https://omeka-s.grinnell.edu/s/MusicalInstruments/item/656",
           "quote": "The pegbox has four laterally mounted wooden tuning pegs, two per side."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Колки-Чих"
         }
       ]
     },
@@ -717,6 +633,11 @@
           "field": "funFact",
           "url": "https://www.loc.gov/collections/musical-instruments-at-the-library-of-congress/articles-and-essays/stringed-instrument-collection/violins/betts/",
           "quote": "This area corresponds with the dimensions of the original fingerboard giving a clue to the range of notes that a musician could play."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Гриф-Хурууны даралт-том гриф"
         }
       ]
     },
@@ -792,6 +713,11 @@
           "field": "funFact",
           "url": "https://www.vsl.co.at/academy/strings/violin",
           "quote": "The pressure of the strings presses it against the belly."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Подставка-Мар-Гүүр"
         }
       ]
     },
@@ -837,6 +763,11 @@
           "field": "funFact",
           "url": "https://escholarship.mcgill.ca/downloads/5138jh40g",
           "quote": "The tailpiece inevitably has an influence on the sound of the instrument, but such effects are poorly understood."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Подгрифок,Машинка-Жижиг гриф болон хөглөгч машинк"
         }
       ]
     },
@@ -882,6 +813,11 @@
           "field": "funFact",
           "url": "https://escholarship.mcgill.ca/downloads/5138jh40g",
           "quote": "extra fine tuners (5.0±0.25 g each) were attached to the G-, D-, and A-string sockets"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Подгрифок,Машинка-Жижиг гриф болон хөглөгч машинк"
         }
       ]
     },
@@ -932,6 +868,11 @@
           "field": "funFact",
           "url": "https://artistproject.metmuseum.org/toah/hd/strd/hd_strd.htm",
           "quote": "Violin chin rests were not used until the nineteenth century,"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Подбородник-Эрүүвч"
         }
       ]
     },
@@ -1037,6 +978,11 @@
           "field": "whereItSits",
           "url": "https://europe.yamaha.com/files/download/other_assets/0/313360/02_violin_E_0702.pdf",
           "quote": "At the tailpiece, hook the string's ball end onto the fine tuner's notch."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Струны-Чавхдас"
         }
       ]
     },
@@ -1117,6 +1063,11 @@
           "field": "funFact",
           "url": "https://hyperphysics.gsu.edu/hbase/Music/violin.html",
           "quote": "The strings are tuned a fifth apart at G3(196 Hz), D4(293.7 Hz), A4, E5(659.3 Hz)"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Струны-Чавхдас"
         }
       ]
     },
@@ -1192,6 +1143,11 @@
           "field": "funFact",
           "url": "https://escholarship.mcgill.ca/downloads/5138jh40g",
           "quote": "aurally tuned in just intonation with the A4 set to 440 Hz"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Струны-Чавхдас"
         }
       ]
     },
@@ -1267,6 +1223,136 @@
           "field": "funFact",
           "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/trivia/trivia004.html",
           "quote": "Until steel strings came on the scene, gut strings made from sheep intestines, were widely used."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Струны-Чавхдас"
+        }
+      ]
+    },
+    {
+      "id": "soundpost",
+      "evidence": [
+        {
+          "field": "whatItDoes",
+          "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/mechanism/mechanism004.html",
+          "quote": "it transmits the vibrations from the top plate to the bottom plate"
+        },
+        {
+          "field": "whatItDoes",
+          "url": "https://www.oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/soundpost.html",
+          "quote": "It provides structural support to the belly and carries the sound from the belly – the soundboard – to the back."
+        },
+        {
+          "field": "whatItDoes",
+          "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
+          "quote": "This post helps prevent the belly from collapsing under the vertical component of the tension in the strings"
+        },
+        {
+          "field": "madeOf",
+          "url": "https://www.vsl.co.at/academy/strings/violin",
+          "quote": "The soundpost, a 6 mm thick rod made of spruce, is placed next to the bridge's right foot"
+        },
+        {
+          "field": "madeOf",
+          "url": "https://hyperphysics.gsu.edu/hbase/Music/violin.html",
+          "quote": "The belly, linings, and the soundpost are usually made of spruce."
+        },
+        {
+          "field": "whereItSits",
+          "url": "https://www.oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/soundpost.html",
+          "quote": "The soundpost is a dowel inside the body close to the E-string several millimeters below the treble foot of the bridge."
+        },
+        {
+          "field": "whereItSits",
+          "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
+          "quote": "The treble foot of the bridge (the one under the E string) is quite near the soundpost"
+        },
+        {
+          "field": "whereItSits",
+          "url": "https://www.vsl.co.at/academy/strings/violin",
+          "quote": "and wedged between the back and the belly."
+        },
+        {
+          "field": "funFact",
+          "url": "https://www.vsl.co.at/academy/strings/violin",
+          "quote": "Because of its vital importance to the instrument's sound it is often called the “soul” of the violin."
+        },
+        {
+          "field": "funFact",
+          "url": "https://www.oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/soundpost.html",
+          "quote": "the soundpost, which is sometimes called the soul (anima in Italian) of the instrument,"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Душка-Гурвалсан дууны холбогч"
+        }
+      ]
+    },
+    {
+      "id": "bass-bar",
+      "evidence": [
+        {
+          "field": "whatItDoes",
+          "url": "https://oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/bass-bar.html",
+          "quote": "It reinforces the belly and transfers vibrations directly from the bridge down the length of the belly."
+        },
+        {
+          "field": "whatItDoes",
+          "url": "https://www.vsl.co.at/academy/strings/violin",
+          "quote": "and transmits the vibrations of the bridge's left foot, the low notes, to the belly."
+        },
+        {
+          "field": "whatItDoes",
+          "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
+          "quote": "It extends beyond the f-holes and thus transmits the motion of the bass foot of the bridge"
+        },
+        {
+          "field": "whatItDoes",
+          "url": "https://www.britannica.com/art/violin",
+          "quote": "The belly is supported from beneath by the bass bar"
+        },
+        {
+          "field": "madeOf",
+          "url": "https://hyperphysics.gsu.edu/hbase/Music/violin.html",
+          "quote": "a long, thin wooden strip called the bass bar is attached, almost parallel to the strings."
+        },
+        {
+          "field": "madeOf",
+          "url": "https://www.britannica.com/art/violin",
+          "quote": "the bass bar, a narrow wood bar running lengthwise and tapering into the belly."
+        },
+        {
+          "field": "madeOf",
+          "url": "https://artistproject.metmuseum.org/toah/hd/strd/hd_strd.htm",
+          "quote": "a piece of wood glued inside under the bass foot of the bridge"
+        },
+        {
+          "field": "whereItSits",
+          "url": "https://oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/bass-bar.html",
+          "quote": "The bass bar, which is glued to the inside of the belly off-center and lengthwise,"
+        },
+        {
+          "field": "whereItSits",
+          "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
+          "quote": "Under the belly on the bass foot side of the bridge is the bass bar."
+        },
+        {
+          "field": "whereItSits",
+          "url": "https://artistproject.metmuseum.org/toah/hd/strd/hd_strd.htm",
+          "quote": "a piece of wood glued inside under the bass foot of the bridge"
+        },
+        {
+          "field": "funFact",
+          "url": "https://oenb.at/en/About-Us/collection-of-historical-string-instruments/glossary/bass-bar.html",
+          "quote": "To accommodate the higher pressure, the original bass bars were generally replaced by longer, more massive bass bars"
+        },
+        {
+          "field": "funFact",
+          "url": "https://www.vsl.co.at/academy/strings/violin",
+          "quote": "To cope with the increased pressure of the strings on the table the bass bar and sound post were also reinforced."
         }
       ]
     },
@@ -1332,6 +1418,11 @@
           "field": "funFact",
           "url": "https://www.britannica.com/art/stringed-instrument/The-violin-family",
           "quote": "made of brazilwood (Pernambuco wood)"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Трость-Саваа"
         }
       ]
     },
@@ -1402,6 +1493,11 @@
           "field": "funFact",
           "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/trivia/trivia003.html",
           "quote": "The most popular horsehair, which is said to produce a good tone, is white horsehair from Mongolia."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Волос-Хялгас"
         }
       ]
     },
@@ -1472,6 +1568,11 @@
           "field": "funFact",
           "url": "https://www.metmuseum.org/art/collection/search/503221",
           "quote": "mother-of-pearl eyes (one missing) in gold ring"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Колотка-алх"
         }
       ]
     },
@@ -1522,6 +1623,11 @@
           "field": "whereItSits",
           "url": "https://bcu.ac.uk/conservatoire/research/hic/how-to-use-the-collection/terminology-glossary/string-bows-terminology",
           "quote": "Knob at the back of the stick, attached to the adjuster to enable tightening of the bow hair."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Винт-Шураг"
         }
       ]
     },
@@ -1597,6 +1703,11 @@
           "field": "funFact",
           "url": "https://emuseum.nmmusd.org/objects/details/6536",
           "quote": "who is credited with the development of the modern violin bow."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://violin.mn/blog02/",
+          "quote": "Древка трости-Үзүүрийн хавтан"
         }
       ]
     }
