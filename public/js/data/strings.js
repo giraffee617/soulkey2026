@@ -31,6 +31,8 @@ export const STRINGS = {
     soon: "soon",
     modesLabel: "Modes",
     langLabel: "Language",
+    introCue: "Scroll to open the curtain",
+    skipIntro: "Skip intro",
   },
   mn: {
     stageLabel: "Гурван хэмжээст хийл. Эргүүлэхийн тулд чирэх эсвэл сум товч, томруулахын тулд гүйлгэх эсвэл нэмэх хасах товч ашиглана. Хэсэг дээр дарж танилцана уу.",
@@ -62,6 +64,8 @@ export const STRINGS = {
     soon: "удахгүй",
     modesLabel: "Горим",
     langLabel: "Хэл",
+    introCue: "Хөшгийг нээхийн тулд доош гүйлгэнэ үү",
+    skipIntro: "Танилцуулгыг алгасах",
   },
 };
 

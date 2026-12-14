@@ -1,6 +1,7 @@
 // <sk-stage selected="bridge" selected-group="fittings" mode="explore" lang="en">
 // In:  selected (part id or empty), selected-group (that part's group), mode (explore, assemble or play),
-//      lang (en or mn), and the `openStrings` property: [{ partId, note }] from the API, in keyboard order
+//      lang (en or mn), intro (0 to 1 while the scroll intro plays: the camera's way from the
+//      violin's head to the overview; no attribute when it is not playing), and the `openStrings` property: [{ partId, note }] from the API, in keyboard order
 // Out: "sk-part-pick" event with detail.id (a part id, or null for empty space)
 //      "sk-pluck" event with detail.id (a string's part id), in Play
 //      "sk-bow" event with detail.id and detail.level (0 to 1; 0 means the bow has left the string), in Play
@@ -14,7 +15,7 @@ const KEY_BOW_LEVEL = 0.7;
 const NOTE_SHOWN_MS = 1400;
 
 class SkStage extends HTMLElement {
-  static observedAttributes = ["selected", "selected-group", "mode", "lang"];
+  static observedAttributes = ["selected", "selected-group", "mode", "lang", "intro"];
 
   #openStrings = [];
 
@@ -77,6 +78,7 @@ class SkStage extends HTMLElement {
     window.addEventListener("blur", () => this.stopKeyBows(), { signal });
 
     this.syncLang();
+    this.syncIntro();
     this.syncSelected();
     this.syncMode();
   }
@@ -95,6 +97,7 @@ class SkStage extends HTMLElement {
     if (name === "selected" || name === "selected-group") this.syncSelected();
     if (name === "mode") this.syncMode();
     if (name === "lang") this.syncLang();
+    if (name === "intro") this.syncIntro();
   }
 
   get playing() {
@@ -104,6 +107,11 @@ class SkStage extends HTMLElement {
   syncSelected() {
     const id = this.getAttribute("selected") || null;
     this.scene.select(id, { isInside: this.getAttribute("selected-group") === "inside" });
+  }
+
+  syncIntro() {
+    const value = this.getAttribute("intro");
+    this.scene.setIntro(value === null ? null : Number(value));
   }
 
   syncMode() {
