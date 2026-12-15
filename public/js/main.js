@@ -10,15 +10,15 @@ import "./components/sk-intro.js";
 import { effect } from "./framework/signal.js";
 import { store } from "./framework/store.js";
 import { startRouter, parseHash } from "./framework/router.js";
-import { keepPanelTopInView } from "./panel-scroll.js";
+import { keepPanelTopInView } from "./page/panel-scroll.js";
 import { t } from "./data/strings.js";
 import { fetchCatalog, localName } from "./data/catalog.js";
 import { API } from "./data/api.js";
 import { fetchOpenStrings } from "./data/open-strings.js";
 import { fetchAssembly } from "./data/assembly.js";
 import { createStringPlayer } from "./audio/string-player.js";
-import { createBottomSheet, SHEET_QUERY } from "./bottom-sheet.js";
-import { introPhases, shouldPlayIntro, introSeen, rememberIntroSeen } from "./intro.js";
+import { createBottomSheet, SHEET_QUERY } from "./page/bottom-sheet.js";
+import { introPhases, shouldPlayIntro, introSeen, rememberIntroSeen } from "./page/intro-timeline.js";
 
 const stage = document.querySelector("sk-stage");
 const panel = document.querySelector("sk-panel");

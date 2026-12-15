@@ -15,7 +15,7 @@ import { StringVibration } from "./string-vibration.js";
 import { insetView } from "./view-inset.js";
 import { headPoint, introPose } from "./intro-camera.js";
 import { AssemblyMotion, ASSEMBLE_DIRECTION, assemblyView } from "./assembly-motion.js";
-import { createBeam } from "./beam.js";
+import { createBeam } from "./beam-shape.js";
 import { LightBeam } from "./light-beam.js";
 import { GoldDust } from "./gold-dust.js";
 
