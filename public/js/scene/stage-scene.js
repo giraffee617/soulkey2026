@@ -12,12 +12,12 @@ import { stringLines, playerView } from "./play-view.js";
 import { nearestString, alongSegment } from "./string-hits.js";
 import { BowGesture } from "./bow-gesture.js";
 import { StringVibration } from "./string-vibration.js";
-import { PlaySparkle } from "./play-sparkle.js";
 import { headPoint, introPose } from "./intro-camera.js";
 import { AssemblyMotion, ASSEMBLE_DIRECTION, assemblyView } from "./assembly-motion.js";
 import { createBeam } from "./beam-shape.js";
 import { LightBeam } from "./light-beam.js";
 import { GoldDust } from "./gold-dust.js";
+import { PlaySparkle } from "./play-sparkle.js";
 
 const OVERVIEW = { target: new THREE.Vector3(0, 0, 0), distance: 125 };
 const FLIGHT_MS = 700;
