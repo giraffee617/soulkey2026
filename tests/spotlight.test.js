@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as THREE from "three";
-import { createBeam, dustSeeds } from "../public/js/scene/beam.js";
+import { createBeam, dustSeeds } from "../public/js/scene/beam-shape.js";
 import { LightBeam } from "../public/js/scene/light-beam.js";
 import { GoldDust } from "../public/js/scene/gold-dust.js";
 

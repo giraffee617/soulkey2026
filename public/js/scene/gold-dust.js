@@ -3,7 +3,7 @@
 // the time uniform changes, and the graphics card works out where every mote is. Nothing is
 // created per frame. With reduced motion there is no dust at all.
 import * as THREE from "three";
-import { dustSeeds } from "./beam.js";
+import { dustSeeds } from "./beam-shape.js";
 
 // Where along the beam the dust falls: from just above the violin to just below it (0 = lamp, 1 = target).
 const FALL_FROM = 0.35;

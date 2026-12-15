@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as THREE from "three";
-import { introPhases, shouldPlayIntro, introSeen, rememberIntroSeen, INTRO_DONE_AT } from "../public/js/intro.js";
+import { introPhases, shouldPlayIntro, introSeen, rememberIntroSeen, INTRO_DONE_AT } from "../public/js/page/intro-timeline.js";
 import { headPoint, introPose } from "../public/js/scene/intro-camera.js";
 import { parseHexColor, foldsFor } from "../public/js/scene/curtain.js";
 import { buildStandinViolin } from "../public/js/scene/violin-standin.js";

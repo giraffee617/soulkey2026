@@ -7,7 +7,7 @@
 // Out: "sk-intro-progress" event with detail.progress (0 to 1, how far the visitor has scrolled)
 //      "sk-intro-done" event with detail.skipped (true when "Skip intro" was used), sent once
 import { t } from "../data/strings.js";
-import { introPhases, INTRO_DONE_AT } from "../intro.js";
+import { introPhases, INTRO_DONE_AT } from "../page/intro-timeline.js";
 import { Curtain } from "../scene/curtain.js";
 
 const element = (tag, className, attributes = {}) => Object.assign(document.createElement(tag), { className }, attributes);
