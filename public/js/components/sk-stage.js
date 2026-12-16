@@ -5,6 +5,7 @@
 //      to the overview; no attribute when it is not playing),
 //      inset-bottom (how many pixels at the bottom of the stage something covers, like the phone's
 //      bottom sheet: the violin is framed in the part above it),
+//      asleep (present while the stage is hidden, in Challenge mode: no frames are drawn at all),
 //      the `openStrings` property: [{ partId, note }] from the API, in keyboard order,
 //      and the `assembly` property: [{ group, parts }] build steps from the API, in build order
 // Out: "sk-part-pick" event with detail.id (a part id, or null for empty space)
@@ -25,7 +26,7 @@ const MODE_TEXT = {
 };
 
 class SkStage extends HTMLElement {
-  static observedAttributes = ["selected", "selected-group", "mode", "built", "lang", "intro", "inset-bottom"];
+  static observedAttributes = ["selected", "selected-group", "mode", "built", "lang", "intro", "inset-bottom", "asleep"];
 
   #openStrings = [];
   #assembly = [];
@@ -124,6 +125,7 @@ class SkStage extends HTMLElement {
     if (name === "lang") this.syncLang();
     if (name === "intro") this.syncIntro();
     if (name === "inset-bottom") this.syncInset();
+    if (name === "asleep") this.scene.setAsleep(this.hasAttribute("asleep"));
   }
 
   get playing() {

@@ -8,7 +8,7 @@ import { MODES } from "../framework/store.js";
 import { t } from "../data/strings.js";
 import { nextTabIndex } from "./tab-keys.js";
 
-const LABEL_KEYS = { explore: "modeExplore", assemble: "modeAssemble", play: "modePlay" };
+const LABEL_KEYS = { explore: "modeExplore", assemble: "modeAssemble", play: "modePlay", challenge: "modeChallenge" };
 
 class SkModeTabs extends HTMLElement {
   static observedAttributes = ["mode", "lang", "available"];

@@ -1,0 +1,395 @@
+{
+  "note": "The Challenge question bank. Notes sit on a treble staff: step 0 is the bottom line (E4), every step up is the next line or space. Composer portraits: put a public domain picture in public/media/composers/ and its path in \"image\" (for example \"media/composers/chopin.jpg\"); then that composer is also asked as \"Who is this composer?\". Work titles stay in their usual concert names in both languages.",
+  "notes": [
+    {
+      "id": "G3",
+      "letter": "G",
+      "solfegeMn": "Соль",
+      "step": -5
+    },
+    {
+      "id": "A3",
+      "letter": "A",
+      "solfegeMn": "Ля",
+      "step": -4
+    },
+    {
+      "id": "B3",
+      "letter": "B",
+      "solfegeMn": "Си",
+      "step": -3
+    },
+    {
+      "id": "C4",
+      "letter": "C",
+      "solfegeMn": "До",
+      "step": -2
+    },
+    {
+      "id": "D4",
+      "letter": "D",
+      "solfegeMn": "Ре",
+      "step": -1
+    },
+    {
+      "id": "E4",
+      "letter": "E",
+      "solfegeMn": "Ми",
+      "step": 0
+    },
+    {
+      "id": "F4",
+      "letter": "F",
+      "solfegeMn": "Фа",
+      "step": 1
+    },
+    {
+      "id": "G4",
+      "letter": "G",
+      "solfegeMn": "Соль",
+      "step": 2
+    },
+    {
+      "id": "A4",
+      "letter": "A",
+      "solfegeMn": "Ля",
+      "step": 3
+    },
+    {
+      "id": "B4",
+      "letter": "B",
+      "solfegeMn": "Си",
+      "step": 4
+    },
+    {
+      "id": "C5",
+      "letter": "C",
+      "solfegeMn": "До",
+      "step": 5
+    },
+    {
+      "id": "D5",
+      "letter": "D",
+      "solfegeMn": "Ре",
+      "step": 6
+    },
+    {
+      "id": "E5",
+      "letter": "E",
+      "solfegeMn": "Ми",
+      "step": 7
+    },
+    {
+      "id": "F5",
+      "letter": "F",
+      "solfegeMn": "Фа",
+      "step": 8
+    },
+    {
+      "id": "G5",
+      "letter": "G",
+      "solfegeMn": "Соль",
+      "step": 9
+    },
+    {
+      "id": "A5",
+      "letter": "A",
+      "solfegeMn": "Ля",
+      "step": 10
+    }
+  ],
+  "composers": [
+    {
+      "id": "tchaikovsky",
+      "name": {
+        "en": "Tchaikovsky",
+        "mn": "Чайковский"
+      },
+      "image": null
+    },
+    {
+      "id": "chopin",
+      "name": {
+        "en": "Chopin",
+        "mn": "Шопен"
+      },
+      "image": null
+    },
+    {
+      "id": "beethoven",
+      "name": {
+        "en": "Beethoven",
+        "mn": "Бетховен"
+      },
+      "image": null
+    },
+    {
+      "id": "mozart",
+      "name": {
+        "en": "Mozart",
+        "mn": "Моцарт"
+      },
+      "image": null
+    },
+    {
+      "id": "bach",
+      "name": {
+        "en": "Bach",
+        "mn": "Бах"
+      },
+      "image": null
+    },
+    {
+      "id": "vivaldi",
+      "name": {
+        "en": "Vivaldi",
+        "mn": "Вивальди"
+      },
+      "image": null
+    },
+    {
+      "id": "debussy",
+      "name": {
+        "en": "Debussy",
+        "mn": "Дебюсси"
+      },
+      "image": null
+    },
+    {
+      "id": "liszt",
+      "name": {
+        "en": "Liszt",
+        "mn": "Лист"
+      },
+      "image": null
+    },
+    {
+      "id": "paganini",
+      "name": {
+        "en": "Paganini",
+        "mn": "Паганини"
+      },
+      "image": null
+    },
+    {
+      "id": "brahms",
+      "name": {
+        "en": "Brahms",
+        "mn": "Брамс"
+      },
+      "image": null
+    },
+    {
+      "id": "schubert",
+      "name": {
+        "en": "Schubert",
+        "mn": "Шуберт"
+      },
+      "image": null
+    },
+    {
+      "id": "handel",
+      "name": {
+        "en": "Handel",
+        "mn": "Гендель"
+      },
+      "image": null
+    },
+    {
+      "id": "saint-saens",
+      "name": {
+        "en": "Saint-Saëns",
+        "mn": "Сен-Санс"
+      },
+      "image": null
+    },
+    {
+      "id": "grieg",
+      "name": {
+        "en": "Grieg",
+        "mn": "Григ"
+      },
+      "image": null
+    },
+    {
+      "id": "dvorak",
+      "name": {
+        "en": "Dvořák",
+        "mn": "Дворжак"
+      },
+      "image": null
+    },
+    {
+      "id": "mendelssohn",
+      "name": {
+        "en": "Mendelssohn",
+        "mn": "Мендельсон"
+      },
+      "image": null
+    },
+    {
+      "id": "rimsky-korsakov",
+      "name": {
+        "en": "Rimsky-Korsakov",
+        "mn": "Римский-Корсаков"
+      },
+      "image": null
+    },
+    {
+      "id": "bizet",
+      "name": {
+        "en": "Bizet",
+        "mn": "Бизе"
+      },
+      "image": null
+    },
+    {
+      "id": "ravel",
+      "name": {
+        "en": "Ravel",
+        "mn": "Равель"
+      },
+      "image": null
+    },
+    {
+      "id": "pachelbel",
+      "name": {
+        "en": "Pachelbel",
+        "mn": "Пахельбель"
+      },
+      "image": null
+    }
+  ],
+  "works": [
+    {
+      "id": "swan-lake",
+      "title": "Swan Lake",
+      "composer": "tchaikovsky"
+    },
+    {
+      "id": "nutcracker",
+      "title": "The Nutcracker",
+      "composer": "tchaikovsky"
+    },
+    {
+      "id": "winter-wind",
+      "title": "Winter Wind Étude, Op. 25 No. 11",
+      "composer": "chopin"
+    },
+    {
+      "id": "minute-waltz",
+      "title": "Minute Waltz, Op. 64 No. 1",
+      "composer": "chopin"
+    },
+    {
+      "id": "moonlight",
+      "title": "Moonlight Sonata",
+      "composer": "beethoven"
+    },
+    {
+      "id": "fur-elise",
+      "title": "Für Elise",
+      "composer": "beethoven"
+    },
+    {
+      "id": "nachtmusik",
+      "title": "Eine kleine Nachtmusik",
+      "composer": "mozart"
+    },
+    {
+      "id": "magic-flute",
+      "title": "The Magic Flute",
+      "composer": "mozart"
+    },
+    {
+      "id": "brandenburg",
+      "title": "Brandenburg Concertos",
+      "composer": "bach"
+    },
+    {
+      "id": "goldberg",
+      "title": "Goldberg Variations",
+      "composer": "bach"
+    },
+    {
+      "id": "four-seasons",
+      "title": "The Four Seasons",
+      "composer": "vivaldi"
+    },
+    {
+      "id": "clair-de-lune",
+      "title": "Clair de lune",
+      "composer": "debussy"
+    },
+    {
+      "id": "campanella",
+      "title": "La campanella",
+      "composer": "liszt"
+    },
+    {
+      "id": "hungarian-rhapsody",
+      "title": "Hungarian Rhapsody No. 2",
+      "composer": "liszt"
+    },
+    {
+      "id": "caprices",
+      "title": "24 Caprices for solo violin",
+      "composer": "paganini"
+    },
+    {
+      "id": "hungarian-dances",
+      "title": "Hungarian Dances",
+      "composer": "brahms"
+    },
+    {
+      "id": "trout",
+      "title": "Trout Quintet",
+      "composer": "schubert"
+    },
+    {
+      "id": "messiah",
+      "title": "Messiah",
+      "composer": "handel"
+    },
+    {
+      "id": "carnival",
+      "title": "The Carnival of the Animals",
+      "composer": "saint-saens"
+    },
+    {
+      "id": "mountain-king",
+      "title": "In the Hall of the Mountain King",
+      "composer": "grieg"
+    },
+    {
+      "id": "new-world",
+      "title": "New World Symphony (No. 9)",
+      "composer": "dvorak"
+    },
+    {
+      "id": "wedding-march",
+      "title": "Wedding March",
+      "composer": "mendelssohn"
+    },
+    {
+      "id": "bumblebee",
+      "title": "Flight of the Bumblebee",
+      "composer": "rimsky-korsakov"
+    },
+    {
+      "id": "carmen",
+      "title": "Carmen",
+      "composer": "bizet"
+    },
+    {
+      "id": "bolero",
+      "title": "Boléro",
+      "composer": "ravel"
+    },
+    {
+      "id": "canon",
+      "title": "Canon in D",
+      "composer": "pachelbel"
+    }
+  ]
+}

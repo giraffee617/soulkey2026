@@ -2,4 +2,5 @@
 // so every request goes to this site's own address (no CORS, no second server).
 // Everything is asked for under one instrument, so the server only ever answers with violin data.
 export const INSTRUMENT = "violin";
-export const API = `/api/instruments/${INSTRUMENT}`;
+export const API_ROOT = "/api";
+export const API = `${API_ROOT}/instruments/${INSTRUMENT}`;

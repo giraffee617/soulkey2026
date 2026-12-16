@@ -18,7 +18,13 @@
       "database_id": "2f8d95c2-6ff8-4931-b91e-ef600b6a2972",
       "migrations_dir": "db/migrations"
     }
-  ]
+  ],
+  // Challenge: every live hall is one Durable Object (server/modules/challenge/challenge-hall.js).
+  // SQLite-backed Durable Objects work on the free Workers plan.
+  "durable_objects": {
+    "bindings": [{ "name": "HALLS", "class_name": "ChallengeHall" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChallengeHall"] }]
   // R2 (the recorded sounds in db/sounds) is off until there are recordings; every string is synthesized.
   // To turn it on: enable R2 in the Cloudflare dashboard, run npx wrangler r2 bucket create soulkey-media,
   // then add after the "d1_databases" list above:

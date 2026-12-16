@@ -417,7 +417,7 @@ export class StageScene {
   }
 
   scheduleFrame() {
-    if (this.frame || document.hidden) return;
+    if (this.frame || document.hidden || this.asleep) return;
     this.frame = requestAnimationFrame((now) => this.render(now));
   }
 
@@ -451,6 +451,13 @@ export class StageScene {
 
   // mode: "explore", "assemble" or "play". Play locks the camera to the player's view;
   // Assemble takes the violin apart, and leaving it puts every part back.
+  // Asleep (Challenge mode): no frames at all, so the graphics card rests. Waking draws once.
+  setAsleep(asleep) {
+    this.asleep = asleep;
+    if (asleep) this.cancelFrame();
+    else this.resize();
+  }
+
   setMode(mode) {
     if (mode === this.mode) return;
     const playing = mode === "play";

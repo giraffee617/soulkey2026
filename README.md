@@ -31,13 +31,14 @@ The pieces: `js/components/sk-intro.js` (the scroll and the "Skip intro" button)
 
 ## How the server is organised
 
-One Cloudflare Worker (a modular monolith) serves the site from `public/` and the API from `server/`. The API has three modules, and each one is split into the same three files:
+One Cloudflare Worker (a modular monolith) serves the site from `public/` and the API from `server/`. The API has four modules, and each one is split into the same three files:
 
 | Module | What it serves |
 | --- | --- |
 | `server/modules/instruments/` | The instrument, its groups and the parts inside each group, with texts and sources |
 | `server/modules/play/` | The open strings and the recorded sounds |
 | `server/modules/assemble/` | The build order (taking apart is the same list backwards) |
+| `server/modules/challenge/` | Live Challenge halls: the question bank, the game rules (`hall-game.js`) and one Durable Object per hall (`challenge-hall.js`, with `hall.repository.js` for its storage) |
 
 | File | Job |
 | --- | --- |
@@ -113,7 +114,7 @@ npm test
 | `public/js/page/` | Page behaviour that `main.js` wires up: the bottom sheet, the panel scroll and the intro timeline |
 | `public/js/audio/` | Play mode sound: pluck and bow voices, the hall echo, and the sound bank |
 | `public/js/workers/` | The echo Module Worker and the compiled WebAssembly echo builder |
-| `server/` | The API: `index.js` (routes), `http.js`, `rules.js` and the three modules |
+| `server/` | The API: `index.js` (routes), `http.js`, `rules.js` and the four modules |
 | `db/migrations/` | D1 tables with their foreign keys and rules |
 | `db/seed/` | The content: `violin.json`, and the evidence for each fact |
 | `db/sounds/` | Recordings to upload into R2 (see its README) |

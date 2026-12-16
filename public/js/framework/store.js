@@ -1,7 +1,7 @@
 // Shared app state: a named group of signals (Week 5 store idea).
 import { createSignal } from "./signal.js";
 
-export const MODES = ["explore", "assemble", "play"];
+export const MODES = ["explore", "assemble", "play", "challenge"];
 export const LANGS = ["en", "mn"];
 export const CATALOG_STATUSES = ["loading", "ready", "error"];
 
@@ -100,7 +100,7 @@ export const store = {
 
   // Modes that work right now: Assemble needs the build steps, Play needs the open strings.
   availableModes() {
-    const ready = { explore: true, assemble: Boolean(assembly()), play: Boolean(openStrings()) };
+    const ready = { explore: true, assemble: Boolean(assembly()), play: Boolean(openStrings()), challenge: true };
     return MODES.filter((name) => ready[name]);
   },
 };
