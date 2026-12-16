@@ -66,6 +66,27 @@ test("a part with no facts yet answers with empty texts, and keeps the link for 
   assert.deepEqual(part.sources.map((source) => source.url), ["https://violin.mn/blog02/"]);
 });
 
+test("all parts come in one answer, the same as asking for each part, with an ETag", async () => {
+  const response = await call("/api/instruments/violin/parts", env);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("Cache-Control"), /max-age=3600/);
+  const { parts } = await response.json();
+  assert.equal(parts.length, 28);
+  for (const id of ["bridge", "end-button", "soundpost"]) {
+    const single = await (await call(`/api/instruments/violin/parts/${id}`, env)).json();
+    assert.deepEqual(parts.find((part) => part.id === id), single);
+  }
+  const again = await call("/api/instruments/violin/parts", env, { "If-None-Match": response.headers.get("ETag") });
+  assert.equal(again.status, 304);
+  assert.equal(await again.text(), "");
+});
+
+test("rule: the piano's list of all parts never holds a violin part", async () => {
+  const { parts } = await (await call("/api/instruments/piano/parts", env)).json();
+  assert.deepEqual(parts.map((part) => part.id), ["hammer"]);
+  assert.equal((await call("/api/instruments/banjo/parts", env)).status, 404);
+});
+
 test("rule: the violin never shows a piano part, and the piano never shows a violin part", async () => {
   assert.equal((await call("/api/instruments/piano/parts/hammer", env)).status, 200);
   const wrong = await call("/api/instruments/violin/parts/hammer", env);

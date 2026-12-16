@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Then open http://127.0.0.1:8787. One Worker serves both the site and the API at that address (try `/api/health`, `/api/instruments/violin` and `/api/instruments/violin/parts/bridge`).
+Then open http://127.0.0.1:8787. One Worker serves both the site and the API at that address (try `/api/health`, `/api/instruments/violin`, `/api/instruments/violin/parts` and `/api/instruments/violin/parts/bridge`).
 
 `npm install` also copies Three.js into `public/vendor/three/` (the import map loads it from there, so there is no bundler).
 
