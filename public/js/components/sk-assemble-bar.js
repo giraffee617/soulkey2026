@@ -1,25 +1,61 @@
-// <sk-assemble-bar built="2" total="5" step-name="Neck and scroll" lang="en">
-// In:  built (how many build steps are in place), total (how many steps there are),
-//      step-name (the group put back last, already in the page language), lang (en or mn)
-// Out: "sk-assemble-change" event with detail.built (the number of steps in place wanted next)
-// Shown in Assemble mode: "Take apart" floats every part out, "Next step" puts the next group back.
-// Buttons that can't do anything are aria-disabled, not disabled, so keyboard focus never drops.
+// <sk-assemble-bar built="2" lang="en">  plus the .steps property: the step names, in the page language
+// In:  built (how many build steps are in place: 0 is all apart, steps.length is the whole violin),
+//      lang (en or mn), .steps (["Body", "Neck and scroll", ...] from the server's build order)
+// Out: "sk-assemble-change" event with detail.built (the step wanted)
+//
+// A step strip, like a chapter list: you always see every step, where you are and what comes next.
+//   ‹   ◆ Apart ── ● Body ── ● Neck and scroll ── ○ Fittings ── ○ Inside ── ○ Bow   ›
+// Tap any step to jump there; the arrows (and the Left, Right, Home and End keys) move one step.
+// The strip is built once per list of steps; a step change only moves the progress line and
+// flips a few attributes. Buttons that can't act are aria-disabled, so keyboard focus never drops.
 import { t } from "../data/strings.js";
+import { nextStep } from "./step-keys.js";
+
+function make(tag, className) {
+  const node = document.createElement(tag);
+  node.className = className;
+  return node;
+}
 
 class SkAssembleBar extends HTMLElement {
-  static observedAttributes = ["built", "total", "step-name", "lang"];
+  static observedAttributes = ["built", "lang"];
+
+  #steps = [];
+
+  set steps(names) {
+    const next = Array.isArray(names) ? names.map(String) : [];
+    if (next.join("\n") === this.#steps.join("\n")) return;
+    const sameCount = next.length === this.#steps.length;
+    this.#steps = next;
+    if (!this.isConnected) return;
+    if (sameCount && this.nodes) this.render(); // only the names changed (a language switch)
+    else this.build();
+  }
+
+  get steps() {
+    return this.#steps;
+  }
 
   connectedCallback() {
     this.classList.add("assemble-bar");
     this.setAttribute("role", "group");
     this.life = new AbortController();
+    const { signal } = this.life;
     this.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-action]");
+      const button = event.target.closest("button");
       if (!button || button.getAttribute("aria-disabled") === "true") return;
-      const built = button.dataset.action === "next" ? this.built + 1 : 0;
-      this.dispatchEvent(new CustomEvent("sk-assemble-change", { bubbles: true, detail: { built } }));
-    }, { signal: this.life.signal });
-    this.render();
+      const { action, step } = button.dataset;
+      if (step !== undefined) this.go(Number(step));
+      else this.go(this.built + (action === "next" ? 1 : -1));
+    }, { signal });
+    this.addEventListener("keydown", (event) => {
+      const step = nextStep(event.key, this.built, this.total);
+      if (step === null) return;
+      event.preventDefault();
+      this.go(step);
+      this.nodes?.[step]?.focus();
+    }, { signal });
+    this.build();
   }
 
   disconnectedCallback() {
@@ -30,52 +66,85 @@ class SkAssembleBar extends HTMLElement {
     if (this.isConnected) this.render();
   }
 
-  get built() {
-    return Math.max(0, Number.parseInt(this.getAttribute("built"), 10) || 0);
-  }
-
   get total() {
-    return Math.max(0, Number.parseInt(this.getAttribute("total"), 10) || 0);
+    return this.#steps.length;
   }
 
-  // Builds the status line and buttons once, then only patches their text and state.
+  get built() {
+    const value = Number.parseInt(this.getAttribute("built"), 10) || 0;
+    return Math.min(Math.max(0, value), this.total);
+  }
+
+  go(step) {
+    if (step < 0 || step > this.total || step === this.built) return;
+    this.dispatchEvent(new CustomEvent("sk-assemble-change", { bubbles: true, detail: { built: step } }));
+  }
+
+  // The frame: arrows, the track with its progress line, one button per step, and the status line.
+  build() {
+    const arrow = (action) => {
+      const button = make("button", "assemble-bar__arrow");
+      button.type = "button";
+      button.dataset.action = action;
+      button.textContent = action === "next" ? "›" : "‹";
+      return button;
+    };
+    this.prev = arrow("prev");
+    this.next = arrow("next");
+
+    this.track = make("ol", "assemble-bar__track");
+    this.nodes = Array.from({ length: this.total + 1 }, (_, step) => {
+      const item = make("li", "assemble-bar__item");
+      const button = make("button", "assemble-bar__step");
+      button.type = "button";
+      button.dataset.step = String(step);
+      const dot = make("span", "assemble-bar__dot");
+      dot.setAttribute("aria-hidden", "true");
+      const name = make("span", "assemble-bar__name");
+      button.append(dot, name);
+      item.append(button);
+      this.track.append(item);
+      return button;
+    });
+
+    const strip = make("div", "assemble-bar__strip");
+    strip.append(this.prev, this.track, this.next);
+    // role="status" reads each new step out without moving focus.
+    this.status = make("p", "assemble-bar__status");
+    this.status.setAttribute("role", "status");
+    this.replaceChildren(strip, this.status);
+    this.style.setProperty("--columns", String(this.total + 1));
+    this.render();
+  }
+
   render() {
-    if (!this.childElementCount) this.build();
+    if (!this.nodes) return;
     const lang = this.getAttribute("lang") || "en";
     const { built, total } = this;
     this.setAttribute("aria-label", t(lang, "modeAssemble"));
-    this.status.textContent = this.statusText(lang, built, total);
-    this.apart.textContent = t(lang, "assembleApart");
-    this.next.textContent = t(lang, "assembleNext");
-    this.apart.setAttribute("aria-disabled", String(built === 0));
+    this.prev.setAttribute("aria-label", t(lang, "assemblePrev"));
+    this.next.setAttribute("aria-label", t(lang, "assembleNext"));
+    this.prev.setAttribute("aria-disabled", String(built === 0));
     this.next.setAttribute("aria-disabled", String(built >= total));
+
+    this.nodes.forEach((button, step) => {
+      const name = step === 0 ? t(lang, "assembleApartStep") : this.#steps[step - 1];
+      const label = button.lastChild;
+      if (label.textContent !== name) label.textContent = name;
+      button.dataset.state = step < built ? "done" : step === built ? "current" : "todo";
+      if (step === built) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
+
+    // The progress line (the track's ::after) grows with transform only (Week 3): a scale from 0 to 1.
+    this.style.setProperty("--progress", String(total ? built / total : 0));
+    this.status.textContent = this.statusText(lang, built, total);
   }
 
   statusText(lang, built, total) {
     if (built === 0) return t(lang, "assembleStart");
     if (built >= total) return t(lang, "assembleDone");
-    const name = this.getAttribute("step-name");
-    return `${t(lang, "assembleStep")} ${built}/${total}${name ? ` · ${name}` : ""}`;
-  }
-
-  build() {
-    // role="status" reads each new step out without moving focus.
-    this.status = document.createElement("p");
-    this.status.className = "assemble-bar__status";
-    this.status.setAttribute("role", "status");
-    const button = (action) => {
-      const element = document.createElement("button");
-      element.type = "button";
-      element.className = "assemble-bar__button";
-      element.dataset.action = action;
-      return element;
-    };
-    this.apart = button("apart");
-    this.next = button("next");
-    const buttons = document.createElement("div");
-    buttons.className = "assemble-bar__buttons";
-    buttons.append(this.apart, this.next);
-    this.replaceChildren(this.status, buttons);
+    return `${t(lang, "assembleStep")} ${built} / ${total} · ${this.#steps[built - 1]}`;
   }
 }
 

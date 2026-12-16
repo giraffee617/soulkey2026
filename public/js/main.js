@@ -179,18 +179,23 @@ effect(() => {
 });
 
 effect(() => {
-  const steps = store.assembly() ?? [];
-  stage.assembly = steps;
-  assembleBar.setAttribute("total", String(steps.length));
+  stage.assembly = store.assembly() ?? [];
 });
 
-// The step just put back is named by its group, in the page language (names come from the catalog).
+// Each build step is named by its group, in the page language (names come from the catalog).
 effect(() => {
-  const built = store.built();
-  const group = store.catalog()?.findGroup(store.assembly()?.[built - 1]?.group);
-  stage.setAttribute("built", String(built));
-  assembleBar.setAttribute("built", String(built));
-  assembleBar.setAttribute("step-name", group ? localName(group, store.lang()) : "");
+  const catalog = store.catalog();
+  const lang = store.lang();
+  assembleBar.steps = (store.assembly() ?? []).map((step) => {
+    const group = catalog?.findGroup(step.group);
+    return group ? localName(group, lang) : step.group;
+  });
+});
+
+effect(() => {
+  const built = String(store.built());
+  stage.setAttribute("built", built);
+  assembleBar.setAttribute("built", built);
 });
 
 effect(() => {
