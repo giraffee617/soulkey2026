@@ -167,22 +167,21 @@
   transform: translateY(0);
 }
 
-/* sk-assemble-bar: the build steps, at the top of the stage in Assemble mode. */
+/* sk-assemble-bar: the build steps as a strip at the top of the stage in Assemble mode.
+   Every step is visible, the current one is ringed, done ones are filled, and a gold line
+   runs as far as the violin is built. */
 .assemble-bar {
+  container: assemble / inline-size;
   position: absolute;
   inset: var(--space-4) 0 auto 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  width: fit-content;
-  max-width: calc(100% - 2 * var(--space-4));
+  z-index: 1;
+  width: min(44rem, calc(100% - 2 * var(--space-4)));
   margin-inline: auto;
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-3) var(--space-3) var(--space-2);
   border: 1px solid var(--hairline);
   border-radius: calc(var(--radius) * 3);
   background: var(--stage-hint-backdrop);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
   text-align: center;
 }
 
@@ -190,44 +189,155 @@
   display: none;
 }
 
-.assemble-bar__status {
-  color: var(--text);
-  font-size: var(--size-small);
-  letter-spacing: 0.08em;
-}
-
-.assemble-bar__buttons {
+.assemble-bar__strip {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
+  align-items: flex-start;
+  gap: var(--space-1);
 }
 
-.assemble-bar__button {
-  padding: var(--space-1) var(--space-4);
-  border: 1px solid var(--hairline-strong);
-  border-radius: 999px;
+/* Equal columns, so the dots sit evenly and the line can run from the first to the last */
+.assemble-bar__track {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 6), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The line behind the dots (::before) and its gold part that grows as steps go in (::after) */
+.assemble-bar__track::before,
+.assemble-bar__track::after {
+  content: "";
+  position: absolute;
+  top: calc(0.375rem + 1px);
+  left: calc(50% / var(--columns, 6));
+  right: calc(50% / var(--columns, 6));
+  height: 1px;
+  background: var(--hairline-strong);
+  pointer-events: none;
+}
+
+.assemble-bar__track::after {
+  height: 2px;
+  top: 0.375rem;
+  background: var(--accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .assemble-bar__track::after {
+    transition: transform var(--duration) var(--ease-out);
+  }
+}
+
+.assemble-bar__item {
+  display: flex;
+  justify-content: center;
+}
+
+.assemble-bar__step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 2.75rem; /* a comfortable touch target (44px) */
+  min-height: 2.75rem;
+  padding: 0 var(--space-1);
+  border: 0;
   background: none;
-  color: var(--text);
+  color: var(--text-muted);
   font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  line-height: 1.25;
   cursor: pointer;
 }
 
-.assemble-bar__button:hover {
+.assemble-bar__dot {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 50%;
+  background: var(--page);
+}
+
+.assemble-bar__step[data-state="done"] .assemble-bar__dot {
+  border-color: transparent;
+  background: var(--gold-foil);
+}
+
+.assemble-bar__step[data-state="current"] {
+  color: var(--text);
+}
+
+.assemble-bar__step[data-state="current"] .assemble-bar__dot {
+  border-color: var(--manor-champagne);
+  background: var(--gold-foil);
+  box-shadow: 0 0 0 3px var(--page), 0 0 0 4px var(--accent);
+}
+
+.assemble-bar__step:hover {
+  color: var(--text);
+}
+
+.assemble-bar__step:hover .assemble-bar__dot {
   border-color: var(--accent-text);
 }
 
-.assemble-bar__button[data-action="next"] {
+.assemble-bar__arrow {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -0.9rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.assemble-bar__arrow[data-action="next"] {
+  border-color: transparent;
   background: var(--wine-velvet);
 }
 
-.assemble-bar__button[aria-disabled="true"] {
+.assemble-bar__arrow:hover {
+  border-color: var(--accent-text);
+}
+
+.assemble-bar__arrow[aria-disabled="true"] {
   border-color: var(--hairline);
   background: none;
   color: var(--text-faint);
   cursor: not-allowed;
+}
+
+.assemble-bar__status {
+  margin-top: var(--space-1);
+  color: var(--text);
+  font-size: var(--size-small);
+  letter-spacing: 0.04em;
+}
+
+/* On a narrow stage only the dots show; the status line names the step you are on */
+@container assemble (max-width: 30rem) {
+  .assemble-bar__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .assemble-bar__arrow {
+    margin-top: -0.95rem;
+  }
 }
 
 /* Bottom sheet handle, only shown when the panel is a sheet */
@@ -672,17 +782,17 @@ body[data-intro] .stage__hint {
 .mode-tabs__tab,
 .lang-switch__option,
 .parts-list__item,
-.assemble-bar__button,
+.assemble-bar__arrow,
 .part-info__retry {
   position: relative; /* "Skip intro" is already positioned, so it keeps its own place */
 }
 
-:is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__button, .part-info__retry, .intro__skip) {
+:is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__arrow, .part-info__retry, .intro__skip) {
   overflow: hidden;
   isolation: isolate;
 }
 
-:is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__button, .part-info__retry, .intro__skip)::after {
+:is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__arrow, .part-info__retry, .intro__skip)::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -693,7 +803,7 @@ body[data-intro] .stage__hint {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__button, .part-info__retry, .intro__skip):hover::after {
+  :is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__arrow, .part-info__retry, .intro__skip):hover::after {
     transform: translateX(110%);
     transition: transform var(--duration-sheen) var(--ease-sheen);
   }
@@ -713,7 +823,7 @@ body[data-intro] .stage__hint {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__button, .part-info__retry, .intro__skip)::after {
+  :is(.mode-tabs__tab, .lang-switch__option, .parts-list__item, .assemble-bar__arrow, .part-info__retry, .intro__skip)::after {
     display: none;
   }
 }

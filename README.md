@@ -63,7 +63,7 @@ npm run db:remote
 
 ## Assemble mode
 
-The Assemble tab takes the violin apart: every part floats away from its place, and "Next step" puts one group back at a time, in the build order the API gives (`/api/instruments/violin/assembly`). Drag to rotate the floating parts, click one to read about it. How far each part floats is measured from the model itself (`js/scene/assembly-motion.js`), so a bought model works too as long as its parts keep their ids.
+The Assemble tab takes the violin apart: every part floats away from its place, and a step strip (Apart, then one step per group in the build order the API gives, `/api/instruments/violin/assembly`) puts the groups back. Tap any step to jump there, or use the arrows or the Left, Right, Home and End keys. Drag to rotate the floating parts, click one to read about it. How far each part floats is measured from the model itself (`js/scene/assembly-motion.js`), so a bought model works too as long as its parts keep their ids.
 
 ## Concert hall echo (Rust to WebAssembly)
 
