@@ -23,7 +23,7 @@
   --color-wood: #7a3e1b; /* the stand-in violin's wood, not part of the page palette */
   --color-velvet: var(--manor-wine);
 
-  /* Scene colors, read by js/scene/palette.js: the stand-in violin's materials and the spotlight */
+  /* Scene colors, read by js/scene/palette.js: the stand-in violin's materials, the spotlight and Play's sparkle */
   --scene-wood: var(--color-wood);
   --scene-maple: #a8662e;
   --scene-ebony: #15100c;
@@ -34,6 +34,8 @@
   --scene-highlight: var(--color-gold);
   --scene-beam: #fff0d0;
   --scene-dust: var(--manor-champagne);
+  --scene-shimmer: var(--manor-champagne);
+  --scene-rosin: #f2ede2;
 
   /* Intro curtain, read by js/scene/curtain.js (plain hex or a palette token, so the shader can read it) */
   --curtain-velvet: var(--manor-wine-light);

@@ -1,6 +1,6 @@
 // The Three.js side of the stage: renderer, camera, lights, model loading, picking,
 // selection glow, camera flights, the intro's camera path, Assemble mode (parts float apart and
-// come back step by step) and Play mode (locked player's view, pluck, bow, string shiver).
+// come back step by step) and Play mode (locked player's view, pluck, bow, string shiver, sparkle).
 // It knows nothing about the DOM around it except its canvas host.
 // Rendering happens only when something changes (Week 3: stop work you don't need); the gold dust
 // in the spotlight is the one thing that keeps changing, so it draws at most DUST_FPS frames a second.
@@ -9,7 +9,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { buildStandinViolin, partIdOf } from "./violin-standin.js";
 import { loadViolinModel, PART_HOSTS } from "./violin-model.js";
 import { stringLines, playerView } from "./play-view.js";
-import { nearestString } from "./string-hits.js";
+import { nearestString, alongSegment } from "./string-hits.js";
 import { BowGesture } from "./bow-gesture.js";
 import { StringVibration } from "./string-vibration.js";
 import { insetView } from "./view-inset.js";
@@ -18,6 +18,7 @@ import { AssemblyMotion, ASSEMBLE_DIRECTION, assemblyView } from "./assembly-mot
 import { createBeam } from "./beam-shape.js";
 import { LightBeam } from "./light-beam.js";
 import { GoldDust } from "./gold-dust.js";
+import { PlaySparkle } from "./play-sparkle.js";
 
 const OVERVIEW = { target: new THREE.Vector3(0, 0, 0), distance: 125 };
 const FLIGHT_MS = 700;
@@ -28,6 +29,7 @@ const ROTATE_STEP = THREE.MathUtils.degToRad(10);
 const XRAY_PARTS = ["top", "f-holes", "purfling"];
 const FRONT = new THREE.Vector3(0, 0, 1);
 const STRING_REACH_PX = { mouse: 16, pen: 16, touch: 26 };
+const KEY_BOW_ALONG = 0.07; // a bow from the keyboard touches the string this far from the bridge towards the nut
 // One spotlight from above and in front, aimed at the violin (PLAN.md, Light and sparkle).
 const SPOTLIGHT = createBeam({ apex: [0, 90, 70], target: [0, 0, 0], radius: 24 });
 const DUST_MOTES = { phone: 110, desktop: 200 };
@@ -86,6 +88,13 @@ export class StageScene {
     this.violin = new THREE.Group();
     this.scene.add(this.violin);
     this.parts = new Map();
+    // Play mode sparkle: a shimmer on a pluck, rosin dust under the bow (play-sparkle.js).
+    this.sparkle = new PlaySparkle({
+      colors: { shimmer: palette.shimmer, rosin: palette.rosin },
+      pixelRatio: this.renderer.getPixelRatio(),
+      enabled: !reducedMotion,
+    });
+    if (this.sparkle.object) this.scene.add(this.sparkle.object);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = !reducedMotion;
@@ -429,6 +438,7 @@ export class StageScene {
     const busy = insetting || flying || damping || bowing || shivering || assembling;
     const changed = this.changed;
     this.changed = false;
+    const sparkling = this.sparkle.step(now);
     const drifting = this.dust.step(now);
     // When only the dust is moving, skip frames to stay near DUST_FPS (saves phone batteries).
     if (busy || changed || !drifting || now - this.lastDraw >= 1000 / DUST_FPS - 2) {
@@ -436,6 +446,7 @@ export class StageScene {
       this.lastDraw = now;
     }
     if (busy || drifting) this.scheduleFrame();
+    if (sparkling) this.requestRender(); // shimmer and rosin dust move every frame, none skipped
   }
 
   // mode: "explore", "assemble" or "play". Play locks the camera to the player's view;
@@ -450,6 +461,7 @@ export class StageScene {
     if (!playing) {
       this.playPointer = null;
       this.stopBows();
+      this.sparkle.stopBows();
       this.vibration.reset();
     }
     if (mode !== "assemble") this.controls.maxDistance = MAX_DISTANCE;
@@ -499,18 +511,39 @@ export class StageScene {
     this.camera.position.copy(view.position);
   }
 
-  // The string under the pointer, measured on screen, or null.
-  stringAt(event) {
+  // Where a string's playing length (nut to bridge) runs in 3D: { id, bridge, nut }, or undefined.
+  stringLine(id) {
     this.lines ??= stringLines(this.parts, this.stringIds);
-    if (!this.lines.length) return null;
+    return this.lines.find((line) => line.id === id);
+  }
+
+  // Each string as a line on screen, a at the bridge and b at the nut, and the pointer, in canvas pixels.
+  screenLines(event) {
+    this.lines ??= stringLines(this.parts, this.stringIds);
     const rect = this.renderer.domElement.getBoundingClientRect();
     const toScreen = (point) => {
       const ndc = point.clone().project(this.camera);
       return { x: ((ndc.x + 1) / 2) * rect.width, y: ((1 - ndc.y) / 2) * rect.height };
     };
-    const lines = this.lines.map(({ id, bridge, nut }) => ({ id, a: toScreen(bridge), b: toScreen(nut) }));
+    return {
+      lines: this.lines.map(({ id, bridge, nut }) => ({ id, a: toScreen(bridge), b: toScreen(nut) })),
+      pointer: { x: event.clientX - rect.left, y: event.clientY - rect.top },
+    };
+  }
+
+  // The string under the pointer, measured on screen, or null.
+  stringAt(event) {
+    const { lines, pointer } = this.screenLines(event);
+    if (!lines.length) return null;
     const reach = STRING_REACH_PX[event.pointerType] ?? STRING_REACH_PX.mouse;
-    return nearestString({ x: event.clientX - rect.left, y: event.clientY - rect.top }, lines, reach);
+    return nearestString(pointer, lines, reach);
+  }
+
+  // How far along a string the pointer is: 0 at the bridge, 1 at the nut (where the bow touches it).
+  alongString(id, event) {
+    const { lines, pointer } = this.screenLines(event);
+    const line = lines.find((item) => item.id === id);
+    return line ? alongSegment(pointer, line.a, line.b) : KEY_BOW_ALONG;
   }
 
   // A press on a string waits: let go without moving to pluck, drag to bow.
@@ -538,6 +571,7 @@ export class StageScene {
     }
     if (press.bowing) {
       this.bowGesture.move(event.clientX, event.clientY, event.timeStamp);
+      press.along = this.alongString(press.id, event);
       this.requestRender();
     }
   }
@@ -552,7 +586,9 @@ export class StageScene {
 
   pluck(partId) {
     if (!this.playing || !this.stringIds.includes(partId)) return;
-    this.vibration.pluck(partId, this.parts.get(partId), performance.now());
+    const now = performance.now();
+    this.vibration.pluck(partId, this.parts.get(partId), now);
+    this.sparkle.pluck(this.stringLine(partId), now);
     this.onPluck(partId);
     this.requestRender();
   }
@@ -566,6 +602,8 @@ export class StageScene {
       return;
     }
     this.vibration.bow(partId, this.parts.get(partId), level);
+    const along = this.playPointer?.id === partId ? this.playPointer.along : undefined;
+    this.sparkle.bow(partId, level, this.stringLine(partId), along ?? KEY_BOW_ALONG);
     this.onBow(partId, Math.max(0, level));
     this.requestRender();
   }
@@ -582,6 +620,7 @@ export class StageScene {
     this.controls.dispose();
     this.beam.dispose();
     this.dust.dispose();
+    this.sparkle.dispose();
     disposeTree(this.scene);
     this.renderer.dispose();
     this.renderer.domElement.remove();
