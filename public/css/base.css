@@ -13,6 +13,9 @@ body {
 body {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
+  /* One column exactly as wide as the screen. Without it the column grows to fit its widest
+     content, so the header and the page get wider than a phone and are cut off on the right. */
+  grid-template-columns: minmax(0, 1fr);
   height: 100dvh;
   overflow: hidden;
   background: var(--page);
