@@ -3,6 +3,8 @@
 //      built (in Assemble, how many build steps are in place), lang (en or mn),
 //      intro (0 to 1 while the scroll intro plays: the camera's way from the violin's head
 //      to the overview; no attribute when it is not playing),
+//      inset-bottom (how many pixels at the bottom of the stage something covers, like the phone's
+//      bottom sheet: the violin is framed in the part above it),
 //      the `openStrings` property: [{ partId, note }] from the API, in keyboard order,
 //      and the `assembly` property: [{ group, parts }] build steps from the API, in build order
 // Out: "sk-part-pick" event with detail.id (a part id, or null for empty space)
@@ -23,7 +25,7 @@ const MODE_TEXT = {
 };
 
 class SkStage extends HTMLElement {
-  static observedAttributes = ["selected", "selected-group", "mode", "built", "lang", "intro"];
+  static observedAttributes = ["selected", "selected-group", "mode", "built", "lang", "intro", "inset-bottom"];
 
   #openStrings = [];
   #assembly = [];
@@ -98,6 +100,7 @@ class SkStage extends HTMLElement {
     window.addEventListener("blur", () => this.stopKeyBows(), { signal });
 
     this.syncLang();
+    this.syncInset();
     this.syncIntro();
     this.syncSelected();
     this.syncBuilt();
@@ -120,6 +123,7 @@ class SkStage extends HTMLElement {
     if (name === "built") this.syncBuilt();
     if (name === "lang") this.syncLang();
     if (name === "intro") this.syncIntro();
+    if (name === "inset-bottom") this.syncInset();
   }
 
   get playing() {
@@ -134,6 +138,10 @@ class SkStage extends HTMLElement {
   syncIntro() {
     const value = this.getAttribute("intro");
     this.scene.setIntro(value === null ? null : Number(value));
+  }
+
+  syncInset() {
+    this.scene.setInsetBottom(Number(this.getAttribute("inset-bottom")) || 0);
   }
 
   syncBuilt() {
