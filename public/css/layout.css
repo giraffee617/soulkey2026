@@ -62,7 +62,8 @@
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--hairline-strong) transparent;
-  background: linear-gradient(180deg, var(--surface) 0%, var(--page) 140%);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-fade, var(--surface)) 100%);
+  color: var(--text);
   border-left: 1px solid var(--hairline);
 }
 

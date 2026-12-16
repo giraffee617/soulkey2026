@@ -14,6 +14,7 @@ const api = createRouter([
   ["GET", "/api/health", () => json({ ok: true, service: "soulkey" })],
   ["GET", "/api/instruments", instruments.list],
   ["GET", "/api/instruments/:instrument", instruments.one],
+  ["GET", "/api/instruments/:instrument/parts", instruments.parts],
   ["GET", "/api/instruments/:instrument/parts/:part", instruments.part],
   ["GET", "/api/instruments/:instrument/strings", play.strings],
   ["GET", "/api/instruments/:instrument/sounds", play.sounds],
