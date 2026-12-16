@@ -2,12 +2,17 @@
 // so instead of hitting the thin 3D mesh, each string is a line on screen (nut to bridge)
 // and the nearest line within reach wins. Plain numbers in, so it is easy to test.
 
-export function distanceToSegment(point, a, b) {
+// How far along the line from a to b the point is closest: 0 at a, 1 at b.
+export function alongSegment(point, a, b) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const lengthSquared = dx * dx + dy * dy;
-  const t = lengthSquared ? Math.min(1, Math.max(0, ((point.x - a.x) * dx + (point.y - a.y) * dy) / lengthSquared)) : 0;
-  return Math.hypot(point.x - (a.x + t * dx), point.y - (a.y + t * dy));
+  return lengthSquared ? Math.min(1, Math.max(0, ((point.x - a.x) * dx + (point.y - a.y) * dy) / lengthSquared)) : 0;
+}
+
+export function distanceToSegment(point, a, b) {
+  const t = alongSegment(point, a, b);
+  return Math.hypot(point.x - (a.x + t * (b.x - a.x)), point.y - (a.y + t * (b.y - a.y)));
 }
 
 // lines: [{ id, a: {x, y}, b: {x, y} }] in screen pixels. reach: how far away still counts.
