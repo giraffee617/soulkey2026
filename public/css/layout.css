@@ -157,7 +157,4 @@ body[data-intro] .layout__panel {
   background: radial-gradient(ellipse at 50% 0%, var(--color-panel) 0%, var(--color-stage) 75%);
 }
 
-.layout__challenge[hidden] {
-  display: none;
-}
 

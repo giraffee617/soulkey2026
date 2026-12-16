@@ -860,6 +860,12 @@ body[data-intro] .stage__hint {
   padding: var(--space-8) var(--space-4);
 }
 
+/* Hidden outside Challenge mode. This rule must live in this layer: the components layer
+   comes after the layout layer, so a "hidden" rule in layout.css loses to display: block above. */
+.challenge[hidden] {
+  display: none;
+}
+
 .challenge__card {
   position: relative;
   display: flex;
