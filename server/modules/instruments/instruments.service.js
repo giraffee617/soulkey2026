@@ -37,18 +37,35 @@ export async function getInstrument(db, instrumentId) {
   };
 }
 
-// Rule 2: a part is shown only under its own instrument, so a piano part asked for under the violin is a 404.
 // Rule 3: only English and Mongolian texts, and only https sources, are shown.
-export async function getPart(db, instrumentId, partId) {
-  await requireInstrument(db, instrumentId);
-  const found = isId(partId) ? await repository.findPart(db, instrumentId, partId) : null;
-  if (!isNamed(found?.part)) throw new NotFound(`Not a part of the ${instrumentId}`);
-  const { part, texts, sources } = found;
+function toPart(part, texts, sources) {
   return {
     id: part.id,
     group: part.group_id,
     name: nameOf(part),
     texts: Object.fromEntries(LANGS.map((lang) => [lang, toText(texts.find((row) => row.lang === lang))])),
     sources: sources.filter(isSource).map(({ title, url }) => ({ title, url })),
+  };
+}
+
+// Rule 2: a part is shown only under its own instrument, so a piano part asked for under the violin is a 404.
+export async function getPart(db, instrumentId, partId) {
+  await requireInstrument(db, instrumentId);
+  const found = isId(partId) ? await repository.findPart(db, instrumentId, partId) : null;
+  if (!isNamed(found?.part)) throw new NotFound(`Not a part of the ${instrumentId}`);
+  return toPart(found.part, found.texts, found.sources);
+}
+
+// Every part of the instrument at once (about 10 KB compressed), so the site asks only one time.
+// The same rules as one part: named parts of this instrument, two languages, https sources.
+export async function getAllParts(db, instrumentId) {
+  await requireInstrument(db, instrumentId);
+  const { parts, texts, sources } = await repository.findAllParts(db, instrumentId);
+  return {
+    parts: parts.filter(isNamed).map((part) => toPart(
+      part,
+      texts.filter((row) => row.part_id === part.id),
+      sources.filter((row) => row.part_id === part.id),
+    )),
   };
 }

@@ -1,13 +1,14 @@
 /* The only file allowed to hold raw color values (checked by npm run check).
    Everything else uses these tokens by their role. */
 :root {
-  /* The Manor palette (Maralgua's palette card, PLAN.md, Visual style).
-     Where the card's hex and RGB agree, those numbers are used. Where they disagree,
-     the color the card's swatch actually shows is used, and the card's other value
-     becomes a second shade of the same color. */
+  /* The Manor palette (Maralgua's palette card, PLAN.md, Visual style), made fresh:
+     a light champagne reading panel, the dark wood only behind the violin, and a clean
+     metallic gold built from the champagne instead of the brown antique gold. */
+  --manor-ivory: #f8efe2;         /* champagne lifted to a reading paper */
   --manor-champagne: #eaceaa;
-  --manor-gold: #a3713e;          /* antique gold, as the swatch shows it */
-  --manor-gold-deep: #7a5128;     /* the same gold in shadow, for the foil's dark edges */
+  --manor-gold-light: #f4e2b4;    /* the bright edge of the gold leaf */
+  --manor-gold: #c9a24d;          /* clean metallic gold */
+  --manor-gold-deep: #8e6a24;     /* the same gold in shadow, for the foil's dark edges */
   --manor-wine: #3a1014;          /* rich wine (hex) */
   --manor-wine-light: #5e1f1a;    /* rich wine (the card's RGB 94, 31, 26) */
   --manor-espresso: #5e3417;      /* espresso (hex) */
@@ -20,6 +21,7 @@
   --color-parchment: var(--manor-champagne);
   --color-parchment-muted: color-mix(in srgb, var(--manor-champagne) 80%, var(--manor-wood));
   --color-gold: var(--manor-gold);
+  --color-paper: var(--manor-ivory);
   --color-wood: #7a3e1b; /* the stand-in violin's wood, not part of the page palette */
   --color-velvet: var(--manor-wine);
 
@@ -63,10 +65,12 @@
   --vignette: color-mix(in srgb, var(--manor-wood) 85%, transparent);
   --focus-ring: var(--manor-champagne);
   --selection: var(--manor-wine-light);
+  --placeholder: var(--hairline);
 
   /* Gold leaf: a metal gradient for gold fills and the brand, and the light that sweeps over it */
-  --gold-foil: linear-gradient(115deg, var(--manor-gold-deep) 0%, var(--manor-gold) 28%, var(--manor-champagne) 50%, var(--manor-gold) 72%, var(--manor-gold-deep) 100%);
-  --gold-rule: linear-gradient(90deg, transparent, var(--manor-gold) 20%, var(--manor-champagne) 50%, var(--manor-gold) 80%, transparent);
+  --gold-foil: linear-gradient(115deg, var(--manor-gold-deep) 0%, var(--manor-gold) 26%, var(--manor-gold-light) 50%, var(--manor-gold) 74%, var(--manor-gold-deep) 100%);
+  --gold-rule: linear-gradient(90deg, transparent, var(--manor-gold) 20%, var(--manor-gold-light) 50%, var(--manor-gold) 80%, transparent);
+  --title-glow: var(--intro-glow);
   --wine-velvet: linear-gradient(180deg, var(--manor-wine-light), var(--manor-wine));
   --sheen: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--manor-champagne) 55%, transparent) 50%, transparent 70%);
 
@@ -97,4 +101,26 @@
   --duration-sheen: 1100ms;
 
   color-scheme: dark;
+}
+
+/* The light reading surface: the info panel and the phone's parts sheet.
+   Inside it the same role names mean dark espresso text on champagne paper, wine labels
+   and gold hairlines, so every component works on it without its own colors. */
+[data-surface="light"] {
+  --surface: var(--color-paper);
+  --surface-raised: color-mix(in srgb, var(--manor-champagne) 45%, var(--manor-ivory));
+  --surface-fade: color-mix(in srgb, var(--manor-champagne) 38%, var(--manor-ivory));
+  --text: var(--manor-espresso-deep);
+  --text-muted: color-mix(in srgb, var(--manor-espresso-deep) 82%, var(--manor-ivory));
+  --text-faint: color-mix(in srgb, var(--manor-espresso-deep) 70%, var(--manor-ivory));
+  --accent-text: var(--manor-wine-light);
+  --on-accent: var(--manor-wood);
+  --hairline: color-mix(in srgb, var(--manor-gold) 42%, var(--manor-ivory));
+  --hairline-strong: var(--manor-gold);
+  --placeholder: color-mix(in srgb, var(--manor-champagne) 70%, var(--manor-ivory));
+  --focus-ring: var(--manor-wine-light);
+  --selection: var(--manor-champagne);
+  --title-glow: transparent;
+  --vignette: color-mix(in srgb, var(--manor-wood) 45%, transparent);
+  color-scheme: light;
 }

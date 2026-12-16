@@ -6,6 +6,17 @@ export function json(data, { status = 200, minutes = 0 } = {}) {
   return Response.json(data, { status, headers });
 }
 
+// The same, with an ETag (a fingerprint of the body). When the browser already has this exact
+// answer it sends the fingerprint back, and gets an empty 304 instead of the data again.
+export async function jsonWithTag(request, data, { minutes = 0 } = {}) {
+  const body = JSON.stringify(data);
+  const digest = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(body));
+  const tag = `"${[...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("")}"`;
+  const headers = { ETag: tag, "Cache-Control": minutes ? `public, max-age=${minutes * 60}` : "no-cache" };
+  if (request.headers.get("If-None-Match") === tag) return new Response(null, { status: 304, headers });
+  return new Response(body, { headers: { ...headers, "Content-Type": "application/json" } });
+}
+
 // A service throws this when a rule says "show nothing". The router turns it into a 404.
 export class NotFound extends Error {}
 

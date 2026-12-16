@@ -68,20 +68,20 @@ In Play, the camera locks to a player's view of the strings.
 
 ## Visual style
 
-The page uses Maralgua's **Manor palette** (Dec 14). On her palette card the hex and RGB numbers of three colors disagree; where they agree they are used, where they disagree the color the swatch shows is used, and the card's other number becomes a second shade.
+The page uses Maralgua's **Manor palette**, made fresh (Dec 16, her choice "light panel"): the dark wood only behind the violin and in the header, a light champagne reading panel with espresso text and wine labels, and a clean metallic gold built from the champagne (the card's brown antique gold looked dirty).
 
-| Palette token | Hex | Role token | Used for |
-| --- | --- | --- | --- |
-| `--manor-wood` | #150C0C | `--color-stage` | Page background (wood brown) |
-| `--manor-espresso-deep` | #34150F | `--color-panel` | Info panel and header (espresso, the card's RGB) |
-| `--manor-espresso` | #5E3417 | | Raised surfaces such as a hovered part (espresso, the card's hex) |
-| `--manor-champagne` | #EACEAA | `--color-parchment` | Main text, titles, the light in the gold foil |
-| `--manor-gold` | #A3713E | `--color-gold` | Hairlines, corner flourishes, selected glow (antique gold, as the swatch shows it) |
-| `--manor-wine` | #3A1014 | `--color-velvet` | Active mode tab, curtain shadow (rich wine, the card's hex) |
-| `--manor-wine-light` | #5E1F1A | | Curtain velvet, text selection (rich wine, the card's RGB) |
-| | #7A3E1B | `--color-wood` | Stand-in violin wood (not part of the page palette) |
+| Palette token | Hex | Used for |
+| --- | --- | --- |
+| `--manor-wood` | #150C0C | Stage behind the violin, header (wood brown) |
+| `--manor-ivory` | #F8EFE2 | The info panel and the phone's parts sheet (champagne lifted to paper) |
+| `--manor-champagne` | #EACEAA | Text on dark, raised chips and placeholders on the panel |
+| `--manor-espresso-deep` | #34150F | Text on the light panel |
+| `--manor-espresso` | #5E3417 | Raised dark surfaces |
+| `--manor-gold` / `-light` / `-deep` | #C9A24D / #F4E2B4 / #8E6A24 | Gold leaf: hairlines, corner flourishes, chosen chips, the brand |
+| `--manor-wine` / `-light` | #3A1014 / #5E1F1A | Active mode tab, curtain, labels on the light panel |
+| | #7A3E1B | Stand-in violin wood (not part of the page palette) |
 
-Small gold text uses `--accent-text` (gold lightened with champagne) so it reads at 4.5:1 or better. Gold fills use the `--gold-foil` gradient (gold leaf), and gold and velvet controls get a soft sheen of light that sweeps across them on hover and once when chosen (transform only; none with reduced motion).
+The light panel is one attribute, `data-surface="light"`, which gives the same role tokens (`--text`, `--surface`, `--accent-text`, `--hairline`...) their light values, so components need no colors of their own. All text reads at 4.5:1 or better. Gold fills use `--gold-foil`, and gold and velvet controls get a soft sheen on hover and once when chosen (transform only; none with reduced motion).
 
 Fonts: fancy titles in English only use Great Vibes. Everything else, including all Mongolian text and Mongolian titles, uses Arial, Helvetica, sans-serif.
 
@@ -93,7 +93,7 @@ Elegant info table: no boxes or grid lines; small gold labels in spaced capitals
 
 One id per part, shared by the 3D model, the server data and the URL (`#/part/bridge`).
 
-All part data (names, groups, info table text, sources, open strings, sounds) lives in the D1 database. Its source file is `db/seed/violin.json` (instrument > groups > parts), loaded by `npm run db:local` or `npm run db:remote`. The site gets it as JSON from `GET /api/instruments/violin` and `GET /api/instruments/violin/parts/:part`. Nothing about the parts is hard-coded in the frontend.
+All part data (names, groups, info table text, sources, open strings, sounds) lives in the D1 database. Its source file is `db/seed/violin.json` (instrument > groups > parts), loaded by `npm run db:local` or `npm run db:remote`. The site gets it as JSON from `GET /api/instruments/violin` and, for the info panel, every part's texts at once from `GET /api/instruments/violin/parts` (one request per visit, kept by the browser with an ETag). Nothing about the parts is hard-coded in the frontend.
 
 | Group | Parts (id) |
 | --- | --- |
@@ -175,6 +175,7 @@ API routes:
 | --- | --- |
 | `GET /api/instruments` | instruments |
 | `GET /api/instruments/:instrument` (groups with their parts) | instruments |
+| `GET /api/instruments/:instrument/parts` (every part with texts and sources, ETag) | instruments |
 | `GET /api/instruments/:instrument/parts/:part` | instruments |
 | `GET /api/instruments/:instrument/strings` | play |
 | `GET /api/instruments/:instrument/sounds` and `/sounds/:sound` | play |

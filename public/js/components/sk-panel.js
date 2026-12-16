@@ -2,24 +2,36 @@
 // In:  part (part id or empty), lang (en or mn), status (the parts catalog: loading, ready or error),
 //      and the .catalog property (part names and groups from GET /api/instruments/violin)
 // Out: "sk-catalog-retry" event when the reader asks to load the catalog again
-// Shows the part name and its info table. The texts come from the API (D1), one request
-// per part, cached. One status value says what the texts are doing (Week 6):
-// idle (no part), loading, ready or error. A slow answer for an old part is ignored.
+//
+// The panel is built ONCE: a title, a line under it and the same five rows every time
+// (what it does, made of, where it sits, fun fact, sources). Choosing a part only swaps words
+// inside them, so the page never rebuilds the panel and the panel never changes its shape.
+// "Choose a part" uses the same rows with quiet placeholder lines, so it takes the same space.
+// All part texts come in one request the first time (data/part-texts.js), then from memory.
 import { localName } from "../data/catalog.js";
 import { t } from "../data/strings.js";
 import { API } from "../data/api.js";
 import { createPartTexts, pickText } from "../data/part-texts.js";
 
-const ROWS = ["whatItDoes", "madeOf", "whereItSits"];
+const ROWS = ["whatItDoes", "madeOf", "whereItSits", "funFact", "sources"];
 
-// One shared loader, so the cache survives the panel being re-rendered.
+// One shared loader, so its memory outlives any one panel.
 const partTexts = createPartTexts({ api: API });
 
-function element(tag, className, text) {
+function element(tag, className) {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
   return node;
+}
+
+// Change the DOM only when something really changed.
+function setText(node, text) {
+  if (node.textContent !== text) node.textContent = text;
+}
+
+function setLang(node, lang) {
+  if (lang) node.setAttribute("lang", lang);
+  else node.removeAttribute("lang");
 }
 
 function hostOf(url) {
@@ -30,13 +42,14 @@ function hostOf(url) {
   }
 }
 
+const quietMotion = () => globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? true;
+
 class SkPanel extends HTMLElement {
   static observedAttributes = ["part", "lang", "status"];
 
   #catalog = null;
-  textStatus = "idle";
-  data = null;
-  request = null;
+  textStatus = "idle"; // idle, loading, ready or error (Week 6: one status value)
+  shownPart = null; // the part whose words are in the rows now
 
   set catalog(value) {
     this.#catalog = value;
@@ -49,11 +62,12 @@ class SkPanel extends HTMLElement {
 
   connectedCallback() {
     this.classList.add("part-info");
-    this.setAttribute("aria-live", "polite");
     this.life = new AbortController();
+    if (!this.titleNode) this.build();
     this.addEventListener("click", (event) => {
       if (event.target.closest("[data-retry]")) this.dispatchEvent(new CustomEvent("sk-catalog-retry", { bubbles: true }));
     }, { signal: this.life.signal });
+    partTexts.all().catch(() => {}); // start the one request now, so the first click is already instant
     this.loadPart();
   }
 
@@ -69,6 +83,40 @@ class SkPanel extends HTMLElement {
     else this.render();
   }
 
+  // The fixed frame. Made once; render() only fills it.
+  build() {
+    const head = element("header", "part-info__head");
+    this.titleNode = element("h2", "part-info__title");
+    this.note = element("p", "part-info__group");
+    this.retry = element("button", "part-info__retry");
+    this.retry.type = "button";
+    this.retry.dataset.retry = "true";
+    this.retry.hidden = true;
+    head.append(this.titleNode, this.note, this.retry);
+
+    this.table = element("dl", "info-table");
+    this.table.setAttribute("aria-live", "polite");
+    this.rows = Object.fromEntries(ROWS.map((key) => {
+      const row = element("div", "info-table__row");
+      const label = element("dt", "info-table__label");
+      const value = element("dd", "info-table__value");
+      row.append(label, value);
+      this.table.append(row);
+      return [key, { row, label, value }];
+    }));
+
+    // Sources fold away: the summary names the sites, the list holds the links.
+    const sources = this.rows.sources.value;
+    this.sourcesBox = element("details", "info-table__sources");
+    this.sourcesSummary = element("summary", "info-table__summary");
+    this.sourcesSummary.setAttribute("lang", "en");
+    this.sourcesList = element("ul", "info-table__links");
+    this.sourcesBox.append(this.sourcesSummary, this.sourcesList);
+    sources.append(this.sourcesBox);
+
+    this.replaceChildren(head, this.table);
+  }
+
   currentPart() {
     return this.#catalog?.findPart(this.getAttribute("part") || "") ?? null;
   }
@@ -76,12 +124,14 @@ class SkPanel extends HTMLElement {
   loadPart() {
     this.request?.abort();
     this.request = null;
-    this.data = null;
     const part = this.currentPart();
     if (!part) {
       this.textStatus = "idle";
-      this.render();
-      return;
+      return this.render();
+    }
+    if (partTexts.peek(part.id)) {
+      this.textStatus = "ready"; // already in memory: no request, no waiting
+      return this.render();
     }
 
     const { id } = part;
@@ -89,12 +139,10 @@ class SkPanel extends HTMLElement {
     this.request = request;
     this.textStatus = "loading";
     this.render();
-
     partTexts.load(id, { signal: request.signal }).then(
-      (data) => {
-        if (request.signal.aborted || this.getAttribute("part") !== id) return; // stale answer
+      () => {
+        if (request.signal.aborted || this.getAttribute("part") !== id) return; // an old answer
         this.textStatus = "ready";
-        this.data = data;
         this.render();
       },
       (error) => {
@@ -106,96 +154,78 @@ class SkPanel extends HTMLElement {
     );
   }
 
-  message(lang, titleKey, bodyKey, retry = false) {
-    const title = element("h2", "part-info__title", t(lang, titleKey));
-    title.setAttribute("lang", lang);
-    const nodes = [title, element("p", "part-info__empty", t(lang, bodyKey))];
-    if (retry) {
-      const button = element("button", "part-info__retry", t(lang, "retry"));
-      button.type = "button";
-      button.dataset.retry = "true";
-      nodes.push(button);
-    }
-    this.replaceChildren(...nodes);
-  }
-
   render() {
+    if (!this.titleNode) return;
     const lang = this.getAttribute("lang") || "en";
     const catalogStatus = this.getAttribute("status") || "loading";
-    if (catalogStatus === "loading") return this.message(lang, "catalogLoadingTitle", "catalogLoading");
-    if (catalogStatus === "error") return this.message(lang, "catalogErrorTitle", "catalogError", true);
+    const part = catalogStatus === "ready" ? this.currentPart() : null;
 
-    const part = this.currentPart();
-    if (!part) return this.message(lang, "emptyTitle", "emptyBody");
+    for (const key of ROWS) setText(this.rows[key].label, t(lang, key));
 
-    // The script title font is for English only; Mongolian titles use Arial (PLAN.md, Fonts).
-    const title = element("h2", "part-info__title", localName(part, lang));
-    title.setAttribute("lang", part.name[lang] ? lang : "en");
-    const group = element("p", "part-info__group", localName(this.#catalog.findGroup(part.group), lang));
-
-    if (this.textStatus === "error") {
-      this.replaceChildren(title, group, element("p", "part-info__status", t(lang, "loadError")));
-      return;
+    if (!part) {
+      const [titleKey, noteKey] = {
+        loading: ["catalogLoadingTitle", "catalogLoading"],
+        error: ["catalogErrorTitle", "catalogError"],
+      }[catalogStatus] ?? ["emptyTitle", "emptyBody"];
+      this.head(lang, t(lang, titleKey), lang, t(lang, noteKey), true);
+      this.retry.hidden = catalogStatus !== "error";
+      setText(this.retry, t(lang, "retry"));
+      return this.fill(lang, null);
     }
 
-    this.replaceChildren(title, group, this.table(lang));
+    this.retry.hidden = true;
+    const group = this.#catalog.findGroup(part.group);
+    // The script title font is for English only; Mongolian titles use Arial (PLAN.md, Fonts).
+    this.head(lang, localName(part, lang), part.name[lang] ? lang : "en", localName(group, lang), false);
+    if (this.textStatus === "error") return this.fill(lang, null, t(lang, "loadError"));
+    this.fill(lang, this.textStatus === "ready" ? partTexts.peek(part.id) : null);
   }
 
-  table(lang) {
-    const ready = this.textStatus === "ready";
-    const texts = this.data?.texts;
-    const table = element("dl", "info-table");
-    const rows = [];
+  head(lang, title, titleLang, note, isMessage) {
+    setText(this.titleNode, title);
+    setLang(this.titleNode, titleLang);
+    setText(this.note, note);
+    setLang(this.note, lang);
+    this.note.toggleAttribute("data-message", isMessage);
+  }
 
-    const addRow = (labelKey, value) => {
-      const row = element("div", ready ? "info-table__row info-table__row--enter" : "info-table__row");
-      row.style.setProperty("--row", rows.length);
-      row.append(element("dt", "info-table__label", t(lang, labelKey)), value);
-      rows.push(row);
-    };
+  // Put one part's words in the rows, or quiet placeholders when there is no part (data = null).
+  fill(lang, data, message = "") {
+    this.table.setAttribute("aria-busy", String(this.textStatus === "loading"));
+    const changedPart = (data?.id ?? null) !== this.shownPart;
+    this.shownPart = data?.id ?? null;
 
-    ROWS.forEach((key) => {
-      const picked = ready ? pickText(texts, lang, key) : null;
-      const value = element("dd", "info-table__value", picked ? picked.text : t(lang, ready ? "pending" : "loading"));
-      if (picked) value.setAttribute("lang", picked.lang);
-      else value.dataset.pending = "true";
-      addRow(key, value);
-    });
-
-    // Fun fact: only when there is one (PLAN.md, Part content).
-    const funFact = ready ? pickText(texts, lang, "funFact") : null;
-    if (funFact) {
-      const value = element("dd", "info-table__value", funFact.text);
-      value.setAttribute("lang", funFact.lang);
-      addRow("funFact", value);
+    for (const key of ["whatItDoes", "madeOf", "whereItSits", "funFact"]) {
+      const { value } = this.rows[key];
+      const picked = data ? pickText(data.texts, lang, key) : null;
+      const text = picked?.text ?? (data ? t(lang, "pending") : key === "whatItDoes" ? message : "");
+      setText(value, text);
+      setLang(value, picked?.lang ?? (text ? lang : ""));
+      value.toggleAttribute("data-pending", Boolean(data) && !picked);
+      value.toggleAttribute("data-placeholder", !data && !text);
     }
 
-    // Sources: folded, the summary names the sites, the list holds the links.
-    const sources = ready ? this.data.sources ?? [] : [];
-    if (sources.length) {
-      const value = element("dd", "info-table__value");
-      const details = element("details", "info-table__sources");
-      const hosts = [...new Set(sources.map((source) => hostOf(source.url)))];
-      const summary = element("summary", "info-table__summary", hosts.join(" · "));
-      summary.setAttribute("lang", "en");
-      const list = element("ul", "info-table__links");
-      sources.forEach((source) => {
-        const link = element("a", "info-table__link", source.title);
+    const sources = data?.sources ?? [];
+    const hosts = [...new Set(sources.map((source) => hostOf(source.url)))].join(" · ");
+    setText(this.sourcesSummary, hosts);
+    this.sourcesBox.hidden = !sources.length;
+    this.rows.sources.value.toggleAttribute("data-placeholder", !sources.length);
+    if (changedPart) {
+      this.sourcesBox.open = false;
+      this.sourcesList.replaceChildren(...sources.map((source) => {
+        const item = element("li");
+        const link = element("a", "info-table__link");
+        link.textContent = source.title;
         link.href = source.url;
         link.target = "_blank";
         link.rel = "noopener";
         link.setAttribute("lang", "en");
-        const item = element("li");
         item.append(link);
-        list.append(item);
-      });
-      details.append(summary, list);
-      value.append(details);
-      addRow("sources", value);
+        return item;
+      }));
+      // A soft fade for the new words: opacity only, and none with reduced motion (Week 3).
+      if (data && !quietMotion()) this.table.animate?.([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
     }
-
-    table.append(...rows);
-    return table;
   }
 }
 

@@ -271,6 +271,25 @@
   padding: var(--space-6) var(--space-6) var(--space-4);
 }
 
+/* One fixed size for every part and for "Choose a part": the height of the longest part
+   (measured in English and Mongolian at each panel width), so choosing a part never moves
+   the parts list below or redraws the page around it. */
+.part-info {
+  min-block-size: 57rem;
+}
+
+@container panel (min-width: 28rem) {
+  .part-info {
+    min-block-size: 53rem;
+  }
+}
+
+@container panel (min-width: 36rem) {
+  .part-info {
+    min-block-size: 44.5rem;
+  }
+}
+
 /* Small gold flourishes at the panel's top corners (PLAN.md, Elegant info table) */
 .part-info::before,
 .part-info::after {
@@ -299,7 +318,7 @@
   font-weight: 400;
   line-height: 1.15;
   color: var(--text);
-  text-shadow: 0 0 1.25rem var(--intro-glow);
+  text-shadow: 0 0 1.25rem var(--title-glow);
 }
 
 .part-info__title[lang="mn"] {
@@ -320,6 +339,20 @@
   text-transform: uppercase;
 }
 
+/* "Choose a part", loading and error messages use the same line, in plain sentence case */
+.part-info__group[data-message] {
+  color: var(--text-muted);
+  font-size: var(--size-small);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* The head keeps one height for a part name and for a message, so nothing below it moves */
+.part-info__head {
+  min-block-size: 6.75rem;
+  margin-bottom: var(--space-2);
+}
+
 /* A short gold rule under the group name */
 .part-info__group::after {
   content: "";
@@ -328,10 +361,6 @@
   height: 1px;
   margin-top: var(--space-3);
   background: var(--gold-rule);
-}
-
-.part-info__empty {
-  color: var(--text-muted);
 }
 
 .part-info__retry {
@@ -376,8 +405,25 @@
 .info-table__value {
   margin: 0;
   max-width: 62ch;
+  min-block-size: 3.3em; /* two lines held open, so a short answer doesn't pull the rows up */
   color: var(--text-muted);
   line-height: 1.65;
+}
+
+/* No part chosen yet: two quiet lines stand where the words will go (static, no animation) */
+.info-table__value[data-placeholder] {
+  background:
+    linear-gradient(var(--placeholder), var(--placeholder)) 0 0.55em / 82% 0.5em no-repeat,
+    linear-gradient(var(--placeholder), var(--placeholder)) 0 2.2em / 56% 0.5em no-repeat;
+}
+
+.info-table__value[data-placeholder] > * {
+  display: none;
+}
+
+/* An empty value has no text line to line up with, so its label sits at the top */
+.info-table__row:has(> [data-placeholder]) {
+  align-items: start;
 }
 
 .info-table__value[data-pending="true"] {
@@ -385,21 +431,6 @@
   font-style: italic;
 }
 
-/* Rows fade in one after another (opacity and transform only, Week 3).
-   With reduced motion the rows simply appear. */
-@media (prefers-reduced-motion: no-preference) {
-  .info-table__row--enter {
-    animation: info-row-in var(--duration) var(--ease-out) both;
-    animation-delay: calc(var(--row, 0) * 70ms);
-  }
-}
-
-@keyframes info-row-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.375rem);
-  }
-}
 
 /* Sources are folded: the summary names the sites, the links open below. */
 .info-table__summary {
@@ -422,11 +453,6 @@
   color: var(--accent-text);
   text-underline-offset: 0.2em;
   overflow-wrap: anywhere;
-}
-
-.part-info__status {
-  margin-top: var(--space-6);
-  color: var(--text-muted);
 }
 
 @container panel (min-width: 26rem) {
