@@ -26,8 +26,9 @@ In scope:
 * Curtain and scroll intro
 * English and Mongolian
 * Works on desktop and phone
+* Challenge (added Dec 16): live quiz with no accounts, like Kahoot. Create a hall (4-letter code) or join one with a nickname; the host starts once 2 or more are in; 10 questions of 15 seconds (5 notes drawn on a treble staff, 5 composer questions), 4 choices, 500 to 1000 points for a right answer (faster is more), leaderboard after each question, podium at the end
 
-Out of scope for now: finger notes, scales, the 7 notes lesson, accounts, payments, background music that plays by itself.
+Out of scope for now: finger notes, scales, the 7 notes lesson, accounts, payments, background music that plays by itself. Later for Challenge: composer portraits (Maralgua adds public domain pictures; the bank already has an `image` field) and 10-second listening questions (needs recordings whose license allows it).
 
 ## Experience flow
 
@@ -148,15 +149,16 @@ soulkey2026/
 │  └─ modules/
 │     ├─ instruments/              instrument > groups > parts, texts, sources
 │     ├─ play/                     open strings, recorded sounds (R2)
-│     └─ assemble/                 build and take-apart order
+│     ├─ assemble/                 build and take-apart order
+│     └─ challenge/                live halls: question bank (D1), game rules (hall-game.js), one Durable Object per hall
 ├─ db/
 │  ├─ migrations/                  D1 tables, foreign keys and CHECK rules
-│  ├─ seed/                        violin.json (the content), evidence for each fact
+│  ├─ seed/                        violin.json (the content), evidence for each fact, challenge/bank.json
 │  └─ sounds/                      recordings to upload into R2
 ├─ echo-rs/                        Rust source for the hall echo
 ├─ scripts/                        dev, db, vendor, check, sounds, model converter
 ├─ tests/
-├─ wrangler.jsonc                  the one Worker: assets, D1, R2
+├─ wrangler.jsonc                  the one Worker: assets, D1, Durable Objects (R2 when there are recordings)
 ├─ CHANGELOG-AI.md                 log of every Claude run
 └─ package.json
 ```
@@ -180,6 +182,11 @@ API routes:
 | `GET /api/instruments/:instrument/strings` | play |
 | `GET /api/instruments/:instrument/sounds` and `/sounds/:sound` | play |
 | `GET /api/instruments/:instrument/assembly` | assemble |
+| `POST /api/challenge/halls` (a new hall and its 10 questions) | challenge |
+| `GET /api/challenge/halls/:code` (does it exist, which phase) | challenge |
+| `GET /api/challenge/halls/:code/socket` (the live WebSocket) | challenge |
+
+Challenge stays light on purpose: each hall is one Durable Object that holds the players' WebSockets with the hibernation API (it sleeps between messages and costs nothing), the clock is one alarm, the game rules are plain functions in `hall-game.js` (tested without a server), and players only receive what they may see (never the right answer before the reveal). In the browser, Challenge hides the stage and the panel and the 3D stage draws no frames at all until you come back.
 
 Database rules: every table carries `instrument_id`, and the foreign keys use it, so a part can only belong to a group of the same instrument. CHECKs refuse other languages than `en` and `mn`, non-https sources, empty English names, pitches of 0 Hz and unknown techniques. `npm run check` makes sure only repository files run SQL.
 

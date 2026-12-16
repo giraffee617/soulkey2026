@@ -3,11 +3,13 @@
 import { readFile } from "node:fs/promises";
 import { DatabaseSync } from "node:sqlite";
 import worker from "../../server/index.js";
-import { seedSql } from "../../scripts/db.mjs";
+import { seedSql, challengeSql } from "../../scripts/db.mjs";
 import violin from "../../db/seed/violin.json" with { type: "json" };
+import challengeBank from "../../db/seed/challenge/bank.json" with { type: "json" };
 
 export { violin };
 export const migration = await readFile(new URL("../../db/migrations/0001_instruments.sql", import.meta.url), "utf8");
+const challengeMigration = await readFile(new URL("../../db/migrations/0002_challenge.sql", import.meta.url), "utf8");
 
 // A second, tiny instrument, to prove the violin never shows another instrument's parts.
 export const piano = {
@@ -29,7 +31,9 @@ export function createTestDb(instruments = [violin, piano]) {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec("PRAGMA foreign_keys = ON;"); // D1 always checks foreign keys
   sqlite.exec(migration);
+  sqlite.exec(challengeMigration);
   instruments.forEach((instrument) => sqlite.exec(seedSql(instrument)));
+  sqlite.exec(challengeSql(challengeBank));
   return { sqlite, db: asD1(sqlite) };
 }
 

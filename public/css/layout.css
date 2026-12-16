@@ -141,3 +141,23 @@ body[data-intro] .layout__panel {
     transform: translateY(0);
   }
 }
+
+/* Challenge mode: the game takes the whole page; the stage and the panel step aside
+   (the 3D stage also stops drawing, see sk-stage's asleep attribute). */
+.layout[data-mode="challenge"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.layout[data-mode="challenge"] > :is(.layout__stage, .layout__panel) {
+  display: none;
+}
+
+.layout__challenge {
+  overflow-y: auto;
+  background: radial-gradient(ellipse at 50% 0%, var(--color-panel) 0%, var(--color-stage) 75%);
+}
+
+.layout__challenge[hidden] {
+  display: none;
+}
+

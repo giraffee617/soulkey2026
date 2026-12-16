@@ -7,6 +7,7 @@ import "./components/sk-mode-tabs.js";
 import "./components/sk-lang-switch.js";
 import "./components/sk-assemble-bar.js";
 import "./components/sk-intro.js";
+import "./components/sk-challenge.js";
 import { effect } from "./framework/signal.js";
 import { store } from "./framework/store.js";
 import { startRouter, parseHash } from "./framework/router.js";
@@ -26,6 +27,8 @@ const partsList = document.querySelector("sk-parts-list");
 const modeTabs = document.querySelector("sk-mode-tabs");
 const langSwitch = document.querySelector("sk-lang-switch");
 const assembleBar = document.querySelector("sk-assemble-bar");
+const challenge = document.querySelector("sk-challenge");
+const layout = document.querySelector(".layout");
 const page = [document.querySelector(".site-header"), document.querySelector(".layout")];
 let intro = null;
 
@@ -198,10 +201,16 @@ effect(() => {
   assembleBar.setAttribute("built", built);
 });
 
+// Challenge takes the whole page: the stage and the panel are hidden and the 3D stage sleeps
+// (no frames drawn), so a live game never competes with the violin for the computer's power.
 effect(() => {
   const mode = store.mode();
+  const challengeMode = mode === "challenge";
   modeTabs.setAttribute("mode", mode);
-  stage.setAttribute("mode", mode);
+  layout.dataset.mode = mode;
+  stage.toggleAttribute("asleep", challengeMode);
+  if (!challengeMode) stage.setAttribute("mode", mode);
+  challenge.hidden = !challengeMode;
   assembleBar.hidden = mode !== "assemble";
   if (mode !== "play") player.stopAll();
 });
@@ -226,7 +235,7 @@ effect(() => {
 effect(() => {
   const lang = store.lang();
   document.documentElement.lang = lang;
-  [stage, panel, partsList, modeTabs, langSwitch, assembleBar, intro].forEach((element) => element?.setAttribute("lang", lang));
+  [stage, panel, partsList, modeTabs, langSwitch, assembleBar, intro, challenge].forEach((element) => element?.setAttribute("lang", lang));
   sheet.setLabels(sheetLabels(lang));
 });
 

@@ -52,6 +52,20 @@ export function seedSql(instrument) {
   return `${lines.join("\n")}\n`;
 }
 
+// The Challenge question bank (db/seed/challenge/bank.json): notes, composers and their works.
+// Replaced whole each time; works first, because they point at composers.
+export function challengeSql(bank) {
+  const lines = ["DELETE FROM challenge_works;", "DELETE FROM challenge_composers;", "DELETE FROM challenge_notes;"];
+  for (const note of bank.notes) lines.push(insert("challenge_notes", { id: note.id, letter: note.letter, solfege_mn: note.solfegeMn, step: note.step }));
+  for (const composer of bank.composers) lines.push(insert("challenge_composers", { id: composer.id, name_en: composer.name.en, name_mn: composer.name.mn, image: composer.image }));
+  for (const work of bank.works) lines.push(insert("challenge_works", { id: work.id, title: work.title, composer_id: work.composer }));
+  return `${lines.join("\n")}\n`;
+}
+
+export async function readChallengeBank() {
+  return JSON.parse(await readFile(join(seedDir, "challenge", "bank.json"), "utf8"));
+}
+
 // Every instrument file in db/seed/ (the evidence notes are not data).
 export async function readInstruments() {
   const files = (await readdir(seedDir)).filter((name) => name.endsWith(".json") && !name.endsWith("-evidence.json")).sort();
@@ -76,7 +90,7 @@ export async function buildDatabase({ remote = false } = {}) {
   const outDir = join(root, ".wrangler", "seed");
   await mkdir(outDir, { recursive: true });
   const file = join(outDir, "seed.sql");
-  await writeFile(file, instruments.map(seedSql).join(""));
+  await writeFile(file, instruments.map(seedSql).join("") + challengeSql(await readChallengeBank()));
   runWrangler(["d1", "execute", "soulkey-db", where, "--file", file, "--yes"], { quiet: !remote });
   console.log(`D1 ${remote ? "remote" : "local"} database ready: ${instruments.map((item) => item.id).join(", ")}.`);
 }
