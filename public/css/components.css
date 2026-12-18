@@ -201,6 +201,25 @@
   display: none;
 }
 
+/* On a phone the open bottom sheet leaves only a strip of stage above it, and the camera frames
+   the chosen part there; the step strip would cover it. So while the sheet is open the strip
+   steps aside (hidden from Tab and screen readers too) and comes back when the sheet closes.
+   visibility waits for the fade, so only opacity and transform move. */
+@media (max-width: 760px) {
+  .assemble-bar {
+    transition:
+      opacity var(--duration) var(--ease-out),
+      transform var(--duration) var(--ease-out),
+      visibility var(--duration);
+  }
+
+  .layout:has(> .layout__panel[data-open="true"]) .assemble-bar {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
 .assemble-bar__strip {
   display: flex;
   align-items: flex-start;
