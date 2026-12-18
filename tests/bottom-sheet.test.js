@@ -89,3 +89,19 @@ test("changing language relabels the handle, and dispose stops listening", () =>
   handle.dispatchEvent(new Event("click"));
   assert.equal(sheet.isOpen(), false);
 });
+
+// On a phone the open sheet leaves only a strip of stage, where the camera frames the chosen part.
+// In Assemble the step strip sat on top of that spot and hid the part, so it steps aside while the
+// sheet is open. The rule must live under the same media query as the sheet itself.
+test("on a phone the Assemble step strip steps aside while the sheet is open", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { SHEET_QUERY } = await import("../public/js/page/bottom-sheet.js");
+  const css = await readFile(new URL("../public/css/components.css", import.meta.url), "utf8");
+  const block = css.slice(css.indexOf(".assemble-bar[hidden]"), css.indexOf(".assemble-bar__strip"));
+  assert.ok(block.includes(`@media ${SHEET_QUERY}`), "the rule sits in the sheet's media query");
+  const rule = /\.layout:has\(> \.layout__panel\[data-open="true"\]\) \.assemble-bar \{([^}]*)\}/.exec(block);
+  assert.ok(rule, "the strip has a rule for the open sheet");
+  assert.match(rule[1], /visibility:\s*hidden/, "hidden from Tab and screen readers");
+  assert.match(rule[1], /opacity:\s*0/);
+  assert.doesNotMatch(rule[1], /\b(display|top|height|margin)\s*:/, "no layout change, only opacity and transform");
+});
