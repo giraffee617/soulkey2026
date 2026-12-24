@@ -152,4 +152,6 @@ npx wrangler login
 npm run deploy
 ```
 
+It answers at https://soulkey.shop and https://www.soulkey.shop (the `routes` in `wrangler.jsonc`). The domain is registered at Spaceship, whose nameservers point to Cloudflare (gracie and johnny `.ns.cloudflare.com`), so Cloudflare makes the DNS records and the certificate when you deploy.
+
 On Cloudflare's dashboard (Workers Builds, connected to GitHub), the Root directory is empty (the project root) and dependencies are installed, because `npm install` also copies Three.js into `public/vendor/`.
