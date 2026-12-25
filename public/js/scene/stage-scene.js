@@ -19,6 +19,7 @@ import { createBeam } from "./beam-shape.js";
 import { LightBeam } from "./light-beam.js";
 import { GoldDust } from "./gold-dust.js";
 import { PlaySparkle } from "./play-sparkle.js";
+import { createGlossEnvironment } from "./gloss-room.js";
 
 const OVERVIEW = { target: new THREE.Vector3(0, 0, 0), distance: 125 };
 const FLIGHT_MS = 700;
@@ -34,6 +35,7 @@ const KEY_BOW_ALONG = 0.07; // a bow from the keyboard touches the string this f
 const SPOTLIGHT = createBeam({ apex: [0, 90, 70], target: [0, 0, 0], radius: 24 });
 const DUST_MOTES = { phone: 110, desktop: 200 };
 const DUST_FPS = 30;
+const GLOSS_INTENSITY = 0.6; // how strongly the reflections show (gloss-room.js); the room is mostly black
 
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const easeOut = (t) => 1 - (1 - t) ** 3;
@@ -151,6 +153,12 @@ export class StageScene {
     const fill = new THREE.DirectionalLight(0xffffff, 0.35);
     fill.position.set(40, -10, 60);
     this.scene.add(hemisphere, spot, spot.target, rim, fill);
+
+    // What the varnish and the strings reflect: a still, dark theatre made once (gloss-room.js),
+    // so the shine glides over them as the violin turns. No frame is drawn for it.
+    this.gloss = createGlossEnvironment(this.renderer, { lamp: SPOTLIGHT.apex.toArray(), palette: this.palette });
+    this.scene.environment = this.gloss.texture;
+    this.scene.environmentIntensity = GLOSS_INTENSITY;
 
     // What makes the spotlight visible: its soft cone, and gold dust drifting in it.
     const phone = Math.min(window.innerWidth, window.innerHeight) < 600;
@@ -628,6 +636,7 @@ export class StageScene {
     this.beam.dispose();
     this.dust.dispose();
     this.sparkle.dispose();
+    this.gloss.dispose();
     disposeTree(this.scene);
     this.renderer.dispose();
     this.renderer.domElement.remove();
