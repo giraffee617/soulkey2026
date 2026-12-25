@@ -1,6 +1,7 @@
 // The Three.js side of the stage: renderer, camera, lights, model loading, picking,
 // selection glow, camera flights, the intro's camera path, Assemble mode (parts float apart and
-// come back step by step) and Play mode (locked player's view, pluck, bow, string shiver, sparkle).
+// come back step by step, with a sparkle burst when the violin is complete) and Play mode
+// (locked player's view, pluck, bow, string shiver, sparkle).
 // It knows nothing about the DOM around it except its canvas host.
 // Rendering happens only when something changes (Week 3: stop work you don't need); the gold dust
 // in the spotlight is the one thing that keeps changing, so it draws at most DUST_FPS frames a second.
@@ -15,6 +16,7 @@ import { StringVibration } from "./string-vibration.js";
 import { insetView } from "./view-inset.js";
 import { headPoint, introPose } from "./intro-camera.js";
 import { AssemblyMotion, ASSEMBLE_DIRECTION, assemblyView } from "./assembly-motion.js";
+import { completesBuild, surfaceSampler, burstSpecks } from "./assembly-burst.js";
 import { createBeam } from "./beam-shape.js";
 import { LightBeam } from "./light-beam.js";
 import { GoldDust } from "./gold-dust.js";
@@ -65,6 +67,8 @@ export class StageScene {
 
     // Assemble mode state: how many build steps are in place, and the parts' motion.
     this.built = 0;
+    this.stepCount = 0;
+    this.burstWaiting = false; // the last step was put in place: burst once its parts have landed
     this.assembly = new AssemblyMotion({ animate: !reducedMotion });
 
     // Play mode state: which strings can sound, where they run, and what is sounding now.
@@ -443,6 +447,7 @@ export class StageScene {
     if (bowing) this.bow(this.playPointer.id, this.bowGesture.levelAt(now));
     const shivering = this.vibration.step(now);
     const assembling = this.assembly.step(now);
+    if (this.burstWaiting && !assembling) this.burst(now);
     const busy = insetting || flying || damping || bowing || shivering || assembling;
     const changed = this.changed;
     this.changed = false;
@@ -480,6 +485,7 @@ export class StageScene {
       this.vibration.reset();
     }
     if (mode !== "assemble") this.controls.maxDistance = MAX_DISTANCE;
+    this.burstWaiting = false;
     // Play measures the strings where they sit on the violin, so they jump home first.
     this.assembly.setBuilt(mode === "assemble" ? this.built : null, performance.now(), { instant: playing });
     this.flyHome({ front: !playing });
@@ -491,17 +497,28 @@ export class StageScene {
   // The build steps from the API, in build order: [{ group, parts: [part ids] }].
   setAssemblySteps(steps) {
     this.assembly.setSteps(steps);
+    this.stepCount = steps.length;
     this.requestRender();
   }
 
   // How many build steps are in place (0 means fully apart). Only shown in Assemble.
   setBuilt(built) {
     if (built === this.built) return;
+    const previous = this.built;
     this.built = built;
     if (this.mode !== "assemble") return;
+    this.burstWaiting = completesBuild(previous, built, this.stepCount);
     this.assembly.setBuilt(built, performance.now());
     this.flyHome(); // fit the parts where they come to rest, or follow the chosen part there
     this.requestRender();
+  }
+
+  // The violin is complete and its last part has landed: gold glints spring from it (assembly-burst.js).
+  burst(now) {
+    this.burstWaiting = false;
+    if (!this.sparkle.enabled) return; // reduced motion: no decoration
+    const sample = surfaceSampler(this.violin);
+    this.sparkle.burst(burstSpecks(new THREE.Box3().setFromObject(this.violin), sample), now);
   }
 
   // ---- Play mode ----
