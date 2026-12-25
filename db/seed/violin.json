@@ -130,7 +130,7 @@
           "id": "ribs",
           "name": {
             "en": "Ribs",
-            "mn": ""
+            "mn": "Обечайка"
           },
           "texts": {
             "en": {
@@ -166,6 +166,14 @@
             {
               "title": "Violin | Britannica",
               "url": "https://www.britannica.com/art/violin"
+            },
+            {
+              "title": "Скрипка/альт: руководство пользователя (Yamaha)",
+              "url": "https://ru.yamaha.com/files/download/other_assets/9/313379/07_violin_Ru_0702.pdf"
+            },
+            {
+              "title": "Подгрифок (Большая российская энциклопедия)",
+              "url": "https://bigenc.ru/c/podgrifok-3ac4f9"
             }
           ]
         },
@@ -220,7 +228,7 @@
           "id": "purfling",
           "name": {
             "en": "Purfling",
-            "mn": ""
+            "mn": "Ус"
           },
           "texts": {
             "en": {
@@ -256,6 +264,14 @@
             {
               "title": "The Violin in the Sixteenth Century",
               "url": "https://artistproject.metmuseum.org/toah/hd/strd/hd_strd.htm"
+            },
+            {
+              "title": "Скрипка/альт: руководство пользователя (Yamaha)",
+              "url": "https://ru.yamaha.com/files/download/other_assets/9/313379/07_violin_Ru_0702.pdf"
+            },
+            {
+              "title": "Устройство скрипки (Хабр)",
+              "url": "https://habr.com/en/articles/858558"
             }
           ]
         },
@@ -417,7 +433,7 @@
           "id": "pegbox",
           "name": {
             "en": "Pegbox",
-            "mn": ""
+            "mn": "Колковая коробка"
           },
           "texts": {
             "en": {
@@ -457,6 +473,14 @@
             {
               "title": "The Violin, Guide Sheet No. 8 (Musikinstrumenten-Museum SIM PK Berlin)",
               "url": "https://www.simpk.de/fileadmin/user_upload_sim/Dokumente/Museum/Sammlung/Fuehrungsblaetter_EN/FB_08_Geige_GB_pre.pdf"
+            },
+            {
+              "title": "Скрипка/альт: руководство пользователя (Yamaha)",
+              "url": "https://ru.yamaha.com/files/download/other_assets/9/313379/07_violin_Ru_0702.pdf"
+            },
+            {
+              "title": "Устройство скрипки (Хабр)",
+              "url": "https://habr.com/en/articles/858558"
             }
           ]
         },
@@ -515,7 +539,7 @@
           "id": "nut",
           "name": {
             "en": "Nut",
-            "mn": ""
+            "mn": "Верхний порожек"
           },
           "texts": {
             "en": {
@@ -543,6 +567,14 @@
             {
               "title": "fingerboard | Britannica",
               "url": "https://www.britannica.com/art/fingerboard"
+            },
+            {
+              "title": "Скрипка/альт: руководство пользователя (Yamaha)",
+              "url": "https://ru.yamaha.com/files/download/other_assets/9/313379/07_violin_Ru_0702.pdf"
+            },
+            {
+              "title": "Порожек (Большая российская энциклопедия)",
+              "url": "https://bigenc.ru/c/porozhek-7d85ba"
             }
           ]
         },
@@ -810,7 +842,7 @@
           "id": "saddle",
           "name": {
             "en": "Saddle",
-            "mn": ""
+            "mn": "Нижний порожек"
           },
           "texts": {
             "en": {
@@ -834,6 +866,14 @@
             {
               "title": "Resonant Effects of the Violin Tailpiece (Jason Leung, McGill University thesis, 2015)",
               "url": "https://escholarship.mcgill.ca/downloads/5138jh40g"
+            },
+            {
+              "title": "Скрипка/альт: руководство пользователя (Yamaha)",
+              "url": "https://ru.yamaha.com/files/download/other_assets/9/313379/07_violin_Ru_0702.pdf"
+            },
+            {
+              "title": "Порожек (Большая российская энциклопедия)",
+              "url": "https://bigenc.ru/c/porozhek-7d85ba"
             }
           ]
         },
@@ -1125,7 +1165,7 @@
           "id": "bass-bar",
           "name": {
             "en": "Bass bar",
-            "mn": ""
+            "mn": "Пружина"
           },
           "texts": {
             "en": {
@@ -1165,6 +1205,14 @@
             {
               "title": "The Violin in the Sixteenth Century",
               "url": "https://artistproject.metmuseum.org/toah/hd/strd/hd_strd.htm"
+            },
+            {
+              "title": "Пружина, инструментоведение (Большая российская энциклопедия)",
+              "url": "https://bigenc.ru/c/pruzhina-instrumentovedenie-6d9085"
+            },
+            {
+              "title": "Устройство скрипки (Хабр)",
+              "url": "https://habr.com/en/articles/858558"
             }
           ]
         }

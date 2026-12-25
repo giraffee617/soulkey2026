@@ -1,5 +1,5 @@
 {
-  "note": "Why each fact in violin.json is trusted. English texts: two short quotes from two different official sources per filled field. Mongolian names (field name.mn): the name pair as written on violin.mn. Mongolian texts say the same as the English facts, so they rest on the same quotes. Quotes were read through a web tool, so check the page if a word looks off. Not used by the site.",
+  "note": "Why each fact in violin.json is trusted. English texts: two short quotes from two different official sources per filled field. Mongolian names (field name.mn): the name pair as written on violin.mn, or, for parts that page does not name, the Russian term used in Mongolian (Yamaha's Russian violin guide and the Great Russian Encyclopedia). Mongolian texts say the same as the English facts, so they rest on the same quotes. Quotes were read through a web tool, so check the page if a word looks off. Not used by the site.",
   "parts": [
     {
       "id": "top",
@@ -178,6 +178,16 @@
           "field": "whereItSits",
           "url": "https://www.vsl.co.at/academy/strings/violin",
           "quote": "The curved ribs join the belly to the back and consist of the upper bout, middle bout and lower bout."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://ru.yamaha.com/files/download/other_assets/9/313379/07_violin_Ru_0702.pdf",
+          "quote": "Обечайка (боковая)"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://bigenc.ru/c/podgrifok-3ac4f9",
+          "quote": "пуговицу, установленную в обечайке внизу корпуса"
         }
       ]
     },
@@ -293,6 +303,16 @@
           "field": "whereItSits",
           "url": "https://artistproject.metmuseum.org/toah/hd/strd/hd_strd.htm",
           "quote": "the inlaid border near the edges of the violin’s back and front"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://ru.yamaha.com/files/download/other_assets/9/313379/07_violin_Ru_0702.pdf",
+          "quote": "Ус"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://habr.com/en/articles/858558",
+          "quote": "так называемый «ус»"
         }
       ]
     },
@@ -483,6 +503,16 @@
           "field": "whereItSits",
           "url": "https://www.vsl.co.at/academy/strings/violin",
           "quote": "The head, with the pegbox and scroll, is a continuation of the neck."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://ru.yamaha.com/files/download/other_assets/9/313379/07_violin_Ru_0702.pdf",
+          "quote": "Колковая коробка"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://habr.com/en/articles/858558",
+          "quote": "декоративный завиток и колковая коробка"
         }
       ]
     },
@@ -563,6 +593,16 @@
           "field": "whereItSits",
           "url": "https://omeka-s.grinnell.edu/s/MusicalInstruments/item/656",
           "quote": "At the top end of the fingerboard is a horizontally positioned wooden nut."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://ru.yamaha.com/files/download/other_assets/9/313379/07_violin_Ru_0702.pdf",
+          "quote": "Верхний порожек"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://bigenc.ru/c/porozhek-7d85ba",
+          "quote": "Верхний порожек скрипки"
         }
       ]
     },
@@ -903,6 +943,16 @@
           "field": "whereItSits",
           "url": "https://escholarship.mcgill.ca/downloads/5138jh40g",
           "quote": "looped around the end button via the tailgut"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://ru.yamaha.com/files/download/other_assets/9/313379/07_violin_Ru_0702.pdf",
+          "quote": "Нижний порожек"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://bigenc.ru/c/porozhek-7d85ba",
+          "quote": "Нижним порожком, например у скрипки, называется деталь (другое название «седло», англ. saddle)"
         }
       ]
     },
@@ -1353,6 +1403,16 @@
           "field": "funFact",
           "url": "https://www.vsl.co.at/academy/strings/violin",
           "quote": "To cope with the increased pressure of the strings on the table the bass bar and sound post were also reinforced."
+        },
+        {
+          "field": "name.mn",
+          "url": "https://bigenc.ru/c/pruzhina-instrumentovedenie-6d9085",
+          "quote": "Пружина, деталь конструкции большинства смычковых и щипковых лютневидных инструментов"
+        },
+        {
+          "field": "name.mn",
+          "url": "https://habr.com/en/articles/858558",
+          "quote": "под верхней декой, располагается пружина"
         }
       ]
     },
