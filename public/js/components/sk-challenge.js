@@ -112,7 +112,7 @@ class SkChallenge extends HTMLElement {
     this.shareLabel = make("p", "challenge__label");
     this.hallCode = make("p", "challenge__hall-code");
     this.hallCode.setAttribute("lang", "en");
-    this.playersLabel = make("h3", "challenge__subtitle");
+    this.playersLabel = make("h2", "challenge__subtitle");
     this.playerList = make("ul", "challenge__players");
     this.lobbyNote = make("p", "challenge__note");
     this.start = make("button", "challenge__primary");
@@ -132,7 +132,7 @@ class SkChallenge extends HTMLElement {
     this.timerFill = make("span", "challenge__timer-fill");
     this.timer.append(this.timerFill);
     this.timer.setAttribute("aria-hidden", "true");
-    this.prompt = make("h3", "challenge__prompt");
+    this.prompt = make("h2", "challenge__prompt");
     this.prompt.tabIndex = -1;
     this.picture = make("div", "challenge__picture");
     this.staff = document.createElement("sk-note-staff");
