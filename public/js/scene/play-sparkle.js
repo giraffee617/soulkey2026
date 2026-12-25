@@ -1,5 +1,6 @@
 // Play mode sparkle (PLAN.md, Interaction rules and Light and sparkle): a tiny shimmer along a
 // string when it is plucked, and rosin dust falling from where the bow touches a bowed string.
+// The same pool also draws Assemble's sparkle burst when the violin is complete (assembly-burst.js).
 // One particle system with a fixed pool of specks made once (PLAN.md, Performance): a pluck, or a
 // moment of bowing, rewrites a few slots of the pool, and the graphics card moves every speck by
 // its age. Nothing is created per frame. With reduced motion there is no sparkle at all.
@@ -117,6 +118,18 @@ export class PlaySparkle {
       this.emit(scratch, now, KIND.shimmer, this.spread(1.6), this.spread(0.8), 0.4 + this.random() * 1.2);
     }
     this.until = Math.max(this.until, now + SHIMMER.lifeMs);
+  }
+
+  // A burst of glints, each { point, velocity, delayMs } (assembly-burst.js), with the shimmer's look.
+  // A glint waits invisible until its delay has passed.
+  burst(specks, now) {
+    if (!this.enabled) return;
+    let last = 0;
+    for (const { point, velocity, delayMs } of specks) {
+      this.emit(point, now + delayMs, KIND.shimmer, velocity.x, velocity.y, velocity.z);
+      last = Math.max(last, delayMs);
+    }
+    if (specks.length) this.until = Math.max(this.until, now + last + SHIMMER.lifeMs);
   }
 
   // level 0 to 1 keeps a string bowed (more dust when faster); 0 lets it go.
