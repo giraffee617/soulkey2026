@@ -106,7 +106,7 @@ All part data (names, groups, info table text, sources, open strings, sounds) li
 
 Table rows for every part: name (EN and MN), what it does, made of, where it sits, fun fact (hidden if none), sources (folded).
 
-Source rules: official sources only, every fact double checked against a second source, every fact keeps its link. Claude writes Mongolian from English; Maralgua checks violin terms. Never invent Mongolian violin terms: Mongolian part names come from violin.mn ("Хийл хөгжмийн эд ангийн нэршил", chosen by Maralgua, kept as a source on each part it names); a part the page does not name stays empty until Maralgua fills it. A Mongolian text exists only where its English fact exists and says the same thing (`npm test` checks this).
+Source rules: official sources only, every fact double checked against a second source, every fact keeps its link. Claude writes Mongolian from English; Maralgua checks violin terms. Never invent Mongolian violin terms: Mongolian part names come from violin.mn ("Хийл хөгжмийн эд ангийн нэршил", chosen by Maralgua, kept as a source on each part it names); for a part the page does not name, the Russian term used in Mongolian (Maralgua's choice, Dec 25), from Yamaha's Russian violin guide and the Great Russian Encyclopedia, kept as sources; anything with no source stays empty (the Fittings group name for now). A Mongolian text exists only where its English fact exists and says the same thing (`npm test` checks this).
 
 ## Tech stack by lecture
 

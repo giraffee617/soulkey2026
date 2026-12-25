@@ -4,6 +4,12 @@
   "name": "soulkey",
   "main": "server/index.js",
   "compatibility_date": "2026-11-01",
+  // The site's own address: soulkey.shop (bought at Spaceship, DNS on Cloudflare).
+  // Cloudflare makes the DNS records and the HTTPS certificate for these by itself.
+  "routes": [
+    { "pattern": "soulkey.shop", "custom_domain": true },
+    { "pattern": "www.soulkey.shop", "custom_domain": true }
+  ],
   // The site's files. Only /api/... runs the server code; every other address is a file from public/.
   "assets": {
     "directory": "./public",
