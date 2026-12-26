@@ -102,6 +102,18 @@ npm test
 
 `check` guards the plan's rules: part ids, only repository files talking to the database, both languages, no raw colors outside `tokens.css`, no id selectors, motion only on transform and opacity, and cleanup in every component.
 
+## Evidence for the report
+
+`npm run evidence` opens the site in Chromium and prints the measurements PLAN.md asks for as Markdown tables: frame gaps while the intro is scrolled, memory (JS heap after garbage collection, DOM nodes, event listeners) after opening and closing parts 20 times, how long the main thread is busy when the echo is built on it versus in the echo Worker, the echo build time in JavaScript versus WebAssembly (5 runs, median) and layout shift on the first load (desktop and phone, first and return visit). It only reads the site; nothing changes.
+
+```
+npm install --no-save playwright && npx playwright install chromium   (once)
+npm run dev                                                            (in one terminal)
+npm run evidence -- --show > evidence.md                               (in another)
+```
+
+`--show` opens a real window, so the frame times come from your computer's graphics card (headless Chromium may draw without one, and then every frame is slow). `--url https://soulkey.shop` measures the live site instead. The WebAssembly row stays empty until `npm run build:echo` has compiled the Rust builder. The pure number helpers are in `scripts/evidence-stats.mjs` and tested in `tests/evidence-stats.test.js`.
+
 ## Folders
 
 | Folder | What lives there |
@@ -118,7 +130,7 @@ npm test
 | `db/migrations/` | D1 tables with their foreign keys and rules |
 | `db/seed/` | The content: `violin.json`, and the evidence for each fact |
 | `db/sounds/` | Recordings to upload into R2 (see its README) |
-| `scripts/` | Dev server, database build, Three.js vendoring, sound upload, model converter, structure checks |
+| `scripts/` | Dev server, database build, Three.js vendoring, sound upload, model converter, structure checks, evidence for the report |
 | `tests/` | Unit tests (`node --test`); `tests/helpers/test-db.js` runs the real migration and seed in an in-memory database |
 | `echo-rs/` | Rust source of the echo builder (wasm-pack) |
 | `wrangler.jsonc` | The one Worker: site files, D1 and R2 |

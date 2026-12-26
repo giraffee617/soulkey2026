@@ -16,6 +16,7 @@
     "sounds:local": "node scripts/sounds-r2.mjs",
     "sounds:upload:remote": "node scripts/sounds-r2.mjs --remote",
     "check": "node scripts/check.mjs",
+    "evidence": "node scripts/evidence.mjs",
     "test": "node --test \"tests/**/*.test.js\"",
     "test:echo-rs": "cargo test --manifest-path echo-rs/Cargo.toml",
     "deploy": "wrangler deploy"
