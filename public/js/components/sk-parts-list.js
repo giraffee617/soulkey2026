@@ -3,8 +3,14 @@
 // Out: "sk-part-pick" event with detail.id
 // The list makes tiny and hidden parts (like the soundpost) easy to find, and
 // gives keyboard users the same path as clicking the 3D model (Week 1: recognition over recall).
-import { localName } from "../data/catalog.js";
+import { pickName } from "../data/catalog.js";
 import { t } from "../data/strings.js";
+
+// A name and the language it is really in (English while its Mongolian is still empty).
+function setName(node, { text, lang }) {
+  node.textContent = text;
+  node.lang = lang;
+}
 
 class SkPartsList extends HTMLElement {
   static observedAttributes = ["selected", "lang"];
@@ -54,7 +60,7 @@ class SkPartsList extends HTMLElement {
       const section = document.createElement("section");
       const title = document.createElement("h3");
       title.className = "parts-list__heading";
-      title.textContent = localName(group, lang);
+      setName(title, pickName(group, lang));
       const list = document.createElement("ul");
       list.className = "parts-list__items";
       parts.filter((part) => part.group === group.id).forEach((part) => {
@@ -63,7 +69,7 @@ class SkPartsList extends HTMLElement {
         button.type = "button";
         button.className = "parts-list__item";
         button.dataset.part = part.id;
-        button.textContent = localName(part, lang);
+        setName(button, pickName(part, lang));
         item.append(button);
         list.append(item);
       });

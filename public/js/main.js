@@ -13,7 +13,7 @@ import { store } from "./framework/store.js";
 import { startRouter, parseHash } from "./framework/router.js";
 import { keepPanelTopInView } from "./page/panel-scroll.js";
 import { t } from "./data/strings.js";
-import { fetchCatalog, localName } from "./data/catalog.js";
+import { fetchCatalog, pickName } from "./data/catalog.js";
 import { API } from "./data/api.js";
 import { fetchOpenStrings } from "./data/open-strings.js";
 import { fetchAssembly } from "./data/assembly.js";
@@ -191,7 +191,7 @@ effect(() => {
   const lang = store.lang();
   assembleBar.steps = (store.assembly() ?? []).map((step) => {
     const group = catalog?.findGroup(step.group);
-    return group ? localName(group, lang) : step.group;
+    return group ? pickName(group, lang) : { text: step.group, lang: "en" };
   });
 });
 
