@@ -34,6 +34,11 @@ export function localText(field, lang) {
   return field?.[lang] || field?.en || "";
 }
 
-export function localName(item, lang) {
-  return localText(item.name, lang);
+// A part's or group's name in the chosen language, or the English name when that translation is
+// still empty, together with the language it really is in. The page marks an English name as
+// English (lang="en"), so a screen reader reads it with an English voice (WCAG 3.1.2).
+export function pickName(item, lang) {
+  const own = item?.name?.[lang];
+  if (own) return { text: own, lang };
+  return { text: item?.name?.en || "", lang: "en" };
 }

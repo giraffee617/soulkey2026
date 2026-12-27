@@ -1,6 +1,7 @@
 // <sk-assemble-bar built="2" lang="en">  plus the .steps property: the step names, in the page language
 // In:  built (how many build steps are in place: 0 is all apart, steps.length is the whole violin),
-//      lang (en or mn), .steps (["Body", "Neck and scroll", ...] from the server's build order)
+//      lang (en or mn), .steps ([{ text: "Body", lang: "en" }, ...] from the server's build order;
+//      lang is the language a name is really in, "en" while its Mongolian is still empty)
 // Out: "sk-assemble-change" event with detail.built (the step wanted)
 //
 // A step strip, like a chapter list: you always see every step, where you are and what comes next.
@@ -10,6 +11,17 @@
 // flips a few attributes. Buttons that can't act are aria-disabled, so keyboard focus never drops.
 import { t } from "../data/strings.js";
 import { nextStep } from "./step-keys.js";
+
+// A step name and the language it is really in.
+function stepName(step) {
+  return typeof step === "string" ? { text: step, lang: "" } : { text: String(step?.text ?? ""), lang: step?.lang ?? "" };
+}
+
+function setName(node, { text, lang }) {
+  if (node.textContent !== text) node.textContent = text;
+  if (lang) node.lang = lang;
+  else node.removeAttribute("lang");
+}
 
 function make(tag, className) {
   const node = document.createElement(tag);
@@ -23,8 +35,9 @@ class SkAssembleBar extends HTMLElement {
   #steps = [];
 
   set steps(names) {
-    const next = Array.isArray(names) ? names.map(String) : [];
-    if (next.join("\n") === this.#steps.join("\n")) return;
+    const next = Array.isArray(names) ? names.map(stepName) : [];
+    const key = (list) => list.map(({ text, lang }) => `${lang}:${text}`).join("\n");
+    if (key(next) === key(this.#steps)) return;
     const sameCount = next.length === this.#steps.length;
     this.#steps = next;
     if (!this.isConnected) return;
@@ -109,9 +122,13 @@ class SkAssembleBar extends HTMLElement {
 
     const strip = make("div", "assemble-bar__strip");
     strip.append(this.prev, this.track, this.next);
-    // role="status" reads each new step out without moving focus.
+    // role="status" reads each new step out without moving focus. Its step name is its own span,
+    // so an English name inside a Mongolian sentence can be marked lang="en".
     this.status = make("p", "assemble-bar__status");
     this.status.setAttribute("role", "status");
+    this.statusLead = document.createTextNode("");
+    this.statusName = document.createElement("span");
+    this.status.append(this.statusLead, this.statusName);
     this.replaceChildren(strip, this.status);
     this.style.setProperty("--columns", String(this.total + 1));
     this.render();
@@ -128,9 +145,8 @@ class SkAssembleBar extends HTMLElement {
     this.next.setAttribute("aria-disabled", String(built >= total));
 
     this.nodes.forEach((button, step) => {
-      const name = step === 0 ? t(lang, "assembleApartStep") : this.#steps[step - 1];
-      const label = button.lastChild;
-      if (label.textContent !== name) label.textContent = name;
+      const name = step === 0 ? { text: t(lang, "assembleApartStep"), lang } : this.#steps[step - 1];
+      setName(button.lastChild, name);
       button.dataset.state = step < built ? "done" : step === built ? "current" : "todo";
       if (step === built) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
@@ -138,13 +154,16 @@ class SkAssembleBar extends HTMLElement {
 
     // The progress line (the track's ::after) grows with transform only (Week 3): a scale from 0 to 1.
     this.style.setProperty("--progress", String(total ? built / total : 0));
-    this.status.textContent = this.statusText(lang, built, total);
+    this.renderStatus(lang, built, total);
   }
 
-  statusText(lang, built, total) {
-    if (built === 0) return t(lang, "assembleStart");
-    if (built >= total) return t(lang, "assembleDone");
-    return `${t(lang, "assembleStep")} ${built} / ${total} · ${this.#steps[built - 1]}`;
+  renderStatus(lang, built, total) {
+    const midway = built > 0 && built < total;
+    const lead = built === 0 ? t(lang, "assembleStart")
+      : midway ? `${t(lang, "assembleStep")} ${built} / ${total} · `
+      : t(lang, "assembleDone");
+    if (this.statusLead.data !== lead) this.statusLead.data = lead;
+    setName(this.statusName, midway ? this.#steps[built - 1] : { text: "", lang });
   }
 }
 

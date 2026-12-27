@@ -8,7 +8,7 @@
 // inside them, so the page never rebuilds the panel and the panel never changes its shape.
 // "Choose a part" uses the same rows with quiet placeholder lines, so it takes the same space.
 // All part texts come in one request the first time (data/part-texts.js), then from memory.
-import { localName } from "../data/catalog.js";
+import { pickName } from "../data/catalog.js";
 import { t } from "../data/strings.js";
 import { API } from "../data/api.js";
 import { createPartTexts, pickText } from "../data/part-texts.js";
@@ -167,7 +167,7 @@ class SkPanel extends HTMLElement {
         loading: ["catalogLoadingTitle", "catalogLoading"],
         error: ["catalogErrorTitle", "catalogError"],
       }[catalogStatus] ?? ["emptyTitle", "emptyBody"];
-      this.head(lang, t(lang, titleKey), lang, t(lang, noteKey), true);
+      this.head({ text: t(lang, titleKey), lang }, { text: t(lang, noteKey), lang }, true);
       this.retry.hidden = catalogStatus !== "error";
       setText(this.retry, t(lang, "retry"));
       return this.fill(lang, null);
@@ -176,16 +176,18 @@ class SkPanel extends HTMLElement {
     this.retry.hidden = true;
     const group = this.#catalog.findGroup(part.group);
     // The script title font is for English only; Mongolian titles use Arial (PLAN.md, Fonts).
-    this.head(lang, localName(part, lang), part.name[lang] ? lang : "en", localName(group, lang), false);
+    // A name still empty in Mongolian shows in English and is marked lang="en".
+    this.head(pickName(part, lang), pickName(group, lang), false);
     if (this.textStatus === "error") return this.fill(lang, null, t(lang, "loadError"));
     this.fill(lang, this.textStatus === "ready" ? partTexts.peek(part.id) : null);
   }
 
-  head(lang, title, titleLang, note, isMessage) {
-    setText(this.titleNode, title);
-    setLang(this.titleNode, titleLang);
-    setText(this.note, note);
-    setLang(this.note, lang);
+  // title and note are { text, lang }: the words and the language they are really in.
+  head(title, note, isMessage) {
+    setText(this.titleNode, title.text);
+    setLang(this.titleNode, title.lang);
+    setText(this.note, note.text);
+    setLang(this.note, note.lang);
     this.note.toggleAttribute("data-message", isMessage);
   }
 
